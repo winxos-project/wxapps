@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+#
+# jarwinx.service — backend orquestador JarWinX Shell (Tier 3, ADR-0057).
+# Expone el servidor JSON-RPC 2.0 en /run/winx/jarwinx.sock para que
+# intelligence.wxapp (y el Voice Bridge) lo alcancen vía AKI ipc.connect.
+#
+# Tier 3: daemon OPCIONAL — nunca bloquea el boot (ADR-0001). Por eso es
+# WantedBy=multi-user.target sin Before/After de targets críticos.
+
+[Unit]
+Description=JarWinX Shell backend (STT/LLM/TTS orchestrator, JSON-RPC IPC)
+Documentation=file:///usr/share/doc/winx/ADR-0057
+# Ollama es opcional: el shell degrada a Mock/AIML si no está.
+Wants=network.target
+After=network.target
+
+[Service]
+Type=simple
+# /run/winx es COMPARTIDO (compositor root + daemons del grupo winx). Puede
+# nacer 0750 root:winx (sin g+w) por el orden de arranque → jarwinx (User) no
+# podía crear su socket ("Failed to listen at /run/winx/jarwinx.sock", rc11).
+# El '+' ejecuta como ROOT aunque el servicio sea User=jarwinx: fuerza el dir
+# group-writable + setgid (nuevos sockets heredan el grupo winx).
+ExecStartPre=+/bin/mkdir -p /run/winx
+ExecStartPre=+/bin/chmod 2775 /run/winx
+ExecStartPre=+/bin/chgrp winx /run/winx
+# ELF standalone (bun --compile) — no depende de un /usr/bin/bun genérico
+# (que la ISO NO instala; winx-jr es su propio ELF). Mismo patrón que
+# jarwinx-meetd. Sin esto el daemon no arrancaba y no creaba jarwinx.sock (rc11).
+ExecStart=/usr/bin/jarwinx-shelld
+Environment=JARWINX_IPC=1
+Environment=JARWINX_AIML_DIR=/usr/share/winx/aiml
+Environment=JARWINX_SHELL_SOCKET=/run/winx/jarwinx.sock
+Environment=JARWINX_AIML=1
+# Prompt de sistema en ruta de instalación (el ELF no lo lleería de /$bunfs).
+Environment=JARWINX_SYSTEM_PROMPT=/usr/share/winx/jarwinx/system.md
+# Privacidad por diseño (ADR-0003): cero telemetría, todo local.
+Environment=WINX_TELEMETRY=OFF
+RuntimeDirectory=winx
+RuntimeDirectoryPreserve=yes
+RuntimeDirectoryMode=0755
+UMask=0007
+User=jarwinx
+Group=winx
+Restart=on-failure
+RestartSec=2
+# Hardening (coherente con ADR-0016)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+# AF_INET solo para Ollama en localhost HTTP; reducir a AF_UNIX cuando migre
+RestrictAddressFamilies=AF_UNIX AF_INET
+MemoryMax=8G
+
+[Install]
+WantedBy=multi-user.target

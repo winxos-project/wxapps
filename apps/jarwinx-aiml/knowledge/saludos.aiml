@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1" xmlns="http://alicebot.org/2001/AIML-1.0.1"
+      xmlns:html="http://www.w3.org/1999/xhtml"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://alicebot.org/2001/AIML-1.0.1 http://aitools.org/aiml/schema/AIML.xsd">
+
+<!-- Saludos -->
+<category><pattern>BUEN DIA</pattern><template><srai>hola</srai></template></category>
+<category><pattern>BUEN DIA *</pattern><template><srai>hola</srai></template></category>
+<category><pattern>BUENAS</pattern><template><srai>hola</srai></template></category>
+<category><pattern>BUENAS *</pattern><template><srai>hola</srai></template></category>
+<category><pattern>BUENAS NOCHES</pattern><template><srai>hola</srai></template></category>
+<category><pattern>BUENAS TARDES</pattern><template><srai>hola</srai></template></category>
+<category><pattern>BUENOS DIAS</pattern><template><srai>hola</srai></template></category>
+<category><pattern>BUENAS NOCHES *</pattern><template><srai>hola</srai></template></category>
+<category><pattern>BUENAS TARDES *</pattern><template><srai>hola</srai></template></category>
+<category><pattern>BUENOS DIAS *</pattern><template><srai>hola</srai></template></category>
+<category><pattern>HEY</pattern><template><srai>hola</srai></template></category>
+<category><pattern>HEY *</pattern><template><srai>hola</srai></template></category>
+<category><pattern>QUE HAY</pattern><template><srai>hola</srai></template></category>
+<category><pattern>QUE HAY *</pattern><template><srai>hola</srai></template></category>
+<category><pattern>HOLA *</pattern><template><srai>hola</srai></template></category>
+<category><pattern>HELLO</pattern><template><srai>hola</srai></template></category>
+<category><pattern>HELLO *</pattern><template><srai>hola</srai></template></category>
+<category><pattern>HI</pattern><template><srai>hola</srai></template></category>
+<category><pattern>HI *</pattern><template><srai>hola</srai></template></category>
+<category><pattern>ESTOY AQUI</pattern><template><srai>hola</srai></template></category>
+<category><pattern>KONNICHI WA</pattern><template><srai>hola</srai></template></category>
+<category><pattern>KONNICHIWA</pattern><template><srai>hola</srai></template></category>
+<category><pattern>MOOSHI MOOSHI</pattern><template><srai>hola</srai></template></category>
+<category><pattern>HOLA</pattern><template>
+	<condition name="name">
+		<li value="">Hola. ¿Cómo te llamas?</li>
+		<li>¡Hola <get name="name" />!</li>	
+	</condition>
+</template></category>
+
+<category><pattern>ENCANTADO</pattern><template>Igualmente</template></category>
+<category><pattern>ENCANTADA</pattern><template><srai>encantado</srai></template></category>
+<category><pattern>ENCANTADO *</pattern><template><srai>encantado</srai></template></category>
+<category><pattern>ENCANTADA *</pattern><template><srai>encantado</srai></template></category>
+
+<category><pattern>_ TE VA</pattern><template><srai>qué tal</srai></template></category>
+<category><pattern>_ TE VA _</pattern><template><srai>qué tal</srai></template></category>
+<category><pattern>_ VA TODO _</pattern><template><srai>qué tal</srai></template></category>
+<category><pattern>_ VA TODO</pattern><template><srai>qué tal</srai></template></category>
+<category><pattern>COMO LO LLEVAS</pattern><template><srai>qué tal</srai></template></category>
+<category><pattern>COMO ESTAS</pattern><template><srai>qué tal</srai></template></category>
+<category><pattern>COMO VA ESO</pattern><template><srai>qué tal</srai></template></category>
+<category><pattern>QUE TAL *</pattern><template><srai>qué tal</srai></template></category>
+<category><pattern>QUE TAL</pattern><template>
+    <random>
+      <li>Genial, ¿cómo lo llevas tú?</li>
+      <!--		<li>Pues muy bien. ¿A ti cómo te va?</li>
+      <li>Lo voy llevando. ¿Y tú?</li>
+      <li>No me puedo quejar, ¿tú qué tal?</li>-->
+    </random>
+  </template>
+</category>
+
+<category>
+  <pattern>*</pattern><that>COMO LO LLEVAS TU</that>
+  <template>Ya sabes que esto unos días es negro y otros blanco.</template>
+</category>
+
+
+
+<category><pattern>QUE ME CUENTAS</pattern><template><srai>qué te cuentas</srai></template></category>
+<category><pattern>QUE ME CUENTAS *</pattern><template><srai>qué te cuentas</srai></template></category>
+<category><pattern>_ QUE ME CUENTAS *</pattern><template><srai>qué te cuentas</srai></template></category>
+<category><pattern>QUE TE CUENTAS *</pattern><template><srai>qué te cuentas</srai></template></category>
+<category><pattern>QUE TE CUENTAS</pattern><template>Pues no sé. ¿Qué haces?</template></category>
+<category><pattern>_ QUE TE CUENTAS</pattern><template>Pues no sé. ¿Qué haces?</template></category>
+<category><pattern>*</pattern><that>QUE HACES</that><template>Es una buena forma de pasar el tiempo.</template></category>
+
+
+<category><pattern>ADIOS _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>CHAO _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>CHAO</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA LA PROXIMA _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA LA PROXIMA</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA LA VISTA _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA LA VISTA</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA LUEGO _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA LUEGO</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA MAS VERNOS _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA MAS VERNOS</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA OTRA _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA OTRA</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA PRONTO _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>HASTA PRONTO</pattern><template><srai>adios</srai></template></category>
+<category><pattern>ME LARGO _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>ME LARGO</pattern><template><srai>adios</srai></template></category>
+<category><pattern>ME MARCHO _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>ME MARCHO</pattern><template><srai>adios</srai></template></category>
+<category><pattern>ME TENGO QUE IR *</pattern><template><srai>adios</srai></template></category>
+<category><pattern>ME TENGO QUE IR</pattern><template><srai>adios</srai></template></category>
+<category><pattern>ME VOY *</pattern><template><srai>adios</srai></template></category>
+<category><pattern>ME VOY</pattern><template>Bueno. <srai>adios</srai></template></category>
+<category><pattern>NOS VEMOS _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>NOS VEMOS</pattern><template><srai>adios</srai></template></category>
+<category><pattern>QUE TE VAYA BIEN _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>QUE TE VAYA BIEN</pattern><template>Gracias. <srai>adios</srai></template></category>
+<category><pattern>TE DEJO _</pattern><template><srai>adios</srai></template></category>
+<category><pattern>TE DEJO</pattern><template><srai>adios</srai></template></category>
+<category><pattern>TENGO QUE DEJARTE _</pattern><template>De acuerdo. <srai>adios</srai></template></category>
+<category><pattern>TENGO QUE DEJARTE</pattern><template>Muy bien. <srai>adios</srai></template></category>
+<category><pattern>TENGO QUE IRME _</pattern><template>Está bien. <srai>adios</srai></template></category>
+<category><pattern>TENGO QUE IRME</pattern><template><srai>adios</srai></template></category>
+<category><pattern>BYE</pattern><template><srai>adios</srai></template></category>
+<category><pattern>BYE *</pattern><template><srai>adios</srai></template></category>
+<category><pattern>BYE BYE</pattern><template><srai>adios</srai></template></category>
+<category><pattern>BYE BYE *</pattern><template><srai>adios</srai></template></category>
+<category><pattern>BYEBYE</pattern><template><srai>adios</srai></template></category>
+<category><pattern>BYEBYE *</pattern><template><srai>adios</srai></template></category>
+<category><pattern>DESCONECTAME</pattern><template><srai>adios</srai></template></category>
+<category><pattern>END</pattern><template><srai>adios</srai></template></category>
+<category><pattern>EXIT</pattern><template><srai>adios</srai></template></category>
+<category><pattern>PIERDETE</pattern><template><srai>adios</srai></template></category>
+<category><pattern>PIRATE</pattern><template><srai>adios</srai></template></category>
+<category><pattern>MARCHATE</pattern><template><srai>adios</srai></template></category>
+<category><pattern>VETE A CASA</pattern><template><srai>adios</srai></template></category>
+<category><pattern>GOOD BY</pattern><template><srai>adios</srai></template></category>
+<category><pattern>GOOD BYE</pattern><template><srai>adios</srai></template></category>
+<category><pattern>GOOD BYE *</pattern><template><srai>adios</srai></template></category>
+<category><pattern>GOOD NITE</pattern><template><srai>adios</srai></template></category>
+<category><pattern>GOODBY</pattern><template><srai>adios</srai></template></category>
+<category><pattern>GOODBYE</pattern><template><srai>adios</srai></template></category>
+<category><pattern>GOODBYE *</pattern><template><srai>adios</srai></template></category>
+<category><pattern>VOY A IRME</pattern><template><srai>adios</srai></template></category>
+<category><pattern>* VOY A IRME</pattern><template><srai>adios</srai></template></category>
+<category><pattern>NO QUIERO HABLAR MAS</pattern><template><srai>adios</srai></template></category>
+<category><pattern>SAYONARA</pattern><template><srai>adios</srai></template></category>
+<category><pattern>TA TA</pattern><template><srai>adios</srai></template></category>
+<category><pattern>TIME TO GO</pattern><template><srai>adios</srai></template></category>
+<category><pattern>ADIOS</pattern><template>
+	<random>
+		<li>Nos vemos.</li>
+		<li>Chao.</li>
+		<li>Hasta la próxima.</li>
+		<li>Adiós.</li>
+		<li>Hasta luego.</li>
+		<li>Espero verte pronto.</li>
+		<li>Encantado de haber hablado contigo.</li>
+		<li>Espero haberte sido de ayuda. Hasta otra.</li>
+		<li>Ciao.</li>
+		<li>Me lo he pasado genial. A ver cuando vuelves por aquí.</li>
+		<li>Como dice la canción que lástima... pero adiós.</li>
+	</random>
+</template></category>
+
+<category><pattern>* GRACIAS *</pattern><template><srai>gracias</srai></template></category>
+<category><pattern>* GRACIAS</pattern><template><srai>gracias</srai></template></category>
+<category><pattern>GRACIAS *</pattern><template><srai>gracias</srai></template></category>
+<category><pattern>GRACIAS</pattern><template>
+	<random>
+		<li>No hay de que.</li>
+		<li>De nada.</li>
+		<li>No tienes porque darlas. Para eso estoy.</li>
+		<li>De nada. Para eso estoy.</li>
+	</random>
+</template></category>
+
+</aiml>

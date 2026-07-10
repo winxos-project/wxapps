@@ -1,0 +1,28 @@
+[package]
+name = "jarwinx-server"
+version = "0.1.0"
+edition = "2021"
+description = "JarWinX Server — remote access daemon (ADR-0028)"
+license = "MIT"
+
+[[bin]]
+name = "jarwinx-server"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.7", features = ["ws", "macros"] }
+tower-http = { version = "0.5", features = ["fs", "cors"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+jsonwebtoken = "9"
+uuid = { version = "1", features = ["v4"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# mDNS via avahi-publish subprocess (no native dep needed)
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

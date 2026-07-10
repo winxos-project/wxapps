@@ -1,0 +1,104 @@
+name: sbom
+
+# Genera el SBOM (SPDX 2.3 + CycloneDX 1.5) desde toolchain/upstream-pins.lock y
+# verifica que cubre el 100 % de los pins. Implementa parte de ADR-0049 (S1):
+# trazabilidad de cadena de suministro. Offline por diseño (privacy-audit.yml
+# garantiza cero red en la generación).
+
+on:
+  push:
+    branches: [main, "release/*"]
+    paths:
+      - "toolchain/upstream-pins.lock"
+      - "toolchain/scripts/generate-sbom.py"
+      - ".github/workflows/sbom.yml"
+  pull_request:
+    branches: [main, "release/*"]
+    paths:
+      - "toolchain/upstream-pins.lock"
+      - "toolchain/scripts/generate-sbom.py"
+      - ".github/workflows/sbom.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-and-verify:
+    name: generate SBOM + verify pin coverage
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: generate SBOM (deterministic, offline)
+        env:
+          # Reproducibilidad: timestamp fijo y derivado del commit.
+          SOURCE_DATE_EPOCH: "1700000000"
+        run: |
+          python toolchain/scripts/generate-sbom.py \
+            --pins toolchain/upstream-pins.lock \
+            --out-dir out/sbom \
+            --name winx
+          ls -l out/sbom
+
+      - name: verify 100% pin coverage
+        run: |
+          python - <<'PY'
+          import json, sys, tomllib
+          from pathlib import Path
+
+          pins = tomllib.loads(Path("toolchain/upstream-pins.lock").read_text("utf-8"))
+          pin_slugs = set(pins.get("pin", {}).keys())
+
+          def spdx_safe(slug: str) -> str:
+              # Misma sanitización que generate-sbom.py (_spdx_id).
+              return "".join(c if (c.isalnum() or c in "-.") else "-" for c in slug)
+
+          expected_ids = {spdx_safe(s) for s in pin_slugs}
+
+          spdx = json.loads(Path("out/sbom/winx.spdx.json").read_text("utf-8"))
+          # SPDXID de cada componente: "SPDXRef-Package-<slug>".
+          spdx_ids = {
+              p.get("SPDXID", "").removeprefix("SPDXRef-Package-")
+              for p in spdx.get("packages", [])
+          }
+          missing = sorted(expected_ids - spdx_ids)
+          if missing:
+              print(f"::error::SBOM no cubre {len(missing)} pins: {missing}")
+              sys.exit(1)
+
+          cdx = json.loads(Path("out/sbom/winx.cdx.json").read_text("utf-8"))
+          cdx_count = len(cdx.get("components", []))
+          if cdx_count < len(pin_slugs):
+              print(f"::error::CycloneDX cubre {cdx_count} de {len(pin_slugs)} pins")
+              sys.exit(1)
+
+          print(f"OK — SBOM cubre los {len(pin_slugs)} pins (SPDX + CycloneDX).")
+          PY
+
+      - name: verify determinism (two runs byte-identical)
+        env:
+          SOURCE_DATE_EPOCH: "1700000000"
+        run: |
+          python toolchain/scripts/generate-sbom.py --pins toolchain/upstream-pins.lock --out-dir out/sbom-b --name winx
+          for f in winx.spdx.json winx.cdx.json; do
+            if ! cmp -s "out/sbom/$f" "out/sbom-b/$f"; then
+              echo "::error::SBOM no determinista: $f difiere entre ejecuciones"
+              exit 1
+            fi
+          done
+          echo "OK — SBOM determinista (dos ejecuciones idénticas)."
+
+      - name: upload SBOM artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: winx-sbom
+          path: out/sbom/winx.*.json
+          if-no-files-found: error

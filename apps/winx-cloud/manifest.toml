@@ -1,0 +1,17 @@
+[package]
+id          = "winx-cloud"
+name        = "Cloud"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Cliente Nextcloud (WebDAV)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://network/cloud"
+exec       = "/usr/bin/winx-cloud"
+categories = ["Network"]

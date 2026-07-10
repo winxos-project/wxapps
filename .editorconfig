@@ -1,0 +1,67 @@
+# EditorConfig — WinX
+# https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# Kernel / C / C++  → 8-space tabs (Linux kernel coding style)
+[*.{c,h,S}]
+indent_style = tab
+indent_size = 8
+
+[*.{cpp,hpp,cc,hh,cxx}]
+indent_style = space
+indent_size = 4
+
+# Rust
+[*.rs]
+indent_style = space
+indent_size = 4
+max_line_length = 100
+
+# Python
+[*.py]
+indent_style = space
+indent_size = 4
+
+# Bash
+[*.sh]
+indent_style = space
+indent_size = 4
+
+# PowerShell
+[*.{ps1,psm1,psd1}]
+indent_style = space
+indent_size = 4
+
+# YAML
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+# JSON / TS / JS
+[*.{json,ts,tsx,js,jsx}]
+indent_style = space
+indent_size = 2
+
+# Makefiles — tabs obligatorias
+[{Makefile,*.mk}]
+indent_style = tab
+indent_size = 8
+
+# Markdown — no trim de trailing (line break significativo)
+[*.md]
+trim_trailing_whitespace = false
+indent_style = space
+indent_size = 2
+
+# Parches
+[*.patch]
+trim_trailing_whitespace = false
+insert_final_newline = false

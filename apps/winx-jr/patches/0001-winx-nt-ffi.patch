@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: WinX OS Project Contributors <dev@winx>
+Date: Thu, 01 Jan 2026 00:00:00 +0000
+Subject: [PATCH 0001] winx: add NT FFI bindings (stub)
+
+Adds a native FFI bridge from Bun's JavaScript FFI layer to WinX NT
+APIs (ntdll.dll, kernel32.dll).  This allows .wxapp TypeScript code
+to call NT system services without going through Wine's Win32 emulation.
+
+Key changes:
+- src/bun.js/bindings/winx/NtFFI.cpp       — NT handle/NTSTATUS types
+- src/bun.js/bindings/winx/NtFFI.h         — C++ ↔ JS bridge declarations
+- CMakeLists.txt                           — winx_nt_ffi target (conditional)
+
+TODO(@winx-jr): implement NtFFI.cpp stubs using NT syscall table from
+                kernel/winx-nt/syscalls.def
+
+Signed-off-by: WinX OS Project Contributors <dev@winx>
+---
+ CMakeLists.txt                          |  8 ++++++
+ src/bun.js/bindings/winx/NtFFI.cpp      | 20 ++++++++++++++++
+ src/bun.js/bindings/winx/NtFFI.h        | 30 +++++++++++++++++++++++
+ 3 files changed, 58 insertions(+)
+ create mode 100644 src/bun.js/bindings/winx/NtFFI.cpp
+ create mode 100644 src/bun.js/bindings/winx/NtFFI.h
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 0000000..0000001 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -0,0 +1,8 @@
++# WinX NT FFI — conditional build (only on winx targets)
++if(BUN_TARGET MATCHES "winx")
++  target_sources(bun PRIVATE
++    src/bun.js/bindings/winx/NtFFI.cpp
++  )
++  target_include_directories(bun PRIVATE
++    src/bun.js/bindings/winx
++  )
++endif()
+diff --git a/src/bun.js/bindings/winx/NtFFI.h b/src/bun.js/bindings/winx/NtFFI.h
+new file mode 100644
+index 0000000..0000001
+--- /dev/null
++++ b/src/bun.js/bindings/winx/NtFFI.h
+@@ -0,0 +1,30 @@
++// SPDX-License-Identifier: MIT
++// Copyright (c) 2026 WinX OS Project Contributors
++// WinX NT FFI bridge — stub header
++#pragma once
++// TODO(@winx-jr): implement NT handle/NTSTATUS JS bridge

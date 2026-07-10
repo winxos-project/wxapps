@@ -1,0 +1,131 @@
+name: privacy-audit
+
+# Auditoría de privacidad en dos capas:
+#   1. ESTÁTICA — grep agresivo contra patrones prohibidos.
+#   2. DINÁMICA — tcpdump durante boot/init de la ISO (cuando exista, Fase 6).
+#
+# Cualquier hit detiene el pipeline. Ver ADR-0003 (privacy by design).
+
+on:
+  push:
+    branches: [main, "release/*"]
+  pull_request:
+    branches: [main, "release/*"]
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: static — prohibited patterns
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: telemetría / analytics / crash-report
+        run: |
+          set -e
+          PATTERNS='analytics\.|telemetry\.|crashreport\.|sentry\.io|googletagmanager|segment\.io|mixpanel|amplitude|hotjar|fullstory|datadoghq|newrelic'
+          HITS=$(grep -rEn "$PATTERNS" \
+            --include='*.rs' --include='*.c' --include='*.h' \
+            --include='*.cpp' --include='*.hpp' \
+            --include='*.ts' --include='*.tsx' --include='*.js' \
+            --include='*.py' --include='*.sh' --include='*.ps1' \
+            --include='*.toml' --include='*.yml' --include='*.yaml' \
+            --exclude-dir=repos --exclude-dir=build --exclude-dir=.git \
+            . || true)
+          if [ -n "$HITS" ]; then
+            echo "::error::Patrones de telemetría detectados:"
+            echo "$HITS"
+            exit 1
+          fi
+          echo "✅ Sin telemetría estática"
+
+      - name: HWID / MAC / serial leakage
+        run: |
+          set -e
+          PATTERNS='hwid|machine-id\b|/sys/class/dmi/id/(product_serial|board_serial)|read_mac_address\b|getifaddrs.*sa_data'
+          HITS=$(grep -rEn -i "$PATTERNS" \
+            --include='*.rs' --include='*.c' --include='*.h' \
+            --include='*.cpp' --include='*.hpp' \
+            --include='*.ts' --include='*.js' --include='*.py' \
+            --exclude-dir=repos --exclude-dir=build --exclude-dir=.git \
+            . || true)
+          if [ -n "$HITS" ]; then
+            echo "::warning::Posibles lecturas de hardware-id (revisar manualmente):"
+            echo "$HITS"
+            # Warning, no fail — algunas pueden ser legítimas (HAL detection).
+            # PR review obligatorio en estos casos.
+          fi
+          echo "✅ Static HW-id check completado"
+
+      - name: dominios externos en código
+        run: |
+          set -e
+          # Whitelist canónica: store.winxos.eu, update.winxos.eu, cdn.winxos.eu,
+          # keys.winxos.eu y dominios upstream necesarios para descargas
+          # (kernel.org, github.com — solo en scripts de toolchain).
+          ALLOWED_RE='(winx\.org|kernel\.org|github\.com|githubusercontent\.com|gitea\.winx|w3\.org|ietf\.org|fsf\.org|gnu\.org|spdx\.org|reactos\.org|winehq\.org|kde\.org|gnome\.org|freedesktop\.org)'
+          # Buscar URLs http(s):// que NO matcheen la allowlist.
+          BAD=$(grep -rEhon 'https?://[a-zA-Z0-9._-]+' \
+                  --include='*.rs' --include='*.c' --include='*.h' \
+                  --include='*.cpp' --include='*.ts' --include='*.js' \
+                  --include='*.py' --include='*.sh' --include='*.ps1' \
+                  --include='*.toml' --include='*.yml' \
+                  --exclude-dir=repos --exclude-dir=build --exclude-dir=.git \
+                  . 2>/dev/null \
+                | sort -u \
+                | grep -Ev "$ALLOWED_RE" || true)
+          if [ -n "$BAD" ]; then
+            echo "::warning::URLs externas fuera de allowlist (revisar PR):"
+            echo "$BAD"
+            # Warning para no romper docs con ejemplos; PR review decide.
+          fi
+          echo "✅ URL allowlist check completado"
+
+  firewall:
+    name: deny-all firewall ruleset (ADR-0003)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: validar allowlist canónica (deny-all)
+        run: python3 tools/privacy/gen-nft-ruleset.py --check
+      - name: generar ruleset y comprobar política deny-all
+        run: |
+          set -e
+          python3 tools/privacy/gen-nft-ruleset.py -o /tmp/winx-deny-all.nft
+          cat /tmp/winx-deny-all.nft
+          # La cadena output DEBE tener policy drop (deny-all) y un drop final.
+          grep -q "hook output priority 0; policy drop;" /tmp/winx-deny-all.nft \
+            || { echo "::error::output chain no es deny-all"; exit 1; }
+          grep -q "flush ruleset" /tmp/winx-deny-all.nft
+          # Sin DNS externo: el unico DNS permitido es al resolver local.
+          # Permitido: DNS al resolver local (127.0.0.1) y la salida recursiva del
+          # propio resolver (meta skuid <unbound>). Cualquier OTRO DNS saliente => fallo.
+          if grep -E "udp dport 53 accept" /tmp/winx-deny-all.nft \
+               | grep -v "meta skuid" | grep -qv "127.0.0.1"; then
+            echo "::error::DNS permitido a resolver no-local (viola ADR-0003)"; exit 1
+          fi
+          echo "✅ ruleset deny-all válido"
+      - name: el rootfs instala y habilita winx-firewall.service
+        run: |
+          set -e
+          C=toolchain/scripts/iso/30-configure.sh
+          grep -q "gen-nft-ruleset.py" "$C" || { echo "::error::30-configure no genera el ruleset"; exit 1; }
+          grep -q "winx-firewall.service" "$C" || { echo "::error::winx-firewall.service no instalado"; exit 1; }
+          grep -q "sysinit.target.wants/winx-firewall.service" "$C" || { echo "::error::servicio no habilitado al boot"; exit 1; }
+          grep -q "nftables" toolchain/scripts/iso/20-packages.sh || { echo "::error::nftables no está en los paquetes del rootfs"; exit 1; }
+          echo "✅ wiring del rootfs verificado"
+
+  dynamic:
+    name: dynamic — tcpdump (placeholder Fase 6)
+    runs-on: ubuntu-24.04
+    if: false   # activar cuando exista ISO arrancable (Fase 6 DoD)
+    steps:
+      - run: 'echo "TODO: boot ISO en QEMU bajo tcpdump y asercion cero egress no-whitelisted"'

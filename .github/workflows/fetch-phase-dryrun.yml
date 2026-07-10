@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+#
+# fetch-phase-dryrun.yml — valida en CI que los scripts bash de descarga
+# de fases (toolchain/scripts/fetch-phase*.sh) parsean y reportan correctamente
+# sin tocar la red. Cubre la asimetría feature-parity .ps1 (host Win11) ↔
+# .sh (CI/WSL/in-target) exigida por PROJECT-GUIDELINES.md §3.4.
+
+name: fetch-phase dry-run
+
+on:
+  pull_request:
+    paths:
+      - "toolchain/scripts/fetch-phase*.sh"
+      - "toolchain/scripts/fetch-phase*.ps1"
+      - ".github/workflows/fetch-phase-dryrun.yml"
+  push:
+    branches: [main]
+    paths:
+      - "toolchain/scripts/fetch-phase*.sh"
+
+permissions:
+  contents: read
+
+jobs:
+  bash-dry-run:
+    name: bash --dry-run (${{ matrix.phase }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [phase2, phase3, phase5, phase7, phase8]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Lint script
+        run: shellcheck "toolchain/scripts/fetch-${{ matrix.phase }}.sh"
+
+      - name: Run --dry-run
+        run: |
+          chmod +x "toolchain/scripts/fetch-${{ matrix.phase }}.sh"
+          ./toolchain/scripts/fetch-${{ matrix.phase }}.sh --dry-run
+
+  pwsh-syntax:
+    name: pwsh syntax (${{ matrix.phase }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [phase2, phase3, phase5, phase7, phase8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Parse PowerShell script
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            "toolchain/scripts/fetch-${{ matrix.phase }}.ps1",
+            [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.ToString() }
+            exit 1
+          }
+          Write-Host "OK: fetch-${{ matrix.phase }}.ps1 parsea sin errores."

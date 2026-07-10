@@ -1,0 +1,16 @@
+{
+  "name": "winx-jr-runtime",
+  "version": "1.0.0",
+  "description": "WinX JS Runtime — Bun-based implementation of ADR-0006 (provisional until full Bun fork)",
+  "module": "src/main.ts",
+  "type": "module",
+  "scripts": {
+    "build": "bun build --compile --minify --sourcemap=none --target=bun-linux-x64-baseline src/main.ts --outfile ../../../out/winx-jr-linux-x64-baseline",
+    "build:arm64": "bun build --compile --minify --sourcemap=none --target=bun-linux-arm64 src/main.ts --outfile ../../../out/winx-jr-linux-arm64",
+    "dev": "bun run src/main.ts",
+    "test": "bun test tests/"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1" xmlns="http://alicebot.org/2001/AIML-1.0.1"
+      xmlns:html="http://www.w3.org/1999/xhtml"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://alicebot.org/2001/AIML-1.0.1 http://aitools.org/aiml/schema/AIML.xsd">
+
+  <!-- ============================================================
+       winxos.aiml — Base de conocimiento conversacional sobre WinX
+       (sistema operativo WinX / WinXOS y su asistente JarWinX).
+       Reemplaza al antiguo fichero de dominio (archivado en origen/).
+       Estilo: instructivo y paso a paso, con la misma filosofia
+       (srai para sinonimos, random para variedad, that para flujos).
+       Patrones sin acentos: la entrada se normaliza sin acentos.
+       ============================================================ -->
+
+  <!-- Introduccion del bot (la invoca CONNECT en respuestaGenerales) -->
+  <category><pattern>BEGINSTATEMENT</pattern>
+    <template>
+      Soy JarWinX, el asistente de WinX. Puedo explicarte que es WinX, sus modulos y arquitectura, como instalarlo y configurarlo, como usar el asistente JarWinX, y darte instrucciones paso a paso. Escribe "ayuda winx" para ver los temas.
+    </template>
+  </category>
+
+  <!-- Steering del tema hacia WinX (la invoca askspecifictopic en infoUsuario) -->
+  <category><pattern>WINXOSTOPIC</pattern><template>
+      <think><set name="topic">WinX</set></think>
+      <random>
+        <li>Por cierto, puedo contarte cosas sobre WinX. Prueba con "que es WinX".</li>
+        <li>Si te interesa el sistema WinX, preguntame lo que quieras.</li>
+        <li>Mi especialidad es WinX y su asistente JarWinX. Escribe "ayuda winx".</li>
+        <li>Recuerda que puedo ayudarte a instalar y configurar WinX paso a paso.</li>
+        <li>Estoy aqui para resolver tus dudas sobre WinX. Por donde empezamos?</li>
+      </random>
+    </template></category>
+
+  <!-- =====================  INDICE / AYUDA  ===================== -->
+  <category><pattern>AYUDA WINX</pattern><template>
+      <think><set name="topic">WinX</set></think>
+      Puedo ayudarte con: 1) Que es WinX. 2) Arquitectura y modulos. 3) JarWinX (el asistente IA). 4) Instalacion. 5) Instalar apps y paquetes. 6) Actualizar el sistema. 7) Configuracion. 8) Privacidad. 9) Atajos de teclado. 10) Solucion de problemas. Solo pregunta, por ejemplo "como instalo una app".
+  </template></category>
+  <category><pattern>AYUDA</pattern><template><srai>ayuda winx</srai></template></category>
+  <category><pattern>INDICE WINX</pattern><template><srai>ayuda winx</srai></template></category>
+  <category><pattern>TEMAS</pattern><template><srai>ayuda winx</srai></template></category>
+  <category><pattern>QUE PUEDES HACER</pattern><template><srai>ayuda winx</srai></template></category>
+  <category><pattern>SOPORTE</pattern><template><srai>ayuda winx</srai></template></category>
+
+  <!-- =====================  QUE ES WINX  ===================== -->
+  <category><pattern>QUE ES WINX</pattern><template>
+      <think><set name="topic">WinX</set></think>
+      WinX (tambien llamado WinXOS) es un sistema operativo libre y centrado en la privacidad, compatible con aplicaciones Win32, que funciona en x86-64 (Intel/AMD) y aarch64 (ARM64). Su nucleo combina un fork de Linux 6.18 LTS (WinX-Linux) con un subsistema de tipo NT (WinX-NT). La telemetria viene desactivada de forma permanente. Quieres que te hable de su arquitectura?
+  </template></category>
+  <category><pattern>QUE ES WINXOS</pattern><template><srai>que es winx</srai></template></category>
+  <category><pattern>QUE ES WINX OS</pattern><template><srai>que es winx</srai></template></category>
+  <category><pattern>QUE ES WINX *</pattern><template><srai>que es winx</srai></template></category>
+  <category><pattern>HABLAME DE WINX</pattern><template><srai>que es winx</srai></template></category>
+  <category><pattern>HABLAME DE WINX *</pattern><template><srai>que es winx</srai></template></category>
+  <category><pattern>CUENTAME WINX</pattern><template><srai>que es winx</srai></template></category>
+  <category><pattern>CUENTAME * WINX</pattern><template><srai>que es winx</srai></template></category>
+  <category><pattern>* QUE ES WINX *</pattern><template><srai>que es winx</srai></template></category>
+  <category><pattern>INFO WINX</pattern><template><srai>que es winx</srai></template></category>
+  <category><pattern>PARA QUE SIRVE WINX</pattern><template><srai>que es winx</srai></template></category>
+
+  <category><pattern>SI</pattern><that>QUIERES QUE TE HABLE DE SU ARQUITECTURA</that><template><srai>arquitectura winx</srai></template></category>
+
+  <!-- =====================  ARQUITECTURA / TIERS / MODULOS  ===================== -->
+  <category><pattern>ARQUITECTURA WINX</pattern><template>
+      <think><set name="topic">WinX</set></think>
+      WinX se organiza en 5 capas (tiers). Tier 0: el kernel (HAL, WinX-Linux, WinX-NT y el broker AKI). Tier 1: el sistema base sin interfaz (winxos-init, winx-libc, las DLL Win32, winx-cmd y winxos-pkg). Tier 2: el escritorio (compositor, menu inicio, WinX Settings, JarWinX Files y JarWinX Console). Tier 3: servicios opcionales (JarWinX Shell, voz, WinX-JR, JarWinX Server). Tier 4: aplicaciones addon en paquetes .wxpkg. La regla de oro: cada tier solo depende de los inferiores. Quieres detalle de algun tier?
+  </template></category>
+  <category><pattern>ARQUITECTURA</pattern><that>*</that><template><srai>arquitectura winx</srai></template></category>
+  <category><pattern>ARQUITECTURA DE WINX</pattern><template><srai>arquitectura winx</srai></template></category>
+  <category><pattern>MODULOS WINX</pattern><template><srai>arquitectura winx</srai></template></category>
+  <category><pattern>MODULOS DE WINX</pattern><template><srai>arquitectura winx</srai></template></category>
+  <category><pattern>COMPONENTES WINX</pattern><template><srai>arquitectura winx</srai></template></category>
+  <category><pattern>TIERS</pattern><template><srai>arquitectura winx</srai></template></category>
+  <category><pattern>CAPAS WINX</pattern><template><srai>arquitectura winx</srai></template></category>
+
+  <category><pattern>TIER 0</pattern><template>Tier 0 es el kernel (anillo 0): la HAL para x86-64 y aarch64, el fork de Linux 6.18 (WinX-Linux), el subsistema WinX-NT (gestores de procesos, memoria, E/S, objetos, registro y seguridad) y el broker AKI cargable como modulo.</template></category>
+  <category><pattern>TIER 0 *</pattern><template><srai>tier 0</srai></template></category>
+  <category><pattern>KERNEL WINX</pattern><template><srai>tier 0</srai></template></category>
+  <category><pattern>QUE ES EL KERNEL</pattern><template><srai>tier 0</srai></template></category>
+
+  <category><pattern>TIER 1</pattern><template>Tier 1 es el sistema base sin interfaz grafica: winxos-init (el PID 1), lsass, services.exe, csrss, winx-libc (un fork de glibc 2.40), las DLL Win32 (ntdll, kernel32, user32, gdi32, advapi32) y las herramientas winx-cmd, winxos-pkg, winxos-update y winxos-installer.</template></category>
+  <category><pattern>TIER 1 *</pattern><template><srai>tier 1</srai></template></category>
+
+  <category><pattern>TIER 2</pattern><template>Tier 2 es el escritorio (Wayland): el winxos-compositor, winx-uxtheme, el menu inicio y barra de tareas (Open-Shell), WinX Settings, JarWinX Files, JarWinX Console, el Administrador de Tareas y los applets (bloc de notas, calculadora, editor del registro).</template></category>
+  <category><pattern>TIER 2 *</pattern><template><srai>tier 2</srai></template></category>
+  <category><pattern>ESCRITORIO WINX</pattern><template><srai>tier 2</srai></template></category>
+
+  <category><pattern>TIER 3</pattern><template>Tier 3 son los servicios opcionales que no bloquean el arranque: JarWinX Shell (el asistente IA), winx-speech (voz, con whisper.cpp y Piper), WinX-JR (el runtime de apps .wxapp), JarWinX Server (acceso web remoto), JarWinX Meet y winx-firewall-gui.</template></category>
+  <category><pattern>TIER 3 *</pattern><template><srai>tier 3</srai></template></category>
+
+  <category><pattern>TIER 4</pattern><template>Tier 4 son los addons instalables en paquetes .wxpkg, fuera de la ISO base: VSCodium, LibreOffice, Firefox ESR, GIMP, Krita, VLC, OBS Studio, Thunderbird, JarWinX Tweaks y mas.</template></category>
+  <category><pattern>TIER 4 *</pattern><template><srai>tier 4</srai></template></category>
+
+  <!-- =====================  COMPONENTES CLAVE  ===================== -->
+  <category><pattern>QUE ES AKI</pattern><template>
+      <think><set name="topic">WinX</set></think>
+      AKI es el broker del sistema: vive en el Tier 0 y expone unas 40 herramientas (tools) por el protocolo MCP para que las aplicaciones y JarWinX realicen acciones del sistema (archivos, red, procesos, paquetes, energia, registro, audio, pantalla, voz, servicios) siempre con control de permisos y registro de auditoria.
+  </template></category>
+  <category><pattern>AKI</pattern><template><srai>que es aki</srai></template></category>
+  <category><pattern>QUE ES EL AKI</pattern><template><srai>que es aki</srai></template></category>
+  <category><pattern>* QUE ES AKI *</pattern><template><srai>que es aki</srai></template></category>
+  <category><pattern>BROKER</pattern><template><srai>que es aki</srai></template></category>
+  <category><pattern>MCP</pattern><template><srai>que es aki</srai></template></category>
+
+  <category><pattern>QUE ES WINX NT</pattern><template>WinX-NT es el subsistema de tipo Windows NT del kernel: implementa los gestores de procesos (PM), memoria (MM), entrada/salida (IO), objetos (OB), configuracion/registro (CM) y seguridad (SE/SRM). Es lo que permite ejecutar aplicaciones Win32 de forma nativa.</template></category>
+  <category><pattern>WINX NT</pattern><template><srai>que es winx nt</srai></template></category>
+  <category><pattern>QUE ES WINX LINUX</pattern><template>WinX-Linux es el fork de Linux 6.18 LTS que aporta el planificador, el sistema de archivos, los controladores y la IPC. Sobre el se monta el subsistema WinX-NT para la compatibilidad Win32.</template></category>
+  <category><pattern>WINX LINUX</pattern><template><srai>que es winx linux</srai></template></category>
+
+  <category><pattern>QUE ES WINX JR</pattern><template>WinX-JR es el runtime de JavaScript/TypeScript de WinX (un fork de Bun). Ejecuta las aplicaciones nativas .wxapp escritas en TypeScript.</template></category>
+  <category><pattern>WINX JR</pattern><template><srai>que es winx jr</srai></template></category>
+  <category><pattern>WXAPP</pattern><template>Una .wxapp es una aplicacion nativa de WinX escrita en TypeScript que corre sobre el runtime WinX-JR. Se instala desde el WinX Store o con winxos-pkg.</template></category>
+
+  <category><pattern>QUE ES JARWINX SERVER</pattern><template>JarWinX Server permite acceder a tu equipo WinX de forma remota desde un navegador web, de forma segura. Es un servicio opcional del Tier 3.</template></category>
+  <category><pattern>QUE ES JARWINX MEET</pattern><template>JarWinX Meet es la herramienta de reuniones: hace transcripcion automatica y un resumen al finalizar, usando reconocimiento de voz local.</template></category>
+
+  <!-- =====================  JARWINX (ASISTENTE IA)  ===================== -->
+  <category><pattern>QUE ES JARWINX</pattern><template>
+      <think><set name="topic">JarWinX</set></think>
+      JarWinX es el asistente de inteligencia artificial de WinX. Es 100% local: nunca envia datos a Internet y usa modelos de lenguaje instalados en tu equipo. Puede responder preguntas y ejecutar tareas del sistema a traves de las herramientas del AKI, siempre pidiendote confirmacion. Quieres saber como se usa?
+  </template></category>
+  <category><pattern>JARWINX</pattern><template><srai>que es jarwinx</srai></template></category>
+  <category><pattern>QUIEN ES JARWINX</pattern><template><srai>que es jarwinx</srai></template></category>
+  <category><pattern>ASISTENTE</pattern><template><srai>que es jarwinx</srai></template></category>
+  <category><pattern>ASISTENTE IA</pattern><template><srai>que es jarwinx</srai></template></category>
+  <category><pattern>* QUE ES JARWINX *</pattern><template><srai>que es jarwinx</srai></template></category>
+
+  <category><pattern>SI</pattern><that>QUIERES SABER COMO SE USA</that><template><srai>como uso jarwinx</srai></template></category>
+
+  <category><pattern>COMO USO JARWINX</pattern><template>
+      Puedes usar JarWinX de tres formas: 1) En la terminal: abre JarWinX Console y pulsa Ctrl+Shift+A para abrir el panel. 2) Como comando: jarwinx-shell ask "tu pregunta", jarwinx-shell do "una tarea" o jarwinx-shell chat. 3) Por voz: di "Oye JarWinX" y espera el pitido (si WinX Speech esta activo). Quieres ver los modos disponibles?
+  </template></category>
+  <category><pattern>COMO SE USA JARWINX</pattern><template><srai>como uso jarwinx</srai></template></category>
+  <category><pattern>COMO USAR JARWINX</pattern><template><srai>como uso jarwinx</srai></template></category>
+  <category><pattern>COMO HABLO CON JARWINX</pattern><template><srai>como uso jarwinx</srai></template></category>
+
+  <category><pattern>SI</pattern><that>QUIERES VER LOS MODOS DISPONIBLES</that><template><srai>modos de jarwinx</srai></template></category>
+  <category><pattern>MODOS DE JARWINX</pattern><template>JarWinX tiene cuatro modos: ASK para preguntar sin hacer cambios; DO para ejecutar una tarea en el sistema; CODE para generar codigo; y CHAT para conversar libremente. Para las acciones que modifican el sistema, JarWinX siempre te pide confirmacion antes de ejecutar.</template></category>
+  <category><pattern>MODOS JARWINX</pattern><template><srai>modos de jarwinx</srai></template></category>
+
+  <category><pattern>JARWINX PIDE PERMISO</pattern><template>Si. Para cualquier accion que modifique el sistema (mover archivos, instalar programas, cerrar apps), JarWinX muestra una confirmacion con el detalle exacto antes de actuar. Ademas, el registro de auditoria del AKI guarda todo lo que hace, y puedes revocar permisos en WinX Settings, en IA y MCP.</template></category>
+  <category><pattern>JARWINX ES SEGURO</pattern><template><srai>jarwinx pide permiso</srai></template></category>
+  <category><pattern>JARWINX ES PRIVADO</pattern><template>Si. Toda la inferencia de JarWinX es local: ningun dato sale de tu equipo. La transcripcion de voz usa whisper.cpp local y el registro de auditoria del AKI te deja revisar cada accion.</template></category>
+
+  <category><pattern>COMO CONFIGURO JARWINX</pattern><template>
+      Abre WinX Settings (Win+I) y ve a "IA y MCP", seccion JarWinX Shell. Alli eliges el modelo activo, el equilibrio velocidad/precision, el idioma de respuesta y puedes borrar el historial. Para anadir modelos, abre JarWinX Console y usa: ollama pull llama3 (8B), ollama pull phi3:mini (ligero, para poca RAM) o ollama pull codellama (programacion). Con "ollama list" ves los instalados.
+  </template></category>
+  <category><pattern>COMO CONFIGURO EL MODELO</pattern><template><srai>como configuro jarwinx</srai></template></category>
+  <category><pattern>CONFIGURAR JARWINX</pattern><template><srai>como configuro jarwinx</srai></template></category>
+  <category><pattern>CAMBIAR MODELO IA</pattern><template><srai>como configuro jarwinx</srai></template></category>
+  <category><pattern>DESCARGAR MODELO</pattern><template><srai>como configuro jarwinx</srai></template></category>
+
+  <!-- =====================  INSTALACION  ===================== -->
+  <category><pattern>COMO INSTALO WINX</pattern><template>
+      <think><set name="topic">WinX</set></think>
+      Para instalar WinX: 1) Descarga la imagen ISO para tu arquitectura (x86-64 o aarch64). 2) Graba la ISO en un USB de arranque. 3) Arranca el equipo desde el USB. 4) Sigue el winxos-installer (asistente grafico de instalacion). 5) En el primer arranque, el asistente de configuracion te guiara con el idioma, la cuenta de usuario, la privacidad y la red. Quieres el detalle del primer arranque?
+  </template></category>
+  <category><pattern>COMO INSTALO WINX *</pattern><template><srai>como instalo winx</srai></template></category>
+  <category><pattern>COMO SE INSTALA WINX</pattern><template><srai>como instalo winx</srai></template></category>
+  <category><pattern>INSTALAR WINX</pattern><template><srai>como instalo winx</srai></template></category>
+  <category><pattern>INSTALACION WINX</pattern><template><srai>como instalo winx</srai></template></category>
+  <category><pattern>INSTALACION DE WINX</pattern><template><srai>como instalo winx</srai></template></category>
+  <category><pattern>COMO INSTALAR EL SISTEMA</pattern><template><srai>como instalo winx</srai></template></category>
+
+  <category><pattern>SI</pattern><that>QUIERES EL DETALLE DEL PRIMER ARRANQUE</that><template><srai>primer arranque</srai></template></category>
+  <category><pattern>PRIMER ARRANQUE</pattern><template>En el primer arranque, WinX abre el asistente de configuracion inicial con estos pasos: 1) Idioma, region, zona horaria y teclado. 2) Crear tu cuenta de usuario (nombre, contrasena y nombre visible). 3) Privacidad: te confirma que la telemetria esta desactivada de forma permanente. 4) Conectar a la red (opcional, lo puedes hacer luego en WinX Settings, Red). 5) Listo: carga el escritorio.</template></category>
+  <category><pattern>CONFIGURACION INICIAL</pattern><template><srai>primer arranque</srai></template></category>
+  <category><pattern>ASISTENTE DE CONFIGURACION</pattern><template><srai>primer arranque</srai></template></category>
+
+  <!-- =====================  PAQUETES / APPS  ===================== -->
+  <category><pattern>COMO INSTALO UNA APP</pattern><template>
+      <think><set name="topic">WinX</set></think>
+      Tienes dos formas. Con interfaz grafica: abre el WinX Store desde el menu inicio, busca la app, pulsa Instalar y confirma. Por terminal: abre JarWinX Console y escribe "winxos-pkg install nombre". Quieres ver los comandos de la terminal?
+  </template></category>
+  <category><pattern>COMO INSTALO UNA APLICACION</pattern><template><srai>como instalo una app</srai></template></category>
+  <category><pattern>COMO INSTALO *</pattern><template><srai>como instalo una app</srai></template></category>
+  <category><pattern>INSTALAR APP</pattern><template><srai>como instalo una app</srai></template></category>
+  <category><pattern>INSTALAR UNA APP</pattern><template><srai>como instalo una app</srai></template></category>
+  <category><pattern>INSTALAR PROGRAMAS</pattern><template><srai>como instalo una app</srai></template></category>
+  <category><pattern>COMO INSTALO PROGRAMAS</pattern><template><srai>como instalo una app</srai></template></category>
+
+  <category><pattern>SI</pattern><that>QUIERES VER LOS COMANDOS DE LA TERMINAL</that><template><srai>winxos pkg</srai></template></category>
+  <category><pattern>WINXOS PKG</pattern><template>winxos-pkg es el gestor de paquetes por terminal. Comandos: "winxos-pkg search nombre" para buscar, "winxos-pkg install nombre" para instalar, "winxos-pkg remove nombre" para desinstalar, "winxos-pkg list" para listar instaladas, "winxos-pkg info nombre" para ver detalles y "winxos-pkg upgrade" para actualizar todo. Tambien puedes instalar un archivo local con "winxos-pkg install ruta/al/paquete.wxpkg".</template></category>
+  <category><pattern>WINXOS PKG *</pattern><template><srai>winxos pkg</srai></template></category>
+  <category><pattern>GESTOR DE PAQUETES</pattern><template><srai>winxos pkg</srai></template></category>
+  <category><pattern>COMANDOS DE PAQUETES</pattern><template><srai>winxos pkg</srai></template></category>
+
+  <category><pattern>QUE ES EL WINX STORE</pattern><template>El WinX Store es la tienda grafica de aplicaciones. Lo abres desde el menu inicio o con el comando winxos-store. Buscas la app, lees su descripcion y valoraciones, pulsas Instalar y confirmas. Tambien gestiona actualizaciones (pestana Actualizaciones) y desinstalaciones (pestana Biblioteca).</template></category>
+  <category><pattern>WINX STORE</pattern><template><srai>que es el winx store</srai></template></category>
+  <category><pattern>TIENDA DE APPS</pattern><template><srai>que es el winx store</srai></template></category>
+  <category><pattern>DESINSTALAR APP</pattern><template>Para desinstalar: por terminal "winxos-pkg remove nombre"; o en el WinX Store, pestana Biblioteca, clic derecho en la app y "Desinstalar".</template></category>
+  <category><pattern>COMO DESINSTALO *</pattern><template><srai>desinstalar app</srai></template></category>
+
+  <!-- =====================  ACTUALIZACIONES  ===================== -->
+  <category><pattern>COMO ACTUALIZO WINX</pattern><template>
+      WinX actualiza el sistema operativo aparte de las apps. Por terminal: "winxos-update check" para comprobar, "winxos-update install" para descargar e instalar y "winxos-update history" para el historial. Tambien desde WinX Settings, Sistema, Actualizaciones. Las descargas vienen firmadas digitalmente y nunca se instalan sin tu confirmacion.
+  </template></category>
+  <category><pattern>COMO ACTUALIZO EL SISTEMA</pattern><template><srai>como actualizo winx</srai></template></category>
+  <category><pattern>ACTUALIZAR WINX</pattern><template><srai>como actualizo winx</srai></template></category>
+  <category><pattern>ACTUALIZAR EL SISTEMA</pattern><template><srai>como actualizo winx</srai></template></category>
+  <category><pattern>WINXOS UPDATE</pattern><template><srai>como actualizo winx</srai></template></category>
+  <category><pattern>COMO ACTUALIZO LAS APPS</pattern><template>Para actualizar aplicaciones: por terminal "winxos-pkg upgrade" (todas) o "winxos-pkg upgrade nombre" (una). Con interfaz grafica, en el WinX Store, pestana Actualizaciones, pulsa "Actualizar todo".</template></category>
+
+  <!-- =====================  CONFIGURACION  ===================== -->
+  <category><pattern>COMO CONFIGURO WINX</pattern><template>
+      La configuracion esta en WinX Settings (Win+I o desde el menu inicio). Alli tienes Apariencia (temas), Red (Wi-Fi/Ethernet), Sistema (actualizaciones y almacenamiento), Servicios (activar voz WinX Speech, etc.) e IA y MCP (configurar JarWinX y los permisos del AKI). Sobre que quieres ajustar?
+  </template></category>
+  <category><pattern>CONFIGURACION WINX</pattern><template><srai>como configuro winx</srai></template></category>
+  <category><pattern>CONFIGURAR WINX</pattern><template><srai>como configuro winx</srai></template></category>
+  <category><pattern>WINX SETTINGS</pattern><template><srai>como configuro winx</srai></template></category>
+  <category><pattern>AJUSTES WINX</pattern><template><srai>como configuro winx</srai></template></category>
+  <category><pattern>COMO CAMBIO LA APARIENCIA</pattern><template>Abre WinX Settings (Win+I) y ve a Apariencia para cambiar el tema, los colores y el modo claro/oscuro.</template></category>
+  <category><pattern>COMO ME CONECTO A LA RED</pattern><template>Abre WinX Settings (Win+I), seccion Red, y elige tu Wi-Fi o Ethernet. Tambien puedes hacerlo durante el primer arranque.</template></category>
+
+  <!-- =====================  PRIVACIDAD  ===================== -->
+  <category><pattern>PRIVACIDAD WINX</pattern><template>
+      WinX esta disenado con privacidad por defecto: la telemetria esta desactivada de forma permanente y no se puede activar. El asistente JarWinX hace toda la inferencia en local, la voz se transcribe en local con whisper.cpp, y el registro de auditoria del AKI te deja ver y revocar cada permiso. El banner de arranque muestra "WinX Privacy: telemetry OFF".
+  </template></category>
+  <category><pattern>PRIVACIDAD</pattern><template><srai>privacidad winx</srai></template></category>
+  <category><pattern>TELEMETRIA</pattern><template><srai>privacidad winx</srai></template></category>
+  <category><pattern>WINX RECOGE DATOS</pattern><template><srai>privacidad winx</srai></template></category>
+  <category><pattern>* PRIVACIDAD *</pattern><template><srai>privacidad winx</srai></template></category>
+
+  <!-- =====================  ATAJOS DE TECLADO  ===================== -->
+  <category><pattern>ATAJOS DE TECLADO</pattern><template>
+      Atajos utiles de WinX: Win abre el menu inicio; Win+E abre JarWinX Files; Win+tilde abre JarWinX Console; Ctrl+Shift+A abre el panel de JarWinX en la terminal; Ctrl+Shift+Esc abre el Administrador de Tareas; Win+I abre WinX Settings; y Alt+F4 cierra la ventana o apaga desde el escritorio.
+  </template></category>
+  <category><pattern>ATAJOS</pattern><template><srai>atajos de teclado</srai></template></category>
+  <category><pattern>ATAJOS WINX</pattern><template><srai>atajos de teclado</srai></template></category>
+  <category><pattern>TECLAS RAPIDAS</pattern><template><srai>atajos de teclado</srai></template></category>
+  <category><pattern>COMO ABRO LA TERMINAL</pattern><template>Abre JarWinX Console desde el menu inicio o con el atajo Win+tilde. Tambien puedes lanzarla escribiendo su nombre en la busqueda del menu inicio.</template></category>
+  <category><pattern>COMO ABRO LOS ARCHIVOS</pattern><template>Abre JarWinX Files (el explorador de archivos) con Win+E, o desde el menu inicio.</template></category>
+
+  <!-- =====================  SOPORTE / PROBLEMAS  ===================== -->
+  <category><pattern>TENGO UN PROBLEMA</pattern><template>
+      Cuentame que falla y te oriento. Problemas frecuentes de instalacion de apps: "paquete no encontrado" (verifica el nombre con winxos-pkg search), "firma invalida" (el paquete puede estar corrupto, no lo instales), "dependencia no satisfecha" (instala antes la dependencia indicada) o "espacio insuficiente" (libera espacio en C: desde WinX Settings, Almacenamiento).
+  </template></category>
+  <category><pattern>NO ME FUNCIONA *</pattern><template><srai>tengo un problema</srai></template></category>
+  <category><pattern>TENGO UN ERROR *</pattern><template><srai>tengo un problema</srai></template></category>
+  <category><pattern>SOLUCION DE PROBLEMAS</pattern><template><srai>tengo un problema</srai></template></category>
+  <category><pattern>NO PUEDO INSTALAR *</pattern><template><srai>tengo un problema</srai></template></category>
+  <category><pattern>COMO APAGO EL EQUIPO</pattern><template>Para apagar o reiniciar: usa el boton de encendido en el menu inicio, o Alt+F4 en el escritorio, o por terminal "shutdown -h now" (apagar) y "shutdown -r now" (reiniciar).</template></category>
+
+  <!-- Cierre de flujos si/no genericos dentro del tema WinX -->
+  <category><pattern>NO</pattern><that>QUIERES *</that><template>De acuerdo. Si necesitas otra cosa sobre WinX, escribe "ayuda winx".</template></category>
+
+</aiml>

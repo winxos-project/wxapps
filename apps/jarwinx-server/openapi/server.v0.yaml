@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+#
+# Contrato HTTP/WS de jarwinx-serverd (Tier 3). Opt-in, deny-all por defecto.
+# Estado: v0 (borrador, no congelado). Ver ADR-0028.
+openapi: 3.1.0
+info:
+  title: JarWinX Server API
+  version: "0.0.0"
+  description: |
+    API de `jarwinx-serverd`. Sirve apps `.wxapp` web + JarWinX Web Shell y
+    expone un AKI Bridge controlado por whitelist. Autenticación PAM + JWT
+    Ed25519. Servicio opt-in; deshabilitado por defecto.
+  license:
+    name: MIT
+servers:
+  - url: https://127.0.0.1:7821/v0
+    description: Daemon local (TLS, puerto por defecto, configurable)
+paths:
+  /health:
+    get:
+      summary: Estado del daemon
+      operationId: getHealth
+      responses:
+        "200":
+          description: Daemon operativo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: [ok] }
+                  version: { type: string }
+                  exposure: { type: string, enum: [localhost, lan] }
+  /auth/login:
+    post:
+      summary: Autenticar contra PAM y emitir JWT
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                password: { type: string, format: password }
+                totp: { type: string, description: "Código TOTP (opcional, v1.5+)" }
+      responses:
+        "200":
+          description: Autenticado. JWT entregado en cookie HttpOnly.
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+              description: "winx_session=<jwt>; HttpOnly; Secure; SameSite=Strict"
+        "401": { description: Credenciales inválidas }
+        "429": { description: Rate limit excedido (5/min/IP) }
+  /auth/logout:
+    post:
+      summary: Cerrar sesión (invalida cookie)
+      operationId: logout
+      security: [{ cookieAuth: [] }]
+      responses:
+        "204": { description: Sesión cerrada }
+  /apps:
+    get:
+      summary: Listar apps .wxapp web disponibles
+      operationId: listApps
+      security: [{ cookieAuth: [] }]
+      responses:
+        "200":
+          description: Lista de apps
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/AppSummary" }
+        "401": { description: No autenticado }
+  /apps/{appId}/{path}:
+    parameters:
+      - { name: appId, in: path, required: true, schema: { type: string } }
+      - { name: path, in: path, required: true, schema: { type: string } }
+    get:
+      summary: Servir assets estáticos del bundle web de una app
+      operationId: serveAppAsset
+      security: [{ cookieAuth: [] }]
+      responses:
+        "200": { description: Asset }
+        "401": { description: No autenticado }
+        "404": { description: No encontrado }
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: winx_session
+  schemas:
+    AppSummary:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        version: { type: string }
+        icon: { type: string }
+        entry: { type: string, description: "Ruta del bundle de entrada" }
+# WS /v0/api/aki: puente AKI/MCP controlado por whitelist (no representable en
+# OpenAPI 3.1). Tools y paths solo si están en [aki.whitelist]. Paths siempre
+# prohibidos: /etc/, /proc/, /sys/, /run/winx/. Toda llamada se audita.
+# Documentado en ROADMAP F5.

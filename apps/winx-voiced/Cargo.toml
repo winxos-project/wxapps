@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+
+[package]
+name        = "winx-voiced"
+version     = "0.1.0"
+edition     = "2021"
+rust-version = "1.79"
+description = "JarWinX voice dispatch — mesh proximity routing + audio policy (ADR-0085)"
+license     = "MIT"
+
+[lib]
+name = "winx_voiced"
+path = "src/lib.rs"
+
+[[bin]]
+name = "winx-voiced"
+path = "src/main.rs"
+
+[dependencies]
+serde      = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow     = "1"
+
+[profile.release]
+opt-level = 2
+strip     = true

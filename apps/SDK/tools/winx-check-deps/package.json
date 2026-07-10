@@ -1,0 +1,11 @@
+{
+  "name": "winx-check-deps",
+  "version": "0.1.0-stub",
+  "description": "Validates package.json of a .wxapp against WinX dependency policy",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "winx-check-deps": "src/index.ts"
+  },
+  "engines": { "bun": ">=1.1.0" }
+}

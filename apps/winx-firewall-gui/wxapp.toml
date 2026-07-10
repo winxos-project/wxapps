@@ -1,0 +1,38 @@
+[app]
+id           = "winx-firewall-gui"
+display_name = "Firewall"
+version      = "0.1.0-dev"
+runtime      = "WinX OS JR"
+
+[app.permissions]
+aki = []
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA (patrón de referencia P1) ──
+[[app.tools]]
+id      = "firewall.status"
+level   = "L1"
+summary = "Estado de la cadena OUTPUT y reglas nftables"
+params  = []
+
+[[app.tools]]
+id      = "firewall.add"
+level   = "L2"
+summary = "Añade una regla a la cadena OUTPUT"
+params  = ["rule"]
+
+[[app.tools]]
+id      = "firewall.remove"
+level   = "L2"
+summary = "Elimina una regla por su handle"
+params  = ["handle"]
+
+[[app.tools]]
+id      = "firewall.policy"
+level   = "L3"
+summary = "Cambia la política por defecto de la cadena (accept/drop)"
+params  = ["policy"]
+
+[app.web]
+web_entry  = "index.html"
+min_width  = 760
+min_height = 520

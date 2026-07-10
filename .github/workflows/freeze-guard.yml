@@ -1,0 +1,80 @@
+name: freeze-guard
+
+# RF3 — ABI freeze gate.
+# Blocks any PR that modifies frozen v1 contracts. Human approval required
+# (PROJECT-GUIDELINES.md §8.3) before merging changes to these paths.
+# See ADR-0037 for the freeze policy.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  frozen-paths:
+    name: ABI freeze — detect changes to frozen contracts
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Collect changed files in PR
+        id: changed
+        run: |
+          BASE="${{ github.event.pull_request.base.sha }}"
+          HEAD="${{ github.event.pull_request.head.sha }}"
+          git diff --name-only "$BASE" "$HEAD" > /tmp/changed.txt
+          echo "=== changed files ==="
+          cat /tmp/changed.txt
+
+      - name: Check frozen contract paths
+        id: guard
+        run: |
+          FROZEN_PATTERNS=(
+            "^kernel/winx-nt/syscalls\.def"
+            "^kernel/aki/"
+            "^openapi/store\.v1\.yaml"
+            "^openapi/update\.v1\.yaml"
+            "^docs/specs/wxpkg-format\.md"
+            "^docs/WinX_themes\.md"
+            "^docs/FONTAWESOME-Icons\.md"
+            "^icons/pin\.txt"
+            "^docs/12_FileSystem\.md"
+            "^subsystems/PE-DLL-FREEZE\.md"
+          )
+
+          VIOLATIONS=""
+          while IFS= read -r FILE; do
+            for PATTERN in "${FROZEN_PATTERNS[@]}"; do
+              if echo "$FILE" | grep -qE "$PATTERN"; then
+                VIOLATIONS+="  - $FILE (pattern: $PATTERN)\n"
+                break
+              fi
+            done
+          done < /tmp/changed.txt
+
+          if [ -n "$VIOLATIONS" ]; then
+            echo "FROZEN_VIOLATIONS<<EOF" >> "$GITHUB_OUTPUT"
+            printf '%b' "$VIOLATIONS" >> "$GITHUB_OUTPUT"
+            echo "EOF" >> "$GITHUB_OUTPUT"
+            echo "has_violations=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_violations=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fail if frozen contracts modified
+        if: steps.guard.outputs.has_violations == 'true'
+        run: |
+          echo "::error::RF3 ABI freeze violated. The following files are frozen in v1.0 and require human approval (§8.3) + an explicit ADR before modification:"
+          printf '%b' "${{ steps.guard.outputs.FROZEN_VIOLATIONS }}"
+          echo ""
+          echo "See ADR-0037 and PROJECT-GUIDELINES.md §8.3 for the process."
+          exit 1
+
+      - name: Report clean
+        if: steps.guard.outputs.has_violations == 'false'
+        run: echo "freeze-guard OK — no frozen contracts modified."

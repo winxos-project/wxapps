@@ -1,0 +1,68 @@
+[app]
+id           = "org.winx.jarwinx.avatar"
+display_name = "JarWinX Avatar"
+icon         = "icons/256.png"
+runtime      = "winx-jr"
+runtime_version = ">=1.0.0"
+version      = "0.1.0"
+category     = "system"
+summary      = "Avatar flotante de sistema que refleja el estado operativo de la IA"
+description  = """
+Avatar flotante siempre visible inspirado en los asistentes de escritorio
+clásicos. Muestra una nube densa de partículas circulares animadas cuyo color
+refleja el estado del agente Intelligence en tiempo real:
+
+  · Blanco   — inactivo / en espera
+  · Cian     — observando el sistema (background)
+  · Rojo     — pensando / razonando
+  · Ámbar    — trabajando de forma autónoma
+  · Verde    — comunicando / respondiendo
+  · Azul     — corrigiendo / refinando
+  · Violeta  — preguntando al humano (atención por voz)
+  · Gris     — en pausa (kill-switch)
+
+El avatar es arrastrable, reside siempre por encima de cualquier ventana,
+da feedback visual permanente del trabajo autónomo del agente y, cuando éste
+tiene dudas, formula la pregunta por voz (TTS) y escucha la respuesta (STT).
+Ofrece acceso rápido mediante clic derecho a las aplicaciones JarWinX
+relacionadas: Intelligence, Shell, Settings y otras.
+
+Requiere JarWinX Server activo para el modo web; en modo nativo opera
+directamente sobre WinX OS JR con acceso al bus InterWinX.
+"""
+source_url   = "https://github.com/winx-os/intelligence"
+
+[app.permissions]
+filesystem   = []
+network      = []
+aki          = ["notifications.send"]
+notifications = true
+# Micrófono habilitado para escuchar la respuesta del humano (STT) cuando el
+# agente pregunta por voz. La síntesis (TTS) no requiere micrófono.
+microphone   = true
+camera       = false
+interwinx    = true
+
+[app.service]
+# El avatar es la superficie de presencia viva del escritorio: debe estar
+# siempre presente para reflejar el trabajo autónomo del agente. Se ejecuta
+# como overlay persistente (sin ventana de aplicación al uso).
+background    = true
+autostart     = "on_login"
+# No declara autonomía propia: el avatar no toma decisiones ni ejecuta acciones
+# del sistema; solo refleja la presencia del servicio Intelligence y media la
+# voz. Por eso autonomous_aki está vacío y el control máximo es C0.
+autonomous_aki = []
+max_autonomous_control = "C0"
+# Canal del que consume la presencia (debe coincidir con el del servicio
+# Intelligence y con PRESENCE_CHANNEL de @winx/web-bridge).
+presence_channel = "org.winx.intelligence:state.changed"
+# Habilita el diálogo por voz (TTS pregunta + STT respuesta) en estado "asking".
+voice_interaction = true
+
+[app.web]
+jarwinx_server_eligible = true
+web_entry    = "index.html"
+kiosk_mode   = false
+min_width    = 120
+min_height   = 120

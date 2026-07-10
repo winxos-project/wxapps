@@ -1,0 +1,49 @@
+[Unit]
+Description=WinX Voice Bridge — ESP32-S3 ↔ JarWinX HTTP gateway (Tier 3)
+Documentation=https://winxos.dev/docs/voice-bridge
+After=network.target jarwinx-shell.service
+Wants=jarwinx-shell.service
+
+[Service]
+Type=simple
+User=winx
+Group=winx
+WorkingDirectory=/opt/winxos
+
+ExecStart=/usr/local/bin/winx-voice-bridge
+Restart=on-failure
+RestartSec=3s
+
+# ── Entorno ──────────────────────────────────────────────────────────────
+Environment=JARWINX_SOCKET=/run/winx/jarwinx.sock
+Environment=SPEECH_SOCKET=/run/winx/speech.sock
+Environment=VOICE_BRIDGE_PORT=8765
+Environment=WHISPER_PATH=/usr/local/bin/whisper-cli
+Environment=WHISPER_MODEL=/opt/winxos/models/whisper/ggml-base.bin
+Environment=PIPER_PATH=/usr/local/bin/piper
+Environment=PIPER_MODEL=/opt/winxos/models/piper/es_ES-davefx-medium.onnx
+Environment=STT_LANG=es
+# Telemetría deshabilitada — invariante de privacidad
+Environment=WINX_TELEMETRY=OFF
+# Nivel de log: error | warn | info | debug | trace
+Environment=RUST_LOG=winx_voice_bridge=info,warn
+
+# ── Hardening ────────────────────────────────────────────────────────────
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+# /run/winx contiene los sockets IPC de WinXOS
+ReadWritePaths=/run/winx /tmp
+# Modelo whisper y piper son read-only
+ReadOnlyPaths=/opt/winxos/models
+
+# ── Límites de recursos ──────────────────────────────────────────────────
+# whisper puede necesitar bastante RAM para el modelo
+MemoryMax=2G
+CPUQuota=80%
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

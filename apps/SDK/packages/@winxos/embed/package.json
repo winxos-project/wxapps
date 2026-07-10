@@ -1,0 +1,25 @@
+{
+  "name": "@winxos/embed",
+  "version": "0.1.0",
+  "description": "Loaders perezosos de motores web (Monaco/xterm/pdf.js) para winx-jr (patron P2)",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./monaco": "./src/monaco.ts",
+    "./xterm": "./src/xterm.ts",
+    "./pdf": "./src/pdf.ts"
+  },
+  "peerDependencies": {
+    "monaco-editor": "*",
+    "xterm": "*",
+    "pdfjs-dist": "*"
+  },
+  "peerDependenciesMeta": {
+    "monaco-editor": { "optional": true },
+    "xterm": { "optional": true },
+    "pdfjs-dist": { "optional": true }
+  }
+}

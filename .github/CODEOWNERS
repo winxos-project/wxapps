@@ -1,0 +1,47 @@
+# WinX CODEOWNERS — controla quién aprueba cambios sensibles.
+# Sintaxis: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default: core team
+*                                       @winx-os/core
+
+# Tier 0 — kernel y subsistema NT
+/kernel/                                @winx-os/kernel
+/kernel/winx-nt/syscalls.def            @winx-os/abi-council   # ABI FREEZE v1.0
+/kernel/aki/                            @winx-os/aki-team @winx-os/security
+
+# Tier 1 — sistema base
+/subsystems/                            @winx-os/base
+
+# Tier 2 + 3 — desktop y servicios
+/apps/                                  @winx-os/desktop
+/apps/jarwinx-shell/                      @winx-os/jarwinx-team
+/apps/jarwinx-meet/                       @winx-os/jarwinx-team
+/apps/jarwinx-mesh/                       @winx-os/jarwinx-team
+
+# Tier 4
+/addons/                                @winx-os/addons
+
+# Toolchain y CI
+/toolchain/                             @winx-os/build
+/.github/workflows/                     @winx-os/build @winx-os/security
+/Makefile                               @winx-os/build
+/rust-toolchain.toml                    @winx-os/build
+
+# Documentación arquitectónica (bloqueada para agentes IA por sí solos)
+/README.md                              @winx-os/architecture
+/01_*.md                                @winx-os/architecture
+/02_*.md                                @winx-os/architecture
+/03_*.md                                @winx-os/architecture
+/04_*.md                                @winx-os/architecture
+/05_*.md                                @winx-os/architecture
+/06_*.md                                @winx-os/architecture
+/07_*.md                                @winx-os/architecture
+/08_*.md                                @winx-os/architecture
+/Estructura_WinX_SRC.md                 @winx-os/architecture
+/ROADMAP.md                             @winx-os/architecture
+/docs/decisions/                        @winx-os/architecture
+
+# Licencias y políticas — solo core
+/LICENSE                                @winx-os/core
+/SECURITY.md                            @winx-os/security
+/.github/PROJECT-GUIDELINES.md        @winx-os/architecture @winx-os/core

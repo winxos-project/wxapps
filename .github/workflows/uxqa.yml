@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+name: uxqa
+
+on:
+  push:
+    branches: [main, "release/*"]
+  pull_request:
+    branches: [main, "release/*"]
+
+permissions:
+  contents: read
+
+jobs:
+  visual-diff:
+    name: UX visual diff (perceptualdiff)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: install perceptualdiff
+        run: sudo apt-get update && sudo apt-get install -y perceptualdiff
+
+      - name: validate thresholds manifest
+        run: python3 -c "import json; json.load(open('tests/integration/uxqa/thresholds.json'))"
+
+      - name: run uxqa diff
+        # No live ISO is booted in CI, so there is no candidate capture yet:
+        # compare.py degrades to a smoke run (writes report, exits 0). When a
+        # downstream job uploads out/uxqa/candidate the diff becomes real.
+        run: |
+          python3 tests/integration/uxqa/compare.py \
+            --reference tests/integration/uxqa/baseline \
+            --candidate out/uxqa/candidate \
+            --thresholds tests/integration/uxqa/thresholds.json \
+            --report out/uxqa/report.html
+
+      - name: upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uxqa-report
+          path: out/uxqa/
+          if-no-files-found: ignore

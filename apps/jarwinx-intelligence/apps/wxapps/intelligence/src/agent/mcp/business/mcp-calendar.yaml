@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# MCP empresarial — calendar CalDAV/Google BYOK (M6.10).
+name: calendar
+transport: sse
+sseUrl: http://localhost:18450/sse
+postUrl: http://localhost:18450/rpc
+cLevel: C2
+enabled: false

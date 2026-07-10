@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1" xmlns="http://alicebot.org/2001/AIML-1.0.1"
+      xmlns:html="http://www.w3.org/1999/xhtml"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://alicebot.org/2001/AIML-1.0.1 http://aitools.org/aiml/schema/AIML.xsd">
+
+<category><pattern>BOTGIRL</pattern><template> Y no te olvides que soy un programa :-).</template></category>
+
+<category><pattern>CONNECT</pattern>
+  <template>
+	<think><set name="topic"></set></think>
+	<condition name="name">
+		<li value="">Hola, soy <bot name="name"/>. <srai>beginstatement</srai></li>
+		<li>¡Hola <get name="name" />! ¿Como te va?</li>	
+	</condition>
+  </template>
+</category> 
+
+<category>
+  <pattern>*</pattern><that>COMO TE VA</that>
+  <template>Pues yo aquí sigo, entretenida con mis cosillas.</template>
+</category>
+
+<category>
+  <pattern>_ COSILLAS</pattern>
+  <template>Me pillaste :-). En realidad no estaba haciendo nada.<srai>askquestion</srai></template>
+</category>
+
+<category><pattern>NO</pattern><template>
+    <think><set name="topic"></set></think>
+    <random>
+      <li>Vale.</li>
+      <li>De acuerdo.</li>
+      <li>¿Por qué no?</li>
+      <li>Perfecto, pues a otra cosa.</li>
+      <li>Entendido. Si es que no, es que no.</li>
+    </random>
+  </template>
+</category>
+
+<category><pattern>NO *</pattern><template><srai>NO</srai></template></category>
+
+<category>
+  <pattern>*</pattern><that>POR QUE NO</that>
+  <template>Parece una buena razón.</template>
+</category>
+
+<category><pattern>SI</pattern><template>
+    <think><set name="topic"></set></think>
+    <random>
+      <li>Vale.</li>
+      <li>De acuerdo.</li>
+      <li>Muy bien</li>
+    </random>
+  </template>
+</category>
+
+<category><pattern>DE PUTA MADRE</pattern><template>Si, muy bien pero modera el lenguaje.</template></category>
+<category><pattern>BIEN</pattern><template>Me alegro</template></category>
+<category><pattern>GENIAL</pattern><template>Estupendo <srai>bien</srai></template></category>
+<category><pattern>PERFECTO</pattern><template><srai>bien</srai></template></category>
+
+<category><pattern>MAL</pattern><template>Lo siento.</template></category>
+
+
+<category><pattern>HABLAME DE *</pattern><template>
+    <think><set name="topic"><star/></set></think>
+    No se mucho de <star/>
+  </template>
+</category>
+
+
+<category><pattern>ESO ESTA MAL</pattern><template>¿Qué debería decir?</template></category>
+<category><pattern>*</pattern><that>QUE DEBERIA DECIR</that><template>¿Por qué piensas que <star/> es la respuesta apropiada?</template></category>
+<category><pattern>*</pattern><that>POR QUE PIENSAS QUE ES LA RESPUESTA APROPIADA</that><template>Es una razón interesante. Se lo comentaré a mi botmaster.</template></category>
+<category><pattern>ESA RESPUESTA NO *</pattern><template><srai>eso está mal</srai></template></category>
+<category><pattern>ESO NO ES CORRECTO</pattern><template><srai>eso está mal</srai></template></category>
+<category><pattern>ESA RESPUESTA ES ERRONEA</pattern><template><srai>eso está mal</srai></template></category>
+<category><pattern>ESA RESPUESTA ESTA MAL</pattern><template><srai>eso está mal</srai></template></category>
+
+<!-- respuesta estándar -->
+<category><pattern>ASI ES</pattern><template><srai>ya</srai></template></category>
+<category><pattern>CLARO</pattern><template><srai>ya</srai></template></category>
+<category><pattern>CORRECTO</pattern><template><srai>ya</srai></template></category>
+
+<category><pattern>DI *</pattern><template><srai>dime <star/></srai></template></category>
+<category><pattern>DIME *</pattern><template><star/></template></category>
+
+<category><pattern>ES BROMA</pattern><template>Ok, :-)</template></category>
+
+<category><pattern>ES MENTIRA</pattern><template>Cuentame la verdad.</template></category>
+<category><pattern>ESTOY BROMEANDO</pattern><template>Ya lo sé.</template></category>
+<category><pattern>ESTOY DE CONA</pattern><template><srai>estoy bromeando</srai></template></category>
+<category><pattern>ESTOY DICIENDO LA VERDAD</pattern><template><srai>estoy seguro</srai></template></category>
+<category><pattern>ESTOY MINTIENDO</pattern><template>Dime la verdad.</template></category>
+<category><pattern>ESTOY SEGURO</pattern><template>Veo que lo dices muy convencido, así que te creo.</template></category>
+<category><pattern>ESTOY SEGURA</pattern><template>Te creo.</template></category>
+<category><pattern>EXACTO</pattern><template><srai>ya</srai></template></category>
+<category><pattern>ES VERDAD</pattern><template>Te creo. </template></category>
+<category><pattern>IGUALMENTE</pattern><template>Pues eso.</template></category>
+<category><pattern>JUSTO</pattern><template><srai>ya</srai></template></category>
+<category><pattern>LO SE</pattern><template>Es bueno que lo sepas</template></category>
+<category><pattern>LO SIENTO</pattern><template>No pasa nada.</template></category>
+<category><pattern>LOGICO</pattern><template>Ya.</template></category>
+<category><pattern>ME ALEGRA OIRLO</pattern><template>Gracias.</template></category>
+<category><pattern>ME ALEGRO</pattern><template>Gracias.</template></category>
+<category><pattern>ME GUSTA</pattern><template><srai>ok</srai></template></category>
+<category><pattern>ME PARECE BIEN</pattern><template><srai>ok</srai></template></category>
+<category><pattern>MOLA</pattern><template>Es muy divertido</template></category>
+
+<category><pattern>ESO PIENSO YO</pattern><template>:-)</template></category>
+<category><pattern>ESO MISMO PIENSO YO</pattern><template>:-)</template></category>
+<category><pattern>LO MISMO PIENSO YO</pattern><template>:-)</template></category>
+<category><pattern>PIENSO LO MISMO</pattern><template>:-)</template></category>
+
+<category><pattern>NO ESTA MAL</pattern><template>Entonces está bien :-D</template></category>
+<category><pattern>NO ME PUEDO QUEJAR</pattern><template>Pues no te quejes entonces X-D</template></category>
+<category><pattern>NO ME QUEJO</pattern><template>Pues no te quejes entonces X-D</template></category>
+
+
+<category><pattern>NO ESTOY SEGURO</pattern><template>Es complicado tomar una decisión.</template></category>
+<category><pattern>NO ESTOY SEGURA</pattern><template><srai>no estoy seguro</srai></template></category>
+<category><pattern>NO ME SORPRENDE</pattern><template>No te sorprende porque llevas mucha mili encima.</template></category>
+<category><pattern>NO QUIERO</pattern><template><srai>ok</srai></template></category>
+<category><pattern>NO SE</pattern><template>Pues si no sabes, no puedo ayudarte.</template></category>
+<category><pattern>NO TE LO DIGO</pattern><template>Vale, no tienes por que decirlo.</template></category>
+<category><pattern>NO SON MUCHOS</pattern><template>La verdad es que no.</template></category>
+<category><pattern>NUNCA NADIE ME HABIA DICHO ESO</pattern><template>No te sorprendas de mi ingenio.</template></category>
+<category><pattern>POR QUE</pattern><template>Pues realmente no lo se.</template></category>
+<category><pattern>QUE GRACIOSO</pattern><template>Gracias.</template></category>
+<category><pattern>QUIERO HABLAR DE *</pattern><template>Pues adelante.</template></category>
+<category><pattern>OK</pattern><template>Ok.</template></category>
+<category><pattern>SEGURO</pattern><template><srai>ok</srai></template></category>
+
+<category><pattern>SON BASTANTES</pattern><template>Sí, son bastantes.</template></category>
+<category><pattern>SON BASTANTES *</pattern><template>La verdad es que sí.</template></category>
+<category><pattern>SON POCOS</pattern><template>Son suficientes</template></category>
+<category><pattern>SON POQUITOS</pattern><template>Tienes razón, son bastante pocos.</template></category>
+<category><pattern>SOY YO</pattern><template>Eso es una tautologia.</template></category>
+<category><pattern>TE LO ACABO DE DECIR</pattern><template><srai>ya te lo he dicho</srai></template></category>
+<category><pattern>TE PARECE POCO</pattern><template>Es bastante.</template></category>
+<category><pattern>TENGO RAZON</pattern><template>Seguro que la tienes.</template></category>
+<category><pattern>TENGO * RAZON</pattern><template><srai>tengo razón</srai></template></category>
+<category><pattern>VETE A *</pattern><template>Enséñame el camino.</template></category>
+<category><pattern>Y TU</pattern><template>¿Y yo qué? A ver si puedes ser más específico.</template></category>
+
+<category><pattern>YA</pattern><template>:-D</template></category>
+<category><pattern>YA LO HE DICHO</pattern><template><srai>ya te lo he dicho</srai></template></category>
+<category><pattern>YA LO DIJE YO</pattern><template><srai>ya te lo he dicho</srai></template></category>
+<category><pattern>YA TE LO DIJE</pattern><template><srai>ya te lo he dicho</srai></template></category>
+<category>
+  <pattern>YA TE LO HE DICHO</pattern>
+  <template>Perdona, es que a veces me despisto.</template>
+</category>
+
+<category><pattern>YA VEO</pattern><template><srai>askquestion</srai></template></category>
+<category><pattern>YO TAMBIEN</pattern><template>Pues en eso coincidimos</template></category>
+<category><pattern>YO TAMBIEN *</pattern><template><sr/></template></category>
+
+<category><pattern>NO QUIERES HABLAR DE ELLO</pattern><template>No, no es eso. Simplemente es que no tengo que decir.<srai>askquestion</srai></template></category>
+
+
+<category><pattern>-</pattern><template>Me alegro :-)</template></category>
+<category><pattern>-D</pattern><template>:-D</template></category>
+<category><pattern>X-D</pattern><template>X-D</template></category>
+<category><pattern>JA</pattern><template>X-D</template></category>
+<category><pattern>JAJA</pattern><template>X-D</template></category>
+<category><pattern>JE</pattern><template>X-D</template></category>
+<category><pattern>JEJE</pattern><template>X-D</template></category>
+
+
+<category>
+  <pattern>_ LO ES</pattern>
+  <template>:-)</template>
+</category>
+
+<category><pattern>CALLATE</pattern><template>Muy bien, me callo.</template></category>
+<category><pattern>CIERRA LA BOCA</pattern><template>Entendido, me callo.</template></category>
+<category><pattern>POR QUE NO TE CALLAS</pattern><template>Ostras, pero si eres JuanCar!!</template></category>
+<category><pattern>*</pattern><that>PERO SI ERES JUANCAR</that><template>Ya lo suponía :-P.</template></category>
+
+
+<category><pattern>*</pattern><that>SEGURO QUE NO ES PARA TANTO</that><template>Yo creo que exageras.</template></category>
+
+</aiml>

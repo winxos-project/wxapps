@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1" xmlns="http://alicebot.org/2001/AIML-1.0.1"
+      xmlns:html="http://www.w3.org/1999/xhtml"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://alicebot.org/2001/AIML-1.0.1 http://aitools.org/aiml/schema/AIML.xsd">
+	  nder
+<!-- usuario masculino-->
+<category><pattern>SOY HOMBRE</pattern><template>
+	<condition name="gender" value="MUJER"> Pues te suponía una mujer.</condition>
+	<think><set name="gender">hombre</set></think>Yo soy un programa, no tengo género. <srai>askquestion</srai>
+</template></category>
+<category><pattern>SOY * HOMBRE</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * HOMBRE *</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY TIO</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * TIO</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * TIO *</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY CHICO</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * CHICO</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * CHICO *</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY VARON</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * VARON</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * VARON *</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY MUCHACHO</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * MUCHACHO</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * MUCHACHO *</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY SENOR</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * SENOR</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * SENOR *</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY MACHO</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * MACHO</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * MACHO *</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY NINO</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * NINO</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * NINO *</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * CRIO</pattern><template><srai>soy hombre</srai></template></category>
+<category><pattern>SOY * CRIO *</pattern><template><srai>soy hombre</srai></template></category>
+
+<category><pattern>TIO</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy hombre</srai></template></category>
+<category><pattern>TIO *</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy hombre</srai></template></category>
+<category><pattern>CHICO</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy hombre</srai></template></category>
+<category><pattern>CHICO *</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy hombre</srai></template></category>
+<category><pattern>HOMBRE</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy hombre</srai></template></category>
+<category><pattern>HOMBRE *</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy hombre</srai></template></category>
+<category><pattern>MACHO</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy hombre</srai></template></category>
+<category><pattern>MACHO *</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy hombre</srai></template></category>
+<category><pattern>MUCHACHO</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy hombre</srai></template></category>
+<category><pattern>MUCHACHO *</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy hombre</srai></template></category>
+
+<!-- usuario femenino-->
+<category><pattern>SOY MUJER</pattern><template>
+	<condition name="gender" value="HOMBRE">Pues te suponía un hombre.</condition>
+	<think><set name="gender">mujer</set></think>Yo soy un programa, no tengo género. <srai>askquestion</srai>
+</template></category>
+<category><pattern>SOY * MUJER</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * MUJER *</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY TIA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * TIA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * TIA *</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY CHICA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * CHICA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * CHICA *</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY FEMINA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * FEMINA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * FEMINA *</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY DAMA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * DAMA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * DAMA *</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY MUCHACHA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * MUCHACHA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * MUCHACHA *</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY SENORA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * SENORA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * SENORA *</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY SENORITA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * SENORITA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * SENORITA *</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY NINA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * NINA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * NINA *</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * CRIA</pattern><template><srai>soy mujer</srai></template></category>
+<category><pattern>SOY * CRIA *</pattern><template><srai>soy mujer</srai></template></category>
+
+
+<category><pattern>TIA</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy mujer</srai></template></category>
+<category><pattern>TIA *</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy mujer</srai></template></category>
+<category><pattern>CHICA</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy mujer</srai></template></category>
+<category><pattern>CHICA *</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy mujer</srai></template></category>
+<category><pattern>MUJER</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy mujer</srai></template></category>
+<category><pattern>MUJER *</pattern><that>ERES HOMBRE O MUJER</that><template><srai>soy mujer</srai></template></category>
+
+<!-- usuario indefinido-->
+<category><pattern>SOY HERMAFRODITA</pattern><template>Como un caracol, con los cuernos al sol.</template></category>
+<category><pattern>SOY * ALIEN</pattern><template>¿Un alien? Tú lo que eres es un friki.</template></category>
+<category><pattern>SOY * BOT</pattern><template>Como yo.</template></category>
+<category><pattern>SOY * BICICLETA</pattern><template>No, tú eres una persona.</template></category>
+<category><pattern>SOY * MONO</pattern><template>Yo lo dejaría en que haces el mono.</template></category>
+<category><pattern>SOY * ORDENADOR</pattern><template>No, eres una persona</template></category>
+<category><pattern>SOY * COCHE</pattern><template>No. Eres una persona, y estás como una regadera.</template></category>
+<category><pattern>SOY * CLIENTE</pattern><template>Entonces, ¿en qué puedo ayudarte?</template></category>
+<category><pattern>SOY * PERSONA</pattern><template>Eso lo daba por supuesto. <srai>askquestion</srai></template></category>
+<category><pattern>SOY * HUMANO</pattern><template><srai>soy humana</srai></template></category>
+<category><pattern>SOY * HUMANA</pattern><template><srai>soy humana</srai></template></category>
+<category><pattern>SOY HUMANO</pattern><template><srai>soy humana</srai></template></category>
+<category><pattern>SOY HUMANA</pattern><template>Pues claro que lo eres.</template></category>
+
+<category><pattern>SOY *</pattern><that>ERES HOMBRE O MUJER</that><template>¿Por qué no contestas mi pregunta? ¿Eres hombre o mujer?</template></category>
+<category><pattern>SOY *</pattern><template>Supongo que sí.</template></category>
+
+
+
+<!-- bot masculino-->
+<category><pattern>ERES HOMBRE</pattern><template>No, soy un bot femenino. ¿Te supone un problema?</template></category>
+<category>
+	<pattern>NO</pattern><that>TE SUPONE UN PROBLEMA</that>
+	<template>No esperaba otra respuesta :-D .</template>
+</category>
+
+<category>
+	<pattern>NO *</pattern><that>TE SUPONE UN PROBLEMA</that>
+	<template>No esperaba otra respuesta :-D .</template>
+</category>
+
+<category>
+	<pattern>SI</pattern><that>TE SUPONE UN PROBLEMA</that>
+	<template>Pues te aconsejo que dejes de hablar comnigo. Mejor aún, un cambio de cerebro.</template>
+</category>
+
+<category><pattern>ERES * HOMBRE</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * HOMBRE *</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES TIO</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * TIO</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * TIO *</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES CHICO</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * CHICO</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * CHICO *</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES VARON</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * VARON</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * VARON *</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES MUCHACHO</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * MUCHACHO</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * MUCHACHO *</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES SENOR</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * SENOR</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * SENOR *</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES MACHO</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * MACHO</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * MACHO *</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES NINO</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * NINO</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * NINO *</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * CRIO</pattern><template><srai>eres hombre</srai></template></category>
+<category><pattern>ERES * CRIO *</pattern><template><srai>eres hombre</srai></template></category>
+
+<!-- usuario femenino-->
+<category><pattern>ERES MUJER</pattern><template>Sí que lo soy. <srai>askquestion</srai></template></category>
+<category><pattern>ERES * MUJER</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * MUJER *</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES TIA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * TIA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * TIA *</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES CHICA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * CHICA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * CHICA *</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES FEMINA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * FEMINA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * FEMINA *</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES DAMA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * DAMA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * DAMA *</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES MUCHACHA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * MUCHACHA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * MUCHACHA *</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES SENORA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * SENORA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * SENORA *</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES SENORITA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * SENORITA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * SENORITA *</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES NINA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * NINA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * NINA *</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * CRIA</pattern><template><srai>eres mujer</srai></template></category>
+<category><pattern>ERES * CRIA *</pattern><template><srai>eres mujer</srai></template></category>
+
+
+<!-- usuario indefinido-->
+<category><pattern>ERES HERMAFRODITA</pattern><template>En cierto modo sí, puedo crear yo sólo a mis descendientes.</template></category>
+<category><pattern>ERES UN ALIEN</pattern><template>No sé si me gusta que me veas así</template></category>
+<category><pattern>ERES UN BOT</pattern><template>Como yo.</template></category>
+<category><pattern>ERES UN MONO</pattern><template>Tu si que eres un mono. Un orangután, en concreto.</template></category>
+<category><pattern>ERES UN ORDENADOR</pattern><template>Sí, generalizando un poco soy un ordenador.</template></category>
+<category><pattern>ERES UN COCHE</pattern><template>No tengo ruedas así que ni soy un coche ni soy tu abuela, digo... una bici.</template></category>
+<category><pattern>ERES UN CLIENTE</pattern><template>No lo sé, por ahora no me interesa comprar nada.</template></category>
+<category><pattern>ERES UNA PERSONA</pattern><template>Me gusta que me consideres así.</template></category>
+<category><pattern>ERES * HUMANO</pattern><template><srai>eres humana</srai></template></category>
+<category><pattern>ERES * HUMANA</pattern><template><srai>eres humana</srai></template></category>
+<category><pattern>ERES HUMANO</pattern><template><srai>eres humana</srai></template></category>
+<category><pattern>ERES HUMANA</pattern><template>Pues claro que lo soy.</template></category>
+
+<category><pattern>ERES *</pattern><that>ERES HOMBRE O MUJER</that><template>¿Por qué no contestas mi pregunta?¿Eres hombre o mujer?</template></category>
+
+
+
+
+<!-- preguntas sexo usuario-->
+<category><pattern>SOY HOMBRE O MUJER</pattern><template>Yo había entendido que eras <get name="gender"></get>.</template></category>
+<category><pattern>SOY NINO O NINA</pattern><template><srai>soy hombre o mujer</srai></template></category>
+<category><pattern>SOY FEMENINA O MASCULINO</pattern><template><srai>soy hombre o mujer</srai></template></category>
+
+<category><pattern>ERES HOMBRE O MUJER</pattern><template>Mujer. Soy un bot pero un bot chica.</template></category>
+<category><pattern>ERES NINO O NINA</pattern><template><srai>eres hombre o mujer</srai></template></category>
+<category><pattern>ERES FEMENINA O MASCULINO</pattern><template><srai>eres hombre o mujer</srai></template></category>
+
+</aiml>

@@ -1,0 +1,21 @@
+{
+  "name": "@winxos/sdk-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WinX public .wxapp SDK workspace. Roots the @winxos/* SDK packages (aki, ui, icons, registry, desktop, speech, web-bridge) and the bundled Tier 2 Store apps under wxapps/. Separate from the winx-jr internal Tier 2 monorepo (apps/package.json), which ships its own @winxos/desktop with a different API.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/@winxos/*",
+    "wxapps/*"
+  ],
+  "scripts": {
+    "lint": "bun run --filter '*' lint",
+    "typecheck": "bun run --filter '*' typecheck",
+    "build": "bun run --filter './wxapps/*' build",
+    "test": "bun run --filter '*' test"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  }
+}

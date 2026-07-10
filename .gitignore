@@ -1,0 +1,111 @@
+# -----------------------------------------------------------------------------
+# WinX .gitignore
+# -----------------------------------------------------------------------------
+
+# ----- Clones locales de upstreams (no versionar contenido) -----
+# Mantener los CSV de inventario + README, ignorar todo lo demás dentro.
+repos/*
+!repos/*.csv
+!repos/README.md
+!repos/.gitkeep
+
+# ----- Build artefacts -----
+build/
+out/
+dist/
+target/
+*.o
+*.a
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+*.pdb
+*.exp
+*.lib
+*.obj
+*.rlib
+*.rmeta
+
+# ----- Toolchain / mkosi -----
+toolchain/sources/cache/
+toolchain/mkosi/.mkosi-*
+toolchain/sysroots/*/
+!toolchain/sysroots/.gitkeep
+
+# ----- ISOs y artefactos firmados -----
+*.iso
+*.iso.minisig
+*.spdx.json
+*.spdx.json.minisig
+*.wxpkg
+*.wxapp
+
+# ----- Rust -----
+**/Cargo.lock
+!apps/winx-jr/Cargo.lock
+!subsystems/winxos-init/Cargo.lock
+!subsystems/winxos-pkg/Cargo.lock
+**/target/
+
+# ----- Node / Bun -----
+node_modules/
+.bun/
+bun.lockb
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ----- Python (scripts toolchain/) -----
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# ----- Editores / IDE -----
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.recommended.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ----- SO -----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ----- Claves y secretos (NUNCA versionar) -----
+*.key
+*.pem
+*.priv
+*.secret
+toolchain/signing/private-keys/
+toolchain/signing/*.key
+
+# ----- Logs y temporales -----
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# ----- Modelos IA descargados (multi-GB) -----
+apps/winx-speech/models/*.bin
+apps/winx-speech/models/*.onnx
+apps/winx-speech/models/*.gguf
+apps/jarwinx-meet/models/*.bin
+apps/jarwinx-meet/models/*.gguf
+
+# WinX release signing secret key — NEVER commit
+toolchain/reproducible-build/release-key.sec
+*.sec
+
+node_modules
+node_modules
+node_modules

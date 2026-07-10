@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: MIT
+# winx-voiced — JarWinX voice dispatch daemon (Tier 3, ADR-0085 #4)
+#
+# Servicio de despacho de voz: JSON-RPC en /run/winx/voiced.sock
+# (voice.status / voice.decide / voice.speak / voice.reload). Enruta el audio
+# al satélite más cercano vía jarwinx-mesh y sintetiza con winx-tts.
+[Unit]
+Description=JarWinX voice dispatch (mesh routing + audio policy)
+After=network.target jarwinx-mesh.service
+Wants=jarwinx-mesh.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/winx-voiced daemon
+Restart=on-failure
+RestartSec=2
+RuntimeDirectory=winx
+# /run/winx es COMPARTIDO (session-user, sockets de otros daemons, boot-stage):
+# nunca borrarlo al parar/reiniciar este servicio.
+RuntimeDirectoryPreserve=yes
+Environment=WINX_TELEMETRY=off
+# Motor TTS nativo (winx-tts, W1). El rate debe coincidir con el I2S del ESP32-S3.
+Environment=WINX_TTS_BIN=/usr/bin/tts
+Environment=WINX_TTS_VOICE_DIR=/usr/share/winx/voices/es_ES
+Environment=WINX_TTS_SAMPLE_RATE=22050
+# Hardening (sin red propia: habla por sockets Unix de /run/winx)
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+{
+  "name": "@winxos/icons",
+  "version": "0.1.0-stub",
+  "description": "Font Awesome 7 Free wrapper for WinX (.wxapp) — <FaIcon name='...' />",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.tsx",
+  "types": "src/index.tsx",
+  "peerDependencies": {
+    "react": "^18.3.0"
+  }
+}

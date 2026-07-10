@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0078D4" />
+  <!--
+    CSP relajada para desarrollo (permite HMR y scripts inline del bundler).
+    En producción detrás de JarWinX Server, los headers HTTP CSP del propio
+    servidor son los que mandan. Véase AGENTS.md §12.2.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' ws: wss: http: https:; img-src 'self' data:" />
+  <title>Intelligence</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+      background: #F3F3F3;
+      color: #1a1a1a;
+    }
+    /* El runtime nativo (winx-jr) inserta una barra de título de 32px arriba y
+       publica su alto en --winx-chrome-h. Anclamos #root DEBAJO de ella (fixed)
+       para que el contenido no quede tapado por el borde superior de la ventana.
+       En modo web (JarWinX Server) no hay chrome → var cae a 0px, sin hueco. */
+    #root { position: fixed; inset: var(--winx-chrome-h, 0px) 0 0 0; overflow: hidden; }
+
+    /* Skip-to-main link accesible (visible sólo con foco de teclado) */
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 8px;
+      padding: 8px 14px;
+      background: #0078D4;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 0 0 6px 6px;
+      text-decoration: none;
+      z-index: 9999;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* Loading screen (visible antes de que React hidrate) */
+    #root-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 16px;
+      color: #605E5C;
+      font-size: 14px;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid #e0e0e0;
+      border-top-color: #0078D4;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* React hidrata → ocultar el fallback */
+    #root:not(:empty) #root-loading { display: none; }
+  </style>
+</head>
+<body>
+  <!-- Saltar al contenido principal (accesibilidad de teclado) -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <div id="root">
+    <!-- Loading screen pre-hidratación (reemplazado por React al montar) -->
+    <div
+      id="root-loading"
+      role="status"
+      aria-live="polite"
+      aria-label="Cargando Intelligence"
+    >
+      <div class="spinner" role="progressbar" aria-label="Cargando aplicación…"></div>
+      <span>Cargando Intelligence…</span>
+    </div>
+  </div>
+
+  <!-- Entry point del web build (procesado por bun build) -->
+  <script type="module" src="./src/main.web.tsx"></script>
+</body>
+</html>

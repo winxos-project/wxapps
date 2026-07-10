@@ -1,0 +1,21 @@
+[package]
+id          = "winx-firewall-gui"
+name        = "Firewall"
+version     = "0.1.0-dev"
+tier        = 3
+license     = "MIT"
+description = "WinX firewall — nftables OUTPUT rule manager"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://system/shield-halved"
+exec       = "/usr/bin/winx-firewall-gui"
+categories = ["System", "Security", "Settings"]
+
+[permissions]
+spawn     = ["pkexec", "nft"]
+firewall  = ["status", "add", "remove", "policy"]

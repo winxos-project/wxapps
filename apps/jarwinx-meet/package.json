@@ -1,0 +1,24 @@
+{
+  "name": "jarwinx-meet",
+  "version": "0.1.0",
+  "description": "JarWinX Meet — P2P video conferencing adapter (LiveKit WebRTC)",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/main.ts --outdir build --target bun --minify",
+    "start": "bun run src/main.ts",
+    "dev": "bun --watch src/main.ts",
+    "lint": "bunx @biomejs/biome check src/",
+    "test": "bun test",
+    "build:daemon": "bun build --compile --minify --sourcemap=none --target=bun-linux-x64-baseline src/main.ts --outfile build/jarwinx-meetd"
+  },
+  "dependencies": {
+    "livekit-server-sdk": "^2.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.8",
+    "@types/bun": "latest",
+    "typescript": "^5.4"
+  }
+}

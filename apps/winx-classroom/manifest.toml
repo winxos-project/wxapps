@@ -1,0 +1,17 @@
+[package]
+id          = "winx-classroom"
+name        = "Classroom"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Modo educativo del SO (JarWinX)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://education/chalkboard"
+exec       = "/usr/bin/winx-classroom"
+categories = ["Education"]

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JarWinX Server</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f1115; color: #f2f4f8; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: hsla(222,29%,10%,0.88); backdrop-filter: blur(20px); border-bottom: 0.5px solid rgba(255,255,255,0.08); padding: 16px 24px; display: flex; align-items: center; gap: 12px; }
+    header h1 { font-size: 1.1rem; font-weight: 700; }
+    .badge { background: #0a84ff; color: white; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; }
+    main { flex: 1; padding: 24px; max-width: 960px; margin: 0 auto; width: 100%; }
+    .card { background: hsla(222,29%,8%,0.72); border: 0.5px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px; margin-bottom: 16px; backdrop-filter: blur(20px); }
+    .card h2 { font-size: 0.9rem; color: #a5acba; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    #apps-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .app-tile { background: hsla(222,29%,12%,0.8); border: 0.5px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px; cursor: pointer; transition: background 0.15s; text-align: center; }
+    .app-tile:hover { background: hsla(222,29%,16%,0.9); }
+    .app-tile .icon { font-size: 2rem; margin-bottom: 6px; }
+    .app-tile .name { font-size: 0.82rem; font-weight: 600; }
+    #log { font-family: 'Cascadia Code', 'Courier New', monospace; font-size: 0.78rem; color: #a5acba; max-height: 200px; overflow-y: auto; }
+    .log-line { border-bottom: 0.5px solid rgba(255,255,255,0.04); padding: 3px 0; }
+    .status { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #30d158; margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span>⚡</span>
+    <h1>JarWinX Server</h1>
+    <span class="badge">v0.1</span>
+    <span id="conn-status" style="margin-left:auto; font-size:0.8rem; color:#a5acba">Conectando...</span>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Apps disponibles</h2>
+      <div id="apps-list"><em style="color:#666; font-size:0.85rem">Cargando...</em></div>
+    </div>
+
+    <div class="card">
+      <h2>Log de actividad</h2>
+      <div id="log"></div>
+    </div>
+  </main>
+
+  <script>
+    const log = (msg) => {
+      const el = document.getElementById('log');
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      el.prepend(line);
+    };
+
+    // Fetch apps
+    fetch('/api/apps')
+      .then(r => r.json())
+      .then(data => {
+        const list = document.getElementById('apps-list');
+        const apps = data.apps ?? [];
+        if (!apps.length) { list.innerHTML = '<em style="color:#666;font-size:0.85rem">Sin apps instaladas</em>'; return; }
+        list.innerHTML = apps.map(a => `
+          <div class="app-tile" onclick="launchApp('${a.name}')">
+            <div class="icon">📦</div>
+            <div class="name">${a.name}</div>
+          </div>
+        `).join('');
+        log(`${apps.length} app(s) disponibles`);
+      })
+      .catch(e => { log(`Error al cargar apps: ${e}`); });
+
+    // WebSocket
+    const ws = new WebSocket(`ws://${location.host}/ws`);
+    ws.onopen = () => {
+      document.getElementById('conn-status').textContent = '● Conectado';
+      document.getElementById('conn-status').style.color = '#30d158';
+      log('WebSocket conectado');
+    };
+    ws.onclose = () => {
+      document.getElementById('conn-status').textContent = '○ Desconectado';
+      document.getElementById('conn-status').style.color = '#ff453a';
+    };
+    ws.onmessage = (e) => { log(`WS: ${e.data}`); };
+
+    function launchApp(name) {
+      ws.send(JSON.stringify({ type: 'launch_app', name }));
+      log(`Lanzando ${name}...`);
+    }
+  </script>
+</body>
+</html>

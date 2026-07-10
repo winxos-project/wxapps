@@ -1,0 +1,46 @@
+[app]
+id              = "org.winxos.recall"
+display_name    = "WinX Recall"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "ai"
+summary         = "Historial local de pantalla/audio con búsqueda IA (opt-in, 100% local)"
+description     = """
+Historial local de pantalla y audio con búsqueda IA (integración de screenpipe, Rust).
+Requiere consentimiento explícito (opt-in, OFF por defecto), con zonas/apps excluibles.
+100 % local, sin red. Sujeto a decisión y auditoría de privacidad antes de GA.
+"""
+source_url      = "https://github.com/winxos-os/winx-recall"
+
+[app.permissions]
+filesystem    = ["read:home", "write:home"]
+network       = []
+aki           = ["fs.read_file"]
+notifications = true
+microphone    = true
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "recall.search"
+level   = "L2"
+summary = "Busca en la línea de tiempo (consentimiento)"
+params  = ["query"]
+
+[[app.tools]]
+id      = "recall.timeline"
+level   = "L1"
+summary = "Eventos recientes capturados"
+params  = []
+
+[app.web]
+jarwinx_server_eligible = false
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 900
+min_height              = 600

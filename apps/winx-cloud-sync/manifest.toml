@@ -1,0 +1,20 @@
+[package]
+id          = "winx-cloud-sync"
+name        = "Cloud-Sync"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Sincronización Rclone (Drive/S3)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://network/cloud-arrow-up"
+exec       = "/usr/bin/winx-cloud-sync"
+categories = ["Network"]
+
+[permissions]
+spawn = ["rclone"]

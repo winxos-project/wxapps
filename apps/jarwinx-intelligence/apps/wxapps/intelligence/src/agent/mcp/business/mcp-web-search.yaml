@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# MCP empresarial — web search SearXNG local (M6.11).
+name: websearch
+transport: http
+endpoint: http://localhost:18451/rpc
+cLevel: C1
+enabled: false

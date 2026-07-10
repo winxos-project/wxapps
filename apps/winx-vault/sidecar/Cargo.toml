@@ -1,0 +1,19 @@
+# winx-vaultd — sidecar de winx-vault (P1, ADR-0079). Boveda cifrada nativa (MIT).
+[package]
+name = "winx-vaultd"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.79"
+license = "MIT"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+aes-gcm = "0.10"
+argon2 = "0.5"
+rand = "0.8"
+
+[[bin]]
+name = "winx-vaultd"
+path = "src/main.rs"

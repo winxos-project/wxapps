@@ -1,0 +1,33 @@
+# winx-speech model manifest
+# Lists every model used by winx-speech with its source, size, and license.
+# This file is read by winxos-pkg to offer models as optional .wxpkg addons.
+
+[stt.whisper-base-en]
+file    = "ggml-base.en.bin"
+url     = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin"
+sha256  = ""   # TODO(@winx-speech): fill after first verified download
+size_mb = 142
+license = "MIT"
+engine  = "whisper.cpp"
+langs   = ["en"]
+
+[tts.piper-es-mls-medium]
+file    = "es_ES-mls-medium.onnx"
+meta    = "es_ES-mls-medium.onnx.json"
+url     = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/es/es_ES/mls/medium/es_ES-mls-medium.onnx"
+sha256  = ""   # TODO(@winx-speech): fill after first verified download
+size_mb = 70
+license = "CC BY 4.0"
+engine  = "piper"
+langs   = ["es-ES"]
+default = true
+
+[tts.piper-en-libritts-high]
+file    = "en_US-libritts-high.onnx"
+meta    = "en_US-libritts-high.onnx.json"
+url     = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/libritts/high/en_US-libritts-high.onnx"
+sha256  = ""   # TODO(@winx-speech): fill after first verified download
+size_mb = 80
+license = "CC BY 4.0"
+engine  = "piper"
+langs   = ["en-US"]

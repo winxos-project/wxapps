@@ -1,0 +1,54 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/tts-core",
+    "crates/tts-text",
+    "crates/tts-models",
+    "crates/tts-cli",
+    "crates/tts-capi",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+license = "MPL-2.0"
+authors = ["jnavarroc"]
+repository = "https://github.com/jnavarroc/TTS"
+description = "Motor TTS (Coqui) reimplementado en Rust sobre candle"
+
+# Dependencias compartidas por todo el workspace.
+# NOTA: verificar/ajustar versiones en el primer `cargo build` (sobre todo candle).
+[workspace.dependencies]
+# --- Backend de tensores (Rust puro) ---
+candle-core = "0.8"
+candle-nn = "0.8"
+
+# --- Serializacion de config (config.json de Coqui) ---
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# --- CLI ---
+clap = { version = "4", features = ["derive"] }
+
+# --- Audio I/O (.wav) ---
+hound = "3"
+
+# --- Errores ---
+thiserror = "2"
+anyhow = "1"
+
+# --- Logging ---
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# --- Crates internos ---
+tts-core = { path = "crates/tts-core" }
+tts-text = { path = "crates/tts-text" }
+tts-models = { path = "crates/tts-models" }
+
+# Perfil de release optimizado para inferencia.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

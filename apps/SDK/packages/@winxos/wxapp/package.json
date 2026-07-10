@@ -1,0 +1,13 @@
+{
+  "name": "@winxos/wxapp",
+  "version": "0.1.0",
+  "description": "Window/applet lifecycle del SDK público .wxapp (createWindow/Window/Menu). Renombrado del antiguo @winxos/desktop a @winxos/wxapp para desambiguar del runtime @winxos/desktop de winx-jr.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./settings": "./src/settings.ts"
+  }
+}

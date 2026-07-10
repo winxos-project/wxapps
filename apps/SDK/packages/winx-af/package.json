@@ -1,0 +1,18 @@
+{
+  "name": "winx-af",
+  "version": "0.1.0-stub",
+  "description": "WinX App Framework — meta-package re-exporting @winxos/* SDK",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@winxos/aki": "*",
+    "@winxos/wxapp": "*",
+    "@winxos/ui": "*",
+    "@winxos/icons": "*",
+    "@winxos/registry": "*",
+    "@winxos/speech": "*",
+    "@winxos/web-bridge": "*"
+  }
+}

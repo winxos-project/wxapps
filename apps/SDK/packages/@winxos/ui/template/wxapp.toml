@@ -1,0 +1,31 @@
+[app]
+id              = "org.winxos.plantilla"
+display_name    = "WinX Plantilla"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "utilities"
+summary         = "Plantilla de app .wxapp con el WinX Glass Design System."
+description     = """
+Punto de partida para una app nativa .wxapp. Usa @winxos/ui (tema, dark/light
+según el SO, componentes e iconografía). Copia esta carpeta a apps/wxapps/, ajusta
+id/display_name/permisos e implementa src/.
+"""
+source_url      = "https://github.com/winxos-os/winx-plantilla"
+
+[app.permissions]
+filesystem    = []
+network       = []
+aki           = []
+notifications = false
+microphone    = false
+camera        = false
+interwinxos   = false
+
+[app.web]
+jarwinx_server_eligible = true
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 800
+min_height              = 560

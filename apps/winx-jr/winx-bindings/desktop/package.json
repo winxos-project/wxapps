@@ -1,0 +1,11 @@
+{
+  "name": "@winx/desktop",
+  "version": "0.1.0-dev",
+  "description": "WinX desktop integration bindings (windows, compositor, notifications)",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "main": "index.ts",
+  "exports": { ".": "./index.ts" },
+  "keywords": ["winx", "desktop", "wayland", "nt"]
+}

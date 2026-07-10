@@ -1,0 +1,16 @@
+# winx-metricsd — sidecar de winx-metrics (P1).
+[package]
+name = "winx-metricsd"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.79"
+license = "MIT"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[[bin]]
+name = "winx-metricsd"
+path = "src/main.rs"

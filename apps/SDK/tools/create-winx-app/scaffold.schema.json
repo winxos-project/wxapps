@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "create-winx-app template scaffold config",
+  "description": "Optional .scaffold.json placed at a template root, consumed by create-winx-app.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the template."
+    },
+    "replace": {
+      "type": "object",
+      "description": "Literal string -> replacement template. Replacement may use {{vars}}: appSlug, appName, appId, author, authorName, authorSlug, description, year.",
+      "additionalProperties": { "type": "string" }
+    },
+    "rename": {
+      "type": "object",
+      "description": "File/dir name substring -> replacement template. Same {{vars}} as replace.",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,205 @@
+name: lint
+
+on:
+  push:
+    branches: [main, "release/*"]
+  pull_request:
+    branches: [main, "release/*"]
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    name: shellcheck
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: run
+        run: |
+          find . -type f -name '*.sh' \
+            -not -path './repos/*' -not -path './build/*' \
+            -print -exec shellcheck {} +
+
+  rust:
+    name: rustfmt + clippy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.79.0
+        with:
+          components: rustfmt, clippy
+      - name: rustfmt
+        run: |
+          if [ -d kernel/aki ]; then
+            cd kernel/aki && cargo fmt --all -- --check
+          fi
+      - name: clippy
+        run: |
+          if [ -d kernel/aki ]; then
+            cd kernel/aki && cargo clippy --no-deps -- -D warnings
+          fi
+
+  powershell:
+    name: PSScriptAnalyzer
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: install module
+        shell: pwsh
+        run: |
+          Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser
+      - name: analyze
+        shell: pwsh
+        run: |
+          $issues = Get-ChildItem -Recurse -Filter *.ps1 -File |
+            Where-Object FullName -NotMatch 'repos|build' |
+            ForEach-Object { Invoke-ScriptAnalyzer -Path $_.FullName -Severity Warning, Error }
+          if ($issues) { $issues | Format-Table -AutoSize; exit 1 }
+
+  python:
+    name: gen-syscalls validation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: validate syscalls.def
+        run: python3 tools/gen-syscalls.py --check
+
+  tier-deps:
+    name: tier dependency boundaries (ADR-0001)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: selftest del linter
+        run: python3 tools/lint/tier-deps.py --selftest
+      - name: validar fronteras de tier (regla de oro)
+        run: python3 tools/lint/tier-deps.py --root .
+
+  path-map:
+    name: NT<->POSIX path map (ADR-0011)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: selftest del resolver
+        run: python3 tools/fs/winx_path_map.py --selftest
+      - name: validar la tabla canónica vs contrato congelado
+        run: python3 tools/fs/winx_path_map.py --check
+
+  wxapp-validate:
+    name: wxapp manifests + MCP-first P4 (ADR-0078)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: validar manifests .wxapp + apps required (P4)
+        run: python3 tools/lint/validate_wxapp.py --apps-dir apps
+
+  aki-catalog:
+    name: AKI catalog privilege_level (ADR-0071 §2.bis)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: validate catalog.toml (K0/K1/K2 + capability, 1:1 vs broker.rs)
+        run: python3 subsystems/winx-akid/tools/check-catalog.py
+
+  asm-policy:
+    name: assembler policy (HAL-only)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: no inline asm outside kernel/hal
+        run: bash toolchain/scripts/check-asm-policy.sh
+
+  licenses:
+    name: OSI license policy (ADR-0004)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: selftest del checker
+        run: python3 tools/lint/check-licenses.py --selftest
+      - name: validar atribuciones contra allowlist OSI + NOTICE.md
+        run: python3 tools/lint/check-licenses.py --root .
+
+  branding:
+    name: WinX branding check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: run check-branding
+        run: python3 tools/check-branding.py
+
+  markdown:
+    name: markdown links
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: trivial check
+        run: |
+          ! grep -rE '\]\(\s*\)' --include='*.md' . || (echo "broken empty link"; exit 1)
+
+  privacy:
+    name: privacy audit (static)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: forbid telemetry endpoints
+        run: |
+          set -e
+          BAD='analytics\.|telemetry\.|crashreport\.|googletagmanager|segment\.io|mixpanel|amplitude'
+          if grep -rEn "$BAD" --include='*.{rs,c,h,cpp,hpp,ts,js,py,sh,ps1}' \
+                 --exclude-dir=repos --exclude-dir=build . ; then
+            echo "::error::Endpoint sospechoso detectado"; exit 1
+          fi
+
+  # jarwinx-aiml: tests del motor + validación de intents contra el catálogo
+  # AKI real (kernel/aki/src/broker.rs) — ROADMAP §6.4b, 2026-06-12.
+  aiml-validate:
+    name: jarwinx-aiml tests + intents
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+      - name: Install deps
+        working-directory: apps/jarwinx-aiml
+        run: bun install --frozen-lockfile || bun install
+      - name: Engine tests (18 casos)
+        working-directory: apps/jarwinx-aiml
+        run: bun test.ts
+      - name: Validate intents vs catálogo AKI v1.2
+        working-directory: apps/jarwinx-aiml
+        run: bun tools/validate-intents.ts
+
+  i18n-check:
+    name: i18n parity (ES/EN/FR)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: i18n parity check (EXP-8, CIERRE §3.3)
+        run: node --experimental-transform-types tools/i18n/check-i18n.mjs

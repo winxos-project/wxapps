@@ -1,0 +1,148 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+#
+# Contrato REST/WS de jarwinx-flowd (Tier 3). Escucha SOLO en localhost.
+# Estado: v0 (borrador, no congelado). Ver ADR-0027.
+openapi: 3.1.0
+info:
+  title: JarWinX Flow Daemon API
+  version: "0.0.0"
+  description: |
+    API local de `jarwinx-flowd`. Expuesta únicamente en `127.0.0.1` (puerto
+    configurable). Cero egress. El editor `jarwinx-flow-ui` (.wxapp) es el
+    único cliente previsto.
+  license:
+    name: MIT
+servers:
+  - url: http://127.0.0.1:7820/v0
+    description: Daemon local (puerto por defecto, configurable)
+paths:
+  /health:
+    get:
+      summary: Estado del daemon
+      operationId: getHealth
+      responses:
+        "200":
+          description: Daemon operativo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: [ok] }
+                  version: { type: string }
+  /flows:
+    get:
+      summary: Listar flujos cargados
+      operationId: listFlows
+      responses:
+        "200":
+          description: Lista de flujos
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/FlowSummary" }
+    post:
+      summary: Cargar/registrar un flujo (.lflow)
+      operationId: createFlow
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              description: Documento .lflow (ver schemas/lflow.schema.json)
+              type: object
+      responses:
+        "201":
+          description: Flujo registrado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FlowSummary" }
+        "400":
+          description: .lflow inválido
+  /flows/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      summary: Obtener un flujo
+      operationId: getFlow
+      responses:
+        "200":
+          description: Documento .lflow
+          content:
+            application/json:
+              schema: { type: object }
+        "404": { description: No encontrado }
+    delete:
+      summary: Eliminar un flujo
+      operationId: deleteFlow
+      responses:
+        "204": { description: Eliminado }
+        "404": { description: No encontrado }
+  /flows/{id}/run:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      summary: Ejecutar un flujo
+      operationId: runFlow
+      responses:
+        "202":
+          description: Ejecución iniciada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RunSummary" }
+        "404": { description: Flujo no encontrado }
+  /runs/{runId}:
+    parameters:
+      - { name: runId, in: path, required: true, schema: { type: string } }
+    get:
+      summary: Estado de una ejecución
+      operationId: getRun
+      responses:
+        "200":
+          description: Estado de la ejecución
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RunDetail" }
+        "404": { description: No encontrada }
+components:
+  schemas:
+    FlowSummary:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        version: { type: string }
+        nodeCount: { type: integer }
+    RunSummary:
+      type: object
+      required: [runId, flowId, state]
+      properties:
+        runId: { type: string }
+        flowId: { type: string }
+        state: { $ref: "#/components/schemas/RunState" }
+    RunDetail:
+      allOf:
+        - $ref: "#/components/schemas/RunSummary"
+        - type: object
+          properties:
+            startedAt: { type: string, format: date-time }
+            finishedAt: { type: string, format: date-time }
+            nodes:
+              type: array
+              items:
+                type: object
+                properties:
+                  nodeId: { type: string }
+                  state: { $ref: "#/components/schemas/NodeState" }
+                  error: { type: string }
+    RunState:
+      type: string
+      enum: [pending, running, success, error, cancelled]
+    NodeState:
+      type: string
+      enum: [pending, running, success, error, skipped]
+# WebSocket WS /v0/runs/{runId}/events emite eventos de progreso por nodo
+# (no representable en OpenAPI 3.1; documentado en ROADMAP F3).

@@ -1,0 +1,20 @@
+[package]
+id          = "winx-containers"
+name        = "Containers"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Gestión de contenedores (Podman)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://development/cubes"
+exec       = "/usr/bin/winx-containers"
+categories = ["Development", "System"]
+
+[permissions]
+spawn = ["podman"]

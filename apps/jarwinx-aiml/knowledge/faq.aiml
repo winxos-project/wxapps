@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  faq.aiml — Preguntas frecuentes sobre WinXOS y JarWinX
+  Respuestas deterministas a dudas comunes del sistema.
+  Útil para soporte sin invocar el LLM. Todas en español.
+-->
+<aiml version="2.0">
+
+  <!-- ============================================================ -->
+  <!-- INSTALACIÓN Y ACTUALIZACIONES                                -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>COMO ACTUALIZO WINXOS</pattern>
+    <template>
+      <bot name="os"/> usa actualizaciones A/B sobre snapshots Btrfs. Ve a Ajustes,
+      Actualizaciones, y pulsa "Buscar actualizaciones". Si algo falla, el sistema puede
+      volver a la versión anterior sin perder datos.
+    </template>
+  </category>
+
+  <category>
+    <pattern>COMO INSTALO UNA APLICACION</pattern>
+    <template>
+      Abre el WinX Store. Las apps nativas vienen como paquetes .wxapp y los addons de terceros
+      como .wxpkg. Busca la que quieras y pulsa instalar. También puedo abrirlo: di "abre el store".
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUE ES UN WXAPP</pattern>
+    <template>
+      Un .wxapp es el formato nativo de aplicaciones de <bot name="os"/>, construido con la pila
+      oficial: React, MUI y TypeScript sobre el runtime winx-jr. Son las apps de primera clase del sistema.
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUE ES UN WXPKG</pattern>
+    <template>
+      Un .wxpkg es un paquete de addon de terceros para el WinX Store: software upstream
+      empaquetado para <bot name="os"/>, siempre con licencia abierta.
+    </template>
+  </category>
+
+  <category>
+    <pattern>PUEDO EJECUTAR PROGRAMAS DE WINDOWS</pattern>
+    <template>
+      En muchos casos sí. <bot name="os"/> incluye un subsistema de compatibilidad basado en Wine
+      con ARM64EC para ejecutar aplicaciones Win32. No todo funciona, pero las apps comunes suelen ir bien.
+    </template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- AKI Y LA CAPA DE IA                                           -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>QUE ES AKI</pattern>
+    <template>
+      AKI es la capa de integración de IA de <bot name="os"/>. Funciona como un broker MCP:
+      yo me conecto a él para usar las herramientas del sistema de forma segura. Cada modo de trabajo
+      tiene su propia lista de herramientas permitidas.
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUE ES MCP</pattern>
+    <template>
+      MCP es el protocolo que uso para hablar con el sistema a través de AKI. Define cómo pido
+      ejecutar herramientas (abrir una app, mostrar una notificación, etc.) y cómo recibo el resultado.
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUE ES JARWINX FLOW</pattern>
+    <template>
+      JarWinX Flow es el motor de automatización no-code de <bot name="os"/>. Te deja crear flujos
+      visuales con nodos: IA, herramientas MCP, archivos, HTTP, programación horaria, condiciones y más.
+      Los flujos se guardan como archivos .lflow firmados.
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUE MODOS TIENES</pattern>
+    <template>
+      Tengo varios modos. El modo "meet" es el de asistente de voz, con acceso a herramientas de
+      voz y notificaciones. También hay modos especializados como Architect, Coder y Debugger para
+      tareas de desarrollo.
+    </template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- VOZ Y PRIVACIDAD                                              -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>COMO FUNCIONA EL CONTROL POR VOZ</pattern>
+    <template>
+      Dices la palabra de activación, "Hola JarWinX", y luego tu petición. El audio se transcribe
+      en local con whisper.cpp, yo proceso el texto, y la respuesta se sintetiza con Piper en español.
+      Nada de eso sale de tu red.
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUE ES LA PALABRA DE ACTIVACION</pattern>
+    <template>
+      Es la frase que me despierta: "Hola JarWinX". Se detecta en el dispositivo con un modelo
+      TinyML, así que el micrófono no envía nada hasta que la oye.
+    </template>
+  </category>
+
+  <category>
+    <pattern>ENVIAS MI VOZ A INTERNET</pattern>
+    <template>
+      No. La transcripción y la síntesis de voz ocurren en tu propio equipo. <bot name="os"/>
+      está diseñado para funcionar sin conexión y sin telemetría.
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUE MODELO DE IA USAS</pattern>
+    <template>
+      Para lenguaje libre uso un modelo que corre en local mediante Ollama, en tu equipo.
+      Para comandos exactos uso una base de reglas que responde al instante sin necesidad del modelo grande.
+    </template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- PROBLEMAS COMUNES                                            -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>NO ME ENTIENDES BIEN</pattern>
+    <template>
+      Puede pasar con voz. Prueba a hablar más cerca del micrófono y en un sitio sin mucho ruido.
+      Si es por texto, intenta reformular la orden de forma más directa.
+    </template>
+  </category>
+
+  <category>
+    <pattern>VAS LENTO</pattern>
+    <template>
+      Si tardo, suele ser el modelo de lenguaje pensando. Los comandos directos del sistema deberían
+      ser instantáneos. Puedes comprobar la carga con "estado del sistema".
+    </template>
+  </category>
+
+  <category>
+    <pattern>NO FUNCIONA EL MICROFONO</pattern>
+    <template>
+      Revisa que el micrófono esté conectado y seleccionado en Ajustes, Sonido. Si usas el
+      dispositivo ESP32-S3, comprueba que esté en la misma red local que el equipo.
+    </template>
+  </category>
+
+  <category>
+    <pattern>DONDE SE GUARDAN MIS ARCHIVOS</pattern>
+    <template>
+      En tu carpeta personal dentro de <bot name="os"/>. Puedo abrirla: di "abre la carpeta documentos"
+      o el nombre de la carpeta que quieras.
+    </template>
+  </category>
+
+</aiml>

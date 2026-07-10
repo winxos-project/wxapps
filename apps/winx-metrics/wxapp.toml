@@ -1,0 +1,40 @@
+[app]
+id              = "org.winxos.metrics"
+display_name    = "WinX Metrics"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "monitoring"
+summary         = "Agente de métricas nativo + dashboard (reemplaza el agente Zabbix AGPL)"
+description     = """
+Agente de métricas nativo (Rust, MIT) y dashboard para WinX OS: CPU/RAM/disco/red y
+métricas IA (Ollama/NPU/GPU). Elimina el agente Zabbix (AGPL) del catálogo. Sinergia
+con winx-taskmgr; Grafana/Prometheus upstream para análisis avanzado.
+"""
+source_url      = "https://github.com/winxos-os/winx-metrics"
+
+[app.permissions]
+filesystem    = ["read:home"]
+network       = []
+aki           = ["process.list", "net.connections"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "metrics.snapshot"
+level   = "L1"
+summary = "Instantánea de CPU/RAM/disco/red"
+params  = []
+
+[app.web]
+jarwinx_server_eligible = true
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 900
+min_height              = 600

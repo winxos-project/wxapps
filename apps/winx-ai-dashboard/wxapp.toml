@@ -1,0 +1,46 @@
+[app]
+id              = "org.winxos.ai-dashboard"
+display_name    = "WinX AI Dashboard"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "ai"
+summary         = "Panel de modelos IA: NPU/GPU/VRAM, tokens/s e historial"
+description     = """
+Panel de control de los modelos Ollama activos en WinX OS: métricas NPU/GPU/VRAM,
+tokens/s, selección de modelo por hardware (ADR-0040) e historial de conversaciones
+local. Lee del motor intelligence (AutoBot). UI React + MUI.
+"""
+source_url      = "https://github.com/winxos-os/winx-ai-dashboard"
+
+[app.permissions]
+filesystem    = ["read:home"]
+network       = []
+aki           = ["process.list"]
+notifications = false
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "ai.models"
+level   = "L1"
+summary = "Modelos disponibles localmente"
+params  = []
+
+[[app.tools]]
+id      = "ai.hardware"
+level   = "L1"
+summary = "Perfil de hardware de inferencia"
+params  = []
+
+[app.web]
+jarwinx_server_eligible = true
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 900
+min_height              = 600

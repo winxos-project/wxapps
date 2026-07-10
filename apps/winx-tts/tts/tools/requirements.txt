@@ -1,0 +1,4 @@
+# Dependencias para tools/convert_weights.py
+# Instalar: python -m pip install -r tools/requirements.txt
+torch>=2.0
+safetensors>=0.4

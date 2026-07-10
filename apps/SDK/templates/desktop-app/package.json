@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@winxapps/desktop-app-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Canonical .wxapp template — React 18 + MUI v6 + winx-jr",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/web.tsx --aki-mock --port 3000",
+    "build": "bun run build:native && bun run build:web",
+    "build:native": "bun run build:native:x86_64 && bun run build:native:arm64",
+    "build:native:x86_64": "bun build --compile --target=winx-x86_64 src/main.tsx --outfile dist/app-x86_64.wxapp",
+    "build:native:arm64": "bun build --compile --target=winx-aarch64 src/main.tsx --outfile dist/app-aarch64.wxapp",
+    "build:web": "bun build src/web.tsx --target browser --outdir dist/web --splitting --minify",
+    "package": "winxos-pkg pack --manifest manifest.winx.toml --sign ~/.config/winx/dev.key --out packages/",
+    "test": "bun test",
+    "lint": "biome check src/ tests/",
+    "lint:fix": "biome check --apply src/ tests/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "@mui/material": "^6.0.0",
+    "@emotion/react": "^11.13.0",
+    "@emotion/styled": "^11.13.0",
+    "@winxos/wxapp": "*",
+    "@winxos/aki": "*",
+    "@winxos/ui": "*",
+    "@winxos/icons": "*",
+    "@winxos/registry": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/bun": "latest",
+    "@biomejs/biome": "^1.8.0",
+    "@testing-library/react": "^16.0.0"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  }
+}

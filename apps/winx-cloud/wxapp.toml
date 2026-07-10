@@ -1,0 +1,46 @@
+[app]
+id              = "org.winxos.cloud"
+display_name    = "WinX Cloud"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "network"
+summary         = "Cliente de sincronización WebDAV (Nextcloud y compatibles)"
+description     = """
+Cliente de sincronización nativo sobre WebDAV para Nextcloud y servidores compatibles.
+El servidor self-host se mantiene upstream; se nativiza el cliente. Sidecar Rust + UI
+React + MUI. Red solo al servidor declarado por el usuario.
+"""
+source_url      = "https://github.com/winxos-os/winx-cloud"
+
+[app.permissions]
+filesystem    = ["read:home", "write:home"]
+network       = []
+aki           = ["fs.read_file", "fs.write_file"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "cloud.status"
+level   = "L1"
+summary = "Estado de la sincronización"
+params  = []
+
+[[app.tools]]
+id      = "cloud.sync"
+level   = "L2"
+summary = "Sincroniza con el servidor"
+params  = []
+
+[app.web]
+jarwinx_server_eligible = false
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 880
+min_height              = 600

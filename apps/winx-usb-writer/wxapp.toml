@@ -1,0 +1,46 @@
+[app]
+id              = "org.winxos.usb-writer"
+display_name    = "WinX USB Writer"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "system"
+summary         = "Grabadora de ISO a USB con verificación (sustituto de Etcher)"
+description     = """
+Grabadora nativa de imágenes ISO a USB con verificación de hash. Detecta dispositivos
+extraíbles y excluye discos del sistema. Sidecar Rust privilegiado + UI React + MUI.
+Útil para distribuir el propio WinXOS.
+"""
+source_url      = "https://github.com/winxos-os/winx-usb-writer"
+
+[app.permissions]
+filesystem    = ["read:home"]
+network       = []
+aki           = []
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = false
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "usb.devices"
+level   = "L1"
+summary = "Lista los dispositivos extraíbles"
+params  = []
+
+[[app.tools]]
+id      = "usb.write"
+level   = "L3"
+summary = "Escribe una ISO a un dispositivo (destructivo)"
+params  = ["iso", "device"]
+
+[app.web]
+jarwinx_server_eligible = false
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 720
+min_height              = 520

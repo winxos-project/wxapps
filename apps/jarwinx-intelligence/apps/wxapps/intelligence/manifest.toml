@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+# Manifest del paquete .wxpkg para la app Intelligence.
+# Consumido por `winx-pkg build` (winx-devkit-apps).
+# Ver AGENTS.md §11.4 — Formato manifest.toml del paquete .wxpkg.
+
+name         = "jarwinx-intelligence"
+version      = "0.1.0"
+revision     = 1
+architecture = "x86_64"
+type         = "app"
+license      = "MIT"
+summary      = "Agente IA autónomo con auto-extensión vía MCP"
+description  = """
+Agente de inteligencia artificial capaz de responder a clientes de forma
+autónoma y crear dinámicamente nuevos servidores MCP para ampliar sus propias
+capacidades. Integra un LLM local y opera sin telemetría ni acceso a servicios
+externos no declarados.
+"""
+maintainer   = "WinX Project Contributors <contributors@winx-os.org>"
+
+[depends]
+"WinX OS JR" = ">=1.0.0"
+
+[recommends]
+# LLM local recomendado (no obligatorio: en modo mock funciona sin él).
+"jarwinx-models-qwen2.5-7b-q4" = ">=1.0.0"
+"jarwinx-server"               = ">=0.1.0"
+
+[build]
+# Fijado para builds reproducibles. Actualizar al regenerar el paquete.
+source_date_epoch = 1748304000
+toolchain         = "winx-devkit-apps-0.1.0"
+target            = "x86_64-winx-linux-gnu"
+
+[winx]
+tier   = 4
+origin = "community"

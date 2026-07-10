@@ -1,0 +1,20 @@
+[package]
+id          = "winx-crypt"
+name        = "Crypt"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Volúmenes cifrados LUKS (sustituye VeraCrypt nativo)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://security/lock"
+exec       = "/usr/bin/winx-crypt"
+categories = ["Security", "System"]
+
+[permissions]
+spawn = ["lsblk"]

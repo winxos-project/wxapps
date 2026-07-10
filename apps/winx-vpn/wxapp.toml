@@ -1,0 +1,58 @@
+[app]
+id              = "org.winxos.vpn"
+display_name    = "WinX VPN"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "network"
+summary         = "GUI nativa de WireGuard — reemplazo de la GUI upstream (GPL)"
+description     = """
+Gestión nativa de túneles WireGuard: importar/crear túneles, peers, estado en vivo y
+QR de configuración. No reimplementa el datapath (módulo kernel WireGuard); sidecar
+Rust con CAP_NET_ADMIN acotado. Integra con winx-net y el firewall.
+"""
+source_url      = "https://github.com/winxos-os/winx-vpn"
+
+[app.permissions]
+filesystem    = ["read:home"]
+network       = []
+aki           = ["net.connections", "net.dns"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "vpn.status"
+level   = "L1"
+summary = "Estado de túneles y peers WireGuard"
+params  = []
+
+[[app.tools]]
+id      = "vpn.up"
+level   = "L2"
+summary = "Levanta un túnel WireGuard"
+params  = ["tunnel"]
+
+[[app.tools]]
+id      = "vpn.down"
+level   = "L2"
+summary = "Baja un túnel WireGuard"
+params  = ["tunnel"]
+
+[[app.tools]]
+id      = "vpn.import"
+level   = "L2"
+summary = "Importa una configuración de túnel"
+params  = ["path"]
+
+[app.web]
+jarwinx_server_eligible = false
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 820
+min_height              = 560

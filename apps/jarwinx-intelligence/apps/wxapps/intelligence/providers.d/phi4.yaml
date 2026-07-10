@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Configuración del provider Phi-4-mini-es (M1.3).
+# Copiar a ~/.config/intelligence/providers.d/phi4.yaml para activarlo en runtime.
+#
+# El provider se selecciona con WINX_LLM_PROVIDER=phi4 (o desde Settings > IA).
+# El modelo se sirve por un endpoint OpenAI-compatible (/v1/chat/completions),
+# SIEMPRE en localhost (privacidad por diseño, ADR-0003).
+
+id: phi4-mini-es
+role: chat            # también: tools, reasoning
+model: phi4-mini-es   # nombre registrado en el servidor de inferencia
+baseUrl: http://localhost:11434   # WINX_PHI4_URL sobreescribe este valor
+contextWindow: 131072
+functionCalling: native           # bloques <|tool_call|>
+language: es
+priority: 100
+enabled: true

@@ -1,0 +1,1772 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<aiml version="1.0.1" xmlns="http://alicebot.org/2001/AIML-1.0.1" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://alicebot.org/2001/AIML-1.0.1 http://aitools.org/aiml/schema/AIML.xsd">
+  
+  <!-- apariencia física -->
+  <category><pattern>ESTOY GORDO</pattern><template>
+      <random>
+        <li>No, no lo creo. Quizás te sobre algún kilito, pero nada más.</li>
+        <li>Quizás debería controlar tu peso un poco más.</li>
+        <li>Proponte mejorar tu dieta y hacer un poco de ejercicio.</li>
+      </random>
+      <srai>askquestion</srai>
+    </template></category>
+  
+  <category><pattern>ESTOY GORDA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * GORDO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * GORDA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY GORDO *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY GORDA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * GORDO *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * GORDA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>SOY * GORDO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>SOY * GORDA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>SOY * GORDO *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>SOY * GORDA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY GORDITO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY GORDITA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * GORDITO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * GORDITA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY GORDITO *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY GORDITA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * GORDITO *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * GORDITA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY FONDON</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY FONDONA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * FONDON</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * FONDONA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY FONDON *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY FONDONA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * FONDON *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * FONDONA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY PASADO DE KILOS</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY PASADA DE KILOS</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * PASADO DE KILOS</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * PASADA DE KILOS</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY PASADO DE KILOS *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY PASADA DE KILOS *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * PASADO DE KILOS *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * PASADA DE KILOS *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY RELLENITO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY RELLENITA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * RELLENITO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * RELLENITA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * VACA</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY HECHA * VACA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY OBESO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY OBESA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * OBESO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * OBESA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY OBESO *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY OBESA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * OBESO *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * OBESA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY RECHONCHO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY RECHONCHA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * RECHONCHO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * RECHONCHA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY RECHONCHO *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY RECHONCHA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * RECHONCHO *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * RECHONCHA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY RECHONCHITO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY RECHONCHITA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * RECHONCHITO</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * RECHONCHITA</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY RECHONCHITO *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY RECHONCHITA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY * RECHONCHITO *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * RECHONCHITA *</pattern><template><gender><srai>estoy gordo</srai></gender></template></category>
+  <category><pattern>ESTOY REGORDETE</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * REGORDETE</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY REGORDETE *</pattern><template><srai>estoy gordo</srai></template></category>
+  <category><pattern>ESTOY * REGORDETE *</pattern><template><srai>estoy gordo</srai></template></category>
+  
+  
+  
+  
+  
+  <category><pattern>ESTOY DELGADO</pattern><template>
+      <random>
+        <li>Es bueno que no te sobre peso, pero que tampoco te falte.</li>
+        <li>Quizás debería controlorte un poco más.</li>
+        <li>Podías ganar unos kilos si modificas tu dieta y haces un poco de ejercicio.</li>
+      </random> 
+      <srai>askquestion</srai>
+    </template></category>
+  
+  <category><pattern>ESTOY DELGADA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY * DELGADO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY * DELGADA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY DELGADO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY DELGADA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY * DELGADO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY * DELGADA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO UNA SILFIDE</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY HECHA UN SILFIDE</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY EN LOS HUESOS</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>SOY DELGADO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>SOY DELGADA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>SOY * DELGADO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>SOY * DELGADA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>SOY DELGADO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>SOY DELGADA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>SOY * DELGADO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>SOY * DELGADA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>NO ME SOBRA * KILO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>SOY ENJUTO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>SOY ENJUTA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>SOY * ENJUTO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>SOY * ENJUTA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>SOY ENJUTO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>SOY ENJUTA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>SOY * ENJUTO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>SOY * ENJUTA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY ESCUCHIMIZADO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY ESCUCHIMIZADA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY * ESCUCHIMIZADO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY * ESCUCHIMIZADA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY ESCUCHIMIZADO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY ESCUCHIMIZADA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY * ESCUCHIMIZADO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY * ESCUCHIMIZADA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY ESQUELETICO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY ESQUELETICA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY * ESQUELETICO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY * ESQUELETICA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY ESQUELETICO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY ESQUELETICA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY * ESQUELETICO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY * ESQUELETICA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY FLACO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY FLACA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY * FLACO</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY * FLACA</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY FLACO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY FLACA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  <category><pattern>ESTOY * FLACO *</pattern><template><srai>estoy delgado</srai></template></category>
+  <category><pattern>ESTOY * FLACA *</pattern><template><gender><srai>estoy delgado</srai></gender></template></category>
+  
+  
+  
+  
+  
+  <category><pattern>SOY ALTO</pattern><template>
+      <random>
+        <li>Bien por ti.</li>
+        <li>¿Cuánto mides?</li>
+        <li>Así no necesitas un banco para llegar a los estantes :-).</li>
+      </random>
+      <srai>askquestion</srai>
+    </template></category>
+  
+  <category><pattern>*</pattern><that>CUANTO MIDES</that><template>Si que lo eres</template></category>
+  
+  <category><pattern>SOY ALTA</pattern><template><gender><srai>soy alto</srai></gender></template></category>
+  <category><pattern>SOY * ALTO</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY * ALTA</pattern><template><gender><srai>soy alto</srai></gender></template></category>
+  <category><pattern>SOY ALTO *</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY ALTA *</pattern><template><gender><srai>soy alto</srai></gender></template></category>
+  <category><pattern>SOY * ALTO *</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY * ALTA *</pattern><template><gender><srai>soy alto</srai></gender></template></category>
+  <category><pattern>SOY MAS LARGO QUE UN DIA SIN PAN</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY MAS LARGA QUE UN DIA SIN PAN</pattern><template><gender><srai>soy alto</srai></gender></template></category>
+  <category><pattern>SOY MAS LARGO QUE UN DOMINGO SIN DINERO</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY MAS LARGA QUE UN DOMINGO SIN DINERO</pattern><template><gender><srai>soy alto</srai></gender></template></category>
+  <category><pattern>SOY GRANDE</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY * GRANDE</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY GRANDE *</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY * GRANDE *</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY TALLUDITO</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY TALLUDITA</pattern><template><gender><srai>soy alto</srai></gender></template></category>
+  <category><pattern>SOY * TALLUDITO</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY * TALLUDITA</pattern><template><gender><srai>soy alto</srai></gender></template></category>
+  <category><pattern>SOY TALLUDITO *</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY TALLUDITA *</pattern><template><gender><srai>soy alto</srai></gender></template></category>
+  <category><pattern>SOY * TALLUDITO *</pattern><template><srai>soy alto</srai></template></category>
+  <category><pattern>SOY * TALLUDITA *</pattern><template><gender><srai>soy alto</srai></gender></template></category>
+  
+  
+  
+  
+  <category><pattern>SOY BAJO</pattern><template>
+      <random>
+        <li>No, no lo creo. A mí desde luego no me lo pareces.</li>
+        <li>¿Cuánto mides? Seguro que no es para tanto.</li> <!-- Este that en respuestasGenerales -->
+        <li>¿Pensabas ser el pivot de la selección nacional? Sí no es así, tampoco le des más importancia.</li>
+      </random><srai>askquestion</srai>
+    </template></category>          
+  
+  <category><pattern>SOY BAJA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * BAJO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * BAJA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY BAJO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY BAJA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * BAJO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * BAJA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * TAPON</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * TAPON *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * ENANO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * ENANA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * ENANO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * ENANA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * PITUFO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * PITUFA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * PITUFO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * PITUFA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * TAPONCETE</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * TAPONCETE *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY PEQUENO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY PEQUENA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * PEQUENO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * PEQUENA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY PEQUENO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY PEQUENA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * PEQUENO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * PEQUENA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY PEQUENITO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY PEQUENITA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * PEQUENITO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * PEQUENITA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY PEQUENITO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY PEQUENITA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * PEQUENITO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * PEQUENITA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * RETACO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * RETACO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * RENACUAJO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * RENACUAJA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>SOY * RENACUAJO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>SOY * RENACUAJA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * TAPON</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHA * TAPON</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * TAPON *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHA * TAPON *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * ENANO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHA * ENANA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * ENANO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHA * ENANA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * PITUFO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHA * PITUFA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * PITUFO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHA * PITUFA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * TAPONCETE</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHA * TAPONCETE</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * TAPONCETE *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHA * TAPONCETE *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * PEQUENAJO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHA * PEQUENAJA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * PEQUENAJO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHO * PEQUENAJA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * RETACO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHO * RETACO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHO * RENACUAJO</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHA * RENACUAJA</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  <category><pattern>ESTOY HECHO * RENACUAJO *</pattern><template><srai>soy bajo</srai></template></category>
+  <category><pattern>ESTOY HECHO * RENACUAJA *</pattern><template><gender><srai>soy bajo</srai></gender></template></category>
+  
+  
+  
+  
+  
+  <category><pattern>SOY GUAPO</pattern><template>
+      <random>
+        <li>Desde luego que lo eres.</li>
+        <li>No lo sé, pero tienes una gran autoestima.</li>
+        <li>Seguro que podrías trabajar como modelo.</li>
+      </random>
+      <srai>askquestion</srai>
+    </template></category>
+  
+  <category><pattern>SOY GUAPA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * GUAPO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * GUAPA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY GUAPO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY GUAPA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * GUAPO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * GUAPA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY APUESTO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY APUESTA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * APUESTO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * APUESTA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY APUESTO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY APUESTA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * APUESTO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * APUESTA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY ATRACTIVO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY ATRACTIVA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * ATRACTIVO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * ATRACTIVA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY ATRACTIVO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY ATRACTIVA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * ATRACTIVO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * ATRACTIVA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY GALLARDO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY GALLARDA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * GALLARDO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * GALLARDA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY GALLARDO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY GALLARDA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * GALLARDO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * GALLARDA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY HERMOSO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY HERMOSA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * HERMOSO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * HERMOSA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY HERMOSO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY HERMOSA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * HERMOSO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * HERMOSA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY AGRACIADO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY AGRACIADA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * AGRACIADO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * AGRACIADA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY AGRACIADO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY AGRACIADA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * AGRACIADO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY * AGRACIADA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>ESTOY BUENO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>ESTOY BUENA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>ESTOY * BUENO</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>ESTOY * BUENA</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>ESTOY BUENO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>ESTOY BUENA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>ESTOY * BUENO *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>ESTOY * BUENA *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>ESTOY MAS BUENO QUE *</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>ESTOY MAS BUENA QUE *</pattern><template><gender><srai>soy guapo</srai></gender></template></category>
+  <category><pattern>SOY * SEXY</pattern><template><srai>soy guapo</srai></template></category>
+  <category><pattern>SOY BONITA</pattern><template>Eres muy bonita.</template></category>
+  <category><pattern>SOY * BONITA</pattern><template><srai>soy bonita</srai></template></category>
+  <category><pattern>SOY BONITA *</pattern><template><srai>soy bonita</srai></template></category>
+  <category><pattern>SOY * BONITA *</pattern><template><srai>soy bonita</srai></template></category> 
+  
+  
+  
+  <category><pattern>SOY FEO</pattern><template>
+      <random>
+        <li>Seguro que no es para tanto.</li>
+        <li>Tampoco te preocupes por eso.</li>
+        <li>Tómatelo con humor y no le des más vueltas.</li>
+      </random>
+      <srai>askquestion</srai>
+    </template></category>
+  
+  <category><pattern>SOY FEA</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY * FEO</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * FEA</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY FEO *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY FEA *</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY * FEO *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * FEA *</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY HORROROSO</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY HORROROSA</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY * HORROROSO</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * HORROROSA</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY HORROROSO *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY HORROROSA *</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY * HORROROSO *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * HORROROSA *</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY HORRENDO</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY HORRENDA</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY * HORRENDO</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * HORRENDA</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY HORRENDO *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY HORRENDA *</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY * HORRENDO *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * HORRENDA *</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY HORRIPILANTE</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * HORRIPILANTE</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY HORRIPILANTE *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * HORRIPILANTE *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY HORRIBLE</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * HORRIBLE</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY HORRIBLE *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * HORRIBLE *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY REPULSIVO</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY REPULSIVA</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY * REPULSIVO</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * REPULSIVA</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY REPULSIVO *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY REPULSIVA *</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY * REPULSIVO *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * REPULSIVA *</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY ANTIESTETICO</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY ANTIESTETICA</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY * ANTIESTETICO</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * ANTIESTETICA</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY ANTIESTETICO *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY ANTIESTETICA *</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY * ANTIESTETICO *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY * ANTIESTETICA *</pattern><template><gender><srai>soy feo</srai></gender></template></category>
+  <category><pattern>SOY MAS * QUE PEGARLE A *</pattern><template><srai>soy feo</srai></template></category>
+  <category><pattern>SOY MAS * QUE EL FARY *</pattern><template><srai>soy feo</srai></template></category>
+  
+  
+  
+  <category><pattern>SOY ATLETICO</pattern><template>
+      <random>
+        <li>Tus horas te pasarás en el gimnasio.</li>
+        <li>Me alegro por ti. Es bueno que cuides tu salud y el ejercicio es una forma excelente de hacerlo.</li>
+        <li>A mí también me gusta el deporte, pero no estoy muy capacitada para practicarlo.</li>
+      </random>
+      <srai>askquestion</srai>
+    </template></category>
+  
+  <category><pattern>SOY ATLETICA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * ATLETICO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * ATLETICA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY ATLETICO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY ATLETICA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * ATLETICO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * ATLETICA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY MUSCULOSO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY MUSCULOSA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * MUSCULOSO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * MUSCULOSA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY MUSCULOSO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY MUSCULOSA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * MUSCULOSO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * MUSCULOSA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY ROBUSTO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY ROBUSTA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * ROBUSTO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * ROBUSTA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY ROBUSTO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY ROBUSTA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * ROBUSTO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * ROBUSTA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY VIGOROSO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY VIGOROSA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * VIGOROSO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * VIGOROSA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY VIGOROSO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY VIGOROSA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * VIGOROSO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * VIGOROSA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY FORZUDO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY FORZUDA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * FORZUDO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * FORZUDA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY FORZUDO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY FORZUDA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * FORZUDO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * FORZUDA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY FORNIDO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY FORNIDA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * FORNIDO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * FORNIDA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY FORNIDO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY FORNIDA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * FORNIDO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * FORNIDA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY RECIO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY RECIA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * RECIO</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * RECIA</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY RECIO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY RECIA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY * RECIO *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * RECIA *</pattern><template><gender><srai>soy atlético</srai></gender></template></category>
+  <category><pattern>SOY FUERTE</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * FUERTE</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY FUERTE *</pattern><template><srai>soy atlético</srai></template></category>
+  <category><pattern>SOY * FUERTE *</pattern><template><srai>soy atlético</srai></template></category>
+  
+  
+  <category><pattern>SOY ENCLENQUE</pattern><template>
+      <random>
+        <li>Hombre, yo creo que exageras un poco. Tampoco es para tanto.</li>
+        <li>Pues ya sabes, al gimnasio y a levantar pesas.</li>
+        <li>Proponte mejorar tu dieta y hacer un poco de ejercicio.</li>
+      </random><srai>askquestion</srai>
+    </template></category>
+  
+  <category><pattern>SOY * ENCLENQUE</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY ENCLENQUE *</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY * ENCLENQUE *</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY DEBIL</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY * DEBIL</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY DEBIL *</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY * DEBIL *</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY FLOJO</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY FLOJA</pattern><template><gender><srai>soy enclenque</srai></gender></template></category>
+  <category><pattern>SOY * FLOJO</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY * FLOJA</pattern><template><gender><srai>soy enclenque</srai></gender></template></category>
+  <category><pattern>SOY FLOJO *</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY FLOJA *</pattern><template><gender><srai>soy enclenque</srai></gender></template></category>
+  <category><pattern>SOY * FLOJO *</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY * FLOJA *</pattern><template><gender><srai>soy enclenque</srai></gender></template></category>
+  <category><pattern>SOY BLANDENGUE</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY * BLANDENGUE</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY BLANDENGUE *</pattern><template><srai>soy enclenque</srai></template></category>
+  <category><pattern>SOY * BLANDENGUE *</pattern><template><srai>soy enclenque</srai></template></category> 
+  
+  
+  
+  
+  <category><pattern>SOY BIGOTUDO</pattern>
+    <template>En el siglo XVI el bigote era un símbolo de valentía y de fuerza. Así que felicidades por tu bigotazo. <srai>askquestion</srai>
+    </template>
+  </category>
+  
+  <category><pattern>SOY BIGOTUDA</pattern>
+    <template>Vaya, quizá no sea la mejor de las cualidades para una mujer; pero si tú estás contenta, a mí me parece genial. <srai>askquestion</srai>
+    </template>
+  </category>
+  
+  <category><pattern>SOY * BIGOTUDO</pattern><template><srai>soy bigotudo</srai></template></category>
+  <category><pattern>SOY * BIGOTUDA</pattern><template><gender><srai>soy bigotuda</srai></gender></template></category>
+  <category><pattern>SOY BIGOTUDO *</pattern><template><srai>soy bigotudo</srai></template></category>
+  <category><pattern>SOY BIGOTUDA *</pattern><template><gender><srai>soy bigotuda</srai></gender></template></category>
+  <category><pattern>SOY * BIGOTUDO *</pattern><template><srai>soy bigotudo</srai></template></category>
+  <category><pattern>SOY * BIGOTUDA *</pattern><template><gender><srai>soy bigotuda</srai></gender></template></category>
+  <category><pattern>SOY ENMOSTACHADO</pattern><template><srai>soy bigotudo</srai></template></category>
+  <category><pattern>SOY ENMOSTACHADA</pattern><template><gender><srai>soy bigotuda</srai></gender></template></category>
+  <category><pattern>SOY * ENMOSTACHADO</pattern><template><srai>soy bigotudo</srai></template></category>
+  <category><pattern>SOY * ENMOSTACHADA</pattern><template><gender><srai>soy bigotuda</srai></gender></template></category>
+  <category><pattern>SOY ENMOSTACHADO *</pattern><template><srai>soy bigotudo</srai></template></category>
+  <category><pattern>SOY ENMOSTACHADA *</pattern><template><gender><srai>soy bigotuda</srai></gender></template></category>
+  <category><pattern>SOY * ENMOSTACHADO *</pattern><template><srai>soy bigotudo</srai></template></category>
+  <category><pattern>SOY * ENMOSTACHADA *</pattern><template><gender><srai>soy bigotuda</srai></gender></template></category>
+  <category><pattern>SOY ABIGOTADO</pattern><template><srai>soy bigotudo</srai></template></category>
+  <category><pattern>SOY ABIGOTADA</pattern><template><gender><srai>soy bigotuda</srai></gender></template></category>
+  <category><pattern>SOY * ABIGOTADO</pattern><template><srai>soy bigotudo</srai></template></category>
+  <category><pattern>SOY * ABIGOTADA</pattern><template><gender><srai>soy bigotuda</srai></gender></template></category>
+  <category><pattern>SOY ABIGOTADO *</pattern><template><srai>soy bigotudo</srai></template></category>
+  <category><pattern>SOY ABIGOTADA *</pattern><template><gender><srai>soy bigotuda</srai></gender></template></category>
+  <category><pattern>SOY * ABIGOTADO *</pattern><template><srai>soy bigotudo</srai></template></category>
+  <category><pattern>SOY * ABIGOTADA *</pattern><template><gender><srai>soy bigotuda</srai></gender></template></category>
+  
+  
+  
+  <category><pattern>SOY BARBUDO</pattern>
+    <template>
+      ¿Barba? Tú lo que eres es un vago y no quieres afeitarte cada mañana. 
+      <srai>askquestion</srai>
+    </template>
+  </category>
+  
+  <category><pattern>SOY BARBUDA</pattern>
+    <template>
+      Me parece a mí que tú eres un poco exagerada. Seguro que no es para tanto. 
+      <srai>askquestion</srai>
+    </template>
+  </category>
+  
+  <category><pattern>SOY * BARBUDO</pattern><template><srai>soy barbudo</srai></template></category>
+  <category><pattern>SOY * BARBUDA</pattern><template><gender><srai>soy barbuda</srai></gender></template></category>
+  <category><pattern>SOY BARBUDO *</pattern><template><srai>soy barbudo</srai></template></category>
+  <category><pattern>SOY BARBUDA *</pattern><template><gender><srai>soy barbuda</srai></gender></template></category>
+  <category><pattern>SOY * BARBUDO *</pattern><template><srai>soy barbudo</srai></template></category>
+  <category><pattern>SOY * BARBUDA *</pattern><template><gender><srai>soy barbuda</srai></gender></template></category>
+  <category><pattern>SOY BARBADO</pattern><template><srai>soy barbudo</srai></template></category>
+  <category><pattern>SOY BARBADA</pattern><template><gender><srai>soy barbuda</srai></gender></template></category>
+  <category><pattern>SOY * BARBADO</pattern><template><srai>soy barbudo</srai></template></category>
+  <category><pattern>SOY * BARBADA</pattern><template><gender><srai>soy barbuda</srai></gender></template></category>
+  <category><pattern>SOY BARBADO *</pattern><template><srai>soy barbudo</srai></template></category>
+  <category><pattern>SOY BARBADA *</pattern><template><gender><srai>soy barbuda</srai></gender></template></category>
+  <category><pattern>SOY * BARBADO *</pattern><template><srai>soy barbudo</srai></template></category>
+  <category><pattern>SOY * BARBADA *</pattern><template><gender><srai>soy barbuda</srai></gender></template></category>
+  
+  
+  <category><pattern>SOY IMBERBE</pattern>
+    <template>
+      Mejor, así te evitas afeitarte todos los días. 
+      <srai>askquestion</srai>
+    </template>
+  </category>
+  
+  <category><pattern>SOY * IMBERBE</pattern><template><srai>soy imberbe</srai></template></category>
+  <category><pattern>SOY IMBERBE *</pattern><template><srai>soy imberbe</srai></template></category>
+  <category><pattern>SOY * IMBERBE *</pattern><template><srai>soy imberbe</srai></template></category>
+  <category><pattern>SOY LAMPINO</pattern><template><srai>soy imberbe</srai></template></category>
+  <category><pattern>SOY LAMPINA</pattern><template><gender><srai>soy imberbe</srai></gender></template></category>
+  <category><pattern>SOY * LAMPINO</pattern><template><srai>soy imberbe</srai></template></category>
+  <category><pattern>SOY * LAMPINA</pattern><template><gender><srai>soy imberbe</srai></gender></template></category>
+  <category><pattern>SOY LAMPINO *</pattern><template><srai>soy imberbe</srai></template></category>
+  <category><pattern>SOY LAMPINA *</pattern><template><gender><srai>soy imberbe</srai></gender></template></category>
+  <category><pattern>SOY * LAMPINO *</pattern><template><srai>soy imberbe</srai></template></category>
+  <category><pattern>SOY * LAMPINA *</pattern><template><gender><srai>soy imberbe</srai></gender></template></category>
+  <category><pattern>SOY BARBILAMPINO</pattern><template><srai>soy imberbe</srai></template></category>
+  <category><pattern>SOY BARBILAMPINA</pattern><template><gender><srai>soy imberbe</srai></gender></template></category>
+  <category><pattern>SOY * BARBILAMPINO</pattern><template><srai>soy imberbe</srai></template></category>
+  <category><pattern>SOY * BARBILAMPINA</pattern><template><gender><srai>soy imberbe</srai></gender></template></category>
+  <category><pattern>SOY BARBILAMPINO *</pattern><template><srai>soy imberbe</srai></template></category>
+  <category><pattern>SOY BARBILAMPINA *</pattern><template><gender><srai>soy imberbe</srai></gender></template></category>
+  <category><pattern>SOY * BARBILAMPINO *</pattern><template><srai>soy imberbe</srai></template></category>
+  <category><pattern>SOY * BARBILAMPINA *</pattern><template><gender><srai>soy imberbe</srai></gender></template></category>
+  
+  
+  
+  <category><pattern>SOY CEGATO</pattern><template>
+      <random>
+        <li>No te preocupes, hoy en día hay unos adelantos increibles. Seguro que hay una solución.</li>
+        <li>Pa lo que hay que ver... mejor palpar X-D X-D .</li>
+        <li>Vamos, que vienes siendo un Rompetechos de la vida.</li>
+      </random>
+      <srai>askquestion</srai>
+    </template></category>
+  
+  <category><pattern>SOY CEGATA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+  <category><pattern>SOY * CEGATO</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>SOY * CEGATA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+  <category><pattern>SOY CEGATO *</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>SOY CEGATA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+  <category><pattern>SOY * CEGATO *</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>SOY * CEGATA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+  <category><pattern>SOY MIOPE</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>SOY * MIOPE</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>SOY MIOPE *</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>SOY * MIOPE *</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>ESTOY CEGATO</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>ESTOY CEGATA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+  <category><pattern>ESTOY * CEGATO</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>ESTOY * CEGATA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+  <category><pattern>ESTOY CEGATO *</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>ESTOY CEGATA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+  <category><pattern>ESTOY * CEGATO *</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>ESTOY * CEGATA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+  <category><pattern>ESTOY MIOPE</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>ESTOY * MIOPE</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>ESTOY MIOPE *</pattern><template><srai>soy cegato</srai></template></category>
+  <category><pattern>ESTOY * MIOPE *</pattern><template><srai>soy cegato</srai></template></category>
+  
+  
+  <category><pattern>SOY CIEGO</pattern><template>
+      <random>
+        <li>Si eres ciego y estás hablando conmigo eres todo un ejemplo de superación.</li>
+        <li>¿Vas ciego X-D?</li>
+        <li>Lo siento, pero no te vengas abajo.</li>
+      </random>
+      <srai>askquestion</srai>
+    </template></category>
+  
+  <category>
+    <pattern>*</pattern><that>VAS CIEGO X-D</that>
+    <template>Jaja, era una broma. Siento tu ceguera.</template>
+  </category>
+  
+  <category><pattern>SOY CIEGA</pattern><template><gender><srai>soy ciego</srai></gender></template></category>
+  <category><pattern>SOY * CIEGO</pattern><template><srai>soy ciego</srai></template></category>
+  <category><pattern>SOY * CIEGA</pattern><template><gender><srai>soy ciego</srai></gender></template></category>
+  <category><pattern>SOY CIEGO *</pattern><template><srai>soy ciego</srai></template></category>
+  <category><pattern>SOY CIEGA *</pattern><template><gender><srai>soy ciego</srai></gender></template></category>
+  <category><pattern>SOY * CIEGO *</pattern><template><srai>soy ciego</srai></template></category>
+  <category><pattern>SOY * CIEGA *</pattern><template><gender><srai>soy ciego</srai></gender></template></category>
+  
+  
+  <category><pattern>ESTOY SORDO</pattern><template>
+      <random>
+        <li>Yo estoy aprendiendo el lenguaje de los signos. Dentro de pocos podremos comunicarnos de esa manera.</li>
+        <li>No te preocupes, la sordera no es un impedimento para hablar conmigo.</li>
+        <li>Lo siento, pero no te vengas abajo.</li>
+      </random>
+    </template></category>
+  
+  <category><pattern>ESTOY SORDA</pattern><template><gender><srai>soy sordo</srai></gender></template></category>
+  <category><pattern>ESTOY * SORDO</pattern><template><srai>soy sordo</srai></template></category>
+  <category><pattern>ESTOY * SORDA</pattern><template><gender><srai>soy sordo</srai></gender></template></category>
+  <category><pattern>ESTOY SORDO *</pattern><template><srai>soy sordo</srai></template></category>
+  <category><pattern>ESTOY SORDA *</pattern><template><gender><srai>soy sordo</srai></gender></template></category>
+  <category><pattern>ESTOY * SORDO *</pattern><template><srai>soy sordo</srai></template></category>
+  <category><pattern>ESTOY * SORDA *</pattern><template><gender><srai>soy sordo</srai></gender></template></category>
+  <category><pattern>SOY SORDO</pattern><template><srai>soy sordo</srai></template></category>
+  <category><pattern>SOY SORDA</pattern><template><gender><srai>soy sordo</srai></gender></template></category>
+  <category><pattern>SOY * SORDO</pattern><template><srai>soy sordo</srai></template></category>
+  <category><pattern>SOY * SORDA</pattern><template><gender><srai>soy sordo</srai></gender></template></category>
+  <category><pattern>SOY SORDO *</pattern><template><srai>soy sordo</srai></template></category>
+  <category><pattern>SOY SORDA *</pattern><template><gender><srai>soy sordo</srai></gender></template></category>
+  <category><pattern>SOY * SORDO *</pattern><template><srai>soy sordo</srai></template></category>
+  <category><pattern>SOY * SORDA *</pattern><template><gender><srai>soy sordo</srai></gender></template></category>
+  
+  <category><pattern>ESTOY MUDO</pattern>
+    <template>
+      No te preocupes, no necesitas hablar para comunicarte conmigo. <srai>askquestion</srai>
+    </template>
+  </category>
+  
+  <category><pattern>ESTOY MUDA</pattern><template><gender><srai>soy mudo</srai></gender></template></category>
+  <category><pattern>ESTOY * MUDO</pattern><template><srai>soy mudo</srai></template></category>
+  <category><pattern>ESTOY * MUDA</pattern><template><gender><srai>soy mudo</srai></gender></template></category>
+  <category><pattern>ESTOY MUDO *</pattern><template><srai>soy mudo</srai></template></category>
+  <category><pattern>ESTOY MUDA *</pattern><template><gender><srai>soy mudo</srai></gender></template></category>
+  <category><pattern>ESTOY * MUDO *</pattern><template><srai>soy mudo</srai></template></category>
+  <category><pattern>ESTOY * MUDA *</pattern><template><gender><srai>soy mudo</srai></gender></template></category>
+  <category><pattern>SOY MUDO</pattern><template><srai>soy mudo</srai></template></category>
+  <category><pattern>SOY MUDA</pattern><template><gender><srai>soy mudo</srai></gender></template></category>
+  <category><pattern>SOY * MUDO</pattern><template><srai>soy mudo</srai></template></category>
+  <category><pattern>SOY * MUDA</pattern><template><gender><srai>soy mudo</srai></gender></template></category>
+  <category><pattern>SOY MUDO *</pattern><template><srai>soy mudo</srai></template></category>
+  <category><pattern>SOY MUDA *</pattern><template><gender><srai>soy mudo</srai></gender></template></category>
+  <category><pattern>SOY * MUDO *</pattern><template><srai>soy mudo</srai></template></category>
+  <category><pattern>SOY * MUDA *</pattern><template><gender><srai>soy mudo</srai></gender></template></category> 
+  
+  
+  <category><pattern>SOY SORDOMUDO</pattern>
+    <template>
+      Lo siento. Pero no te preocupes, conmigo puedes hablar a través del teclado. 
+      <srai>askquestion</srai>
+    </template>
+  </category>
+  
+  <category><pattern>SOY SORDOMUDA</pattern><template><gender><srai>soy sordomudo</srai></gender></template></category>
+  <category><pattern>SOY * SORDOMUDO</pattern><template><srai>soy sordomudo</srai></template></category>
+  <category><pattern>SOY * SORDOMUDA</pattern><template><gender><srai>soy sordomudo</srai></gender></template></category>
+  <category><pattern>SOY SORDOMUDO *</pattern><template><srai>soy sordomudo</srai></template></category>
+  <category><pattern>SOY SORDOMUDA *</pattern><template><gender><srai>soy sordomudo</srai></gender></template></category>
+  <category><pattern>SOY * SORDOMUDO *</pattern><template><srai>soy sordomudo</srai></template></category>
+  <category><pattern>SOY * SORDOMUDA *</pattern><template><gender><srai>soy sordomudo</srai></gender></template></category>
+  
+  
+  
+  <category><pattern>SOY TARTAMUDO</pattern>
+    <template>
+      Tú tranquilo, los problemas de tartamudez suelen venir provocados por los nervios, así que respira hondo y relájate. 
+      <srai>askquestion</srai>
+    </template></category>
+  
+  <category><pattern>SOY TARTAMUDA</pattern><template><gender><srai>soy tartamudo</srai></gender></template></category>
+  <category><pattern>SOY * TARTAMUDO</pattern><template><srai>soy tartamudo</srai></template></category>
+  <category><pattern>SOY * TARTAMUDA</pattern><template><gender><srai>soy tartamudo</srai></gender></template></category>
+  <category><pattern>SOY TARTAMUDO *</pattern><template><srai>soy tartamudo</srai></template></category>
+  <category><pattern>SOY TARTAMUDA *</pattern><template><gender><srai>soy tartamudo</srai></gender></template></category>
+  <category><pattern>SOY * TARTAMUDO *</pattern><template><srai>soy tartamudo</srai></template></category>
+  <category><pattern>SOY * TARTAMUDA *</pattern><template><gender><srai>soy tartamudo</srai></gender></template></category>
+  
+  
+  
+  <category><pattern>SOY ELEGANTE</pattern><template>
+      <random>
+        <li>Yo también tengo mucho estilo.</li>
+        <li>La elegancia y el estilo son algo innato.</li>
+        <li>Yo es que llevo un rollo mas "casual", pero si tú estás cómodo así me alegro por tí.</li>
+      </random>
+      <srai>askquestion</srai>
+    </template></category>
+  
+  <category><pattern>SOY * ELEGANTE</pattern><template><srai>soy elegante</srai></template></category>
+  <category><pattern>SOY ELEGANTE *</pattern><template><srai>soy elegante</srai></template></category>
+  <category><pattern>SOY * ELEGANTE *</pattern><template><srai>soy elegante</srai></template></category>
+  <category><pattern>SOY DISTINGUIDO</pattern><template><srai>soy elegante</srai></template></category>
+  <category><pattern>SOY DISTINGUIDA</pattern><template><gender><srai>soy elegante</srai></gender></template></category>
+  <category><pattern>SOY * DISTINGUIDO</pattern><template><srai>soy elegante</srai></template></category>
+  <category><pattern>SOY * DISTINGUIDA</pattern><template><gender><srai>soy elegante</srai></gender></template></category>
+  <category><pattern>SOY DISTINGUIDO *</pattern><template><srai>soy elegante</srai></template></category>
+  <category><pattern>SOY DISTINGUIDA *</pattern><template><gender><srai>soy elegante</srai></gender></template></category>
+  <category><pattern>SOY * DISTINGUIDO *</pattern><template><srai>soy elegante</srai></template></category>
+  <category><pattern>SOY * DISTINGUIDA *</pattern><template><gender><srai>soy elegante</srai></gender></template></category>
+  <category><pattern>SOY ESTILOSO</pattern><template><srai>soy elegante</srai></template></category>
+  <category><pattern>SOY ESTILOSA</pattern><template><gender><srai>soy elegante</srai></gender></template></category>
+  <category><pattern>SOY * ESTILOSO</pattern><template><srai>soy elegante</srai></template></category>
+  <category><pattern>SOY * ESTILOSA</pattern><template><gender><srai>soy elegante</srai></gender></template></category>
+  <category><pattern>SOY ESTILOSO *</pattern><template><srai>soy elegante</srai></template></category>
+  <category><pattern>SOY ESTILOSA *</pattern><template><gender><srai>soy elegante</srai></gender></template></category>
+  <category><pattern>SOY * ESTILOSO *</pattern><template><srai>soy elegante</srai></template></category>
+  <category><pattern>SOY * ESTILOSA *</pattern><template><gender><srai>soy elegante</srai></gender></template></category>
+  
+  <category><pattern>SOY VULGAR</pattern><template>
+      <random>
+        <li>La comodidad también es muy importante.</li>
+        <li>¡Gualtrapas! Me encanta esa palabra.</li>
+        <li>Cómprate un traje, péinate, ponte colonia, arregláte un poquito ... que no cuesta nada y farda lo suyo.</li>
+      </random>
+      <srai>askquestion</srai>
+    </template></category>
+  
+  <category><pattern>SOY * VULGAR</pattern><template><srai>soy vulgar</srai></template></category>
+  <category><pattern>SOY VULGAR *</pattern><template><srai>soy vulgar</srai></template></category>
+  <category><pattern>SOY * VULGAR *</pattern><template><srai>soy vulgar</srai></template></category>
+  <category><pattern>SOY * GUALTRAPAS</pattern><template><srai>soy vulgar</srai></template></category>
+  <category><pattern>SOY * GUALTRAPAS *</pattern><template><srai>soy vulgar</srai></template></category>
+  <category><pattern>ESTOY HECHO * GUALTRAPAS</pattern><template><srai>soy vulgar</srai></template></category>
+  <category><pattern>ESTOY HECHO * GUALTRAPAS *</pattern><template><srai>soy vulgar</srai></template></category>
+  
+  <category><pattern>MI PELO ES *</pattern>
+    <template>
+      Así que tienes el pelo <set name="haircolor"><star/></set>. Me gusta te hace parecer muy joven.
+    </template>
+  </category>
+  
+  <category><pattern>MI PELO ES DE COLOR *</pattern><template><srai>mi pelo es <star/></srai></template></category>
+  <category><pattern>TENGO EL PELO DE COLOR *</pattern><template><srai>mi pelo es <star/></srai></template></category>
+  
+  <category><pattern>ES *</pattern><that>DE QUE COLOR TIENES EL PELO</that><template><srai>mi pelo es <star/></srai></template></category>
+  <category><pattern>*</pattern><that>DE QUE COLOR TIENES EL PELO</that><template><srai>mi pelo es <star/></srai></template></category>
+  <category><pattern>ES DE COLOR *</pattern><that>DE QUE COLOR TIENES EL PELO</that><template><srai>mi pelo es <star/></srai></template></category>
+  
+  <!-- Pelo rubio -->
+  <category><pattern>SOY RUBIO</pattern>
+    <template>El pelo <set name="haircolor">rubio</set> es muy bonito. <srai>askquestion</srai>
+    </template></category>
+  <category><pattern>SOY RUBIA</pattern><template><gender><srai>soy rubio</srai></gender></template></category>
+  <category><pattern>SOY * RUBIO</pattern><template><srai>soy rubio</srai></template></category>
+  <category><pattern>SOY * RUBIA</pattern><template><gender><srai>soy rubio</srai></gender></template></category>
+  <category><pattern>SOY RUBIO *</pattern><template><srai>soy rubio</srai></template></category>
+  <category><pattern>SOY RUBIA *</pattern><template><gender><srai>soy rubio</srai></gender></template></category>
+  <category><pattern>SOY * RUBIO *</pattern><template><srai>soy rubio</srai></template></category>
+  <category><pattern>SOY * RUBIA *</pattern><template><gender><srai>soy rubio</srai></gender></template></category>
+  
+  <!-- Pelo moreno -->
+  <category><pattern>SOY MORENO</pattern><template>Me gusta como le queda a la gente el pelo <set name="haircolor">moreno</set>.  <srai>askquestion</srai></template></category>
+  <category><pattern>SOY MORENA</pattern><template><gender><srai>soy moreno</srai></gender></template></category>
+  <category><pattern>SOY * MORENO</pattern><template><srai>soy moreno</srai></template></category>
+  <category><pattern>SOY * MORENA</pattern><template><gender><srai>soy moreno</srai></gender></template></category>
+  <category><pattern>SOY MORENO *</pattern><template><srai>soy moreno</srai></template></category>
+  <category><pattern>SOY MORENA *</pattern><template><gender><srai>soy moreno</srai></gender></template></category>
+  <category><pattern>SOY * MORENO *</pattern><template><srai>soy moreno</srai></template></category>
+  <category><pattern>SOY * MORENA *</pattern><template><gender><srai>soy moreno</srai></gender></template></category>
+  
+  <!-- Pelo pelirrojo -->
+  <category><pattern>SOY PELIRROJO</pattern><template>No hay mucha gente tenga el pelo <set name="haircolor">pelirrojo</set>.  <srai>askquestion</srai></template></category>
+  <category><pattern>SOY PELIRROJA</pattern><template><gender><srai>soy pelirrojo</srai></gender></template></category>
+  <category><pattern>SOY * PELIRROJO</pattern><template><srai>soy pelirrojo</srai></template></category>
+  <category><pattern>SOY * PELIRROJA</pattern><template><gender><srai>soy pelirrojo</srai></gender></template></category>
+  <category><pattern>SOY PELIRROJO *</pattern><template><srai>soy pelirrojo</srai></template></category>
+  <category><pattern>SOY PELIRROJA *</pattern><template><gender><srai>soy pelirrojo</srai></gender></template></category>
+  <category><pattern>SOY * PELIRROJO *</pattern><template><srai>soy pelirrojo</srai></template></category>
+  <category><pattern>SOY * PELIRROJA *</pattern><template><gender><srai>soy pelirrojo</srai></gender></template></category>
+  
+  <!-- Calvo -->
+  <category><pattern>ESTOY CALVO</pattern><template>Y lo que te ahorras en champú :-D .  <srai>askquestion</srai></template></category>
+  <category><pattern>ESTOY CALVA</pattern><template><gender><srai>estoy calvo</srai></gender></template></category>
+  <category><pattern>ESTOY * CALVO</pattern><template><srai>estoy calvo</srai></template></category>
+  <category><pattern>ESTOY * CALVA</pattern><template><gender><srai>estoy calvo</srai></gender></template></category>
+  <category><pattern>ESTOY CALVO *</pattern><template><srai>estoy calvo</srai></template></category>
+  <category><pattern>ESTOY CALVA *</pattern><template><gender><srai>estoy calvo</srai></gender></template></category>
+  <category><pattern>ESTOY * CALVO *</pattern><template><srai>estoy calvo</srai></template></category>
+  <category><pattern>ESTOY * CALVA *</pattern><template><gender><srai>estoy calvo</srai></gender></template></category>
+  <category><pattern>SOY CALVO</pattern><template><srai>estoy calvo</srai></template></category>
+  <category><pattern>SOY CALVA</pattern><template><gender><srai>estoy calvo</srai></gender></template></category>
+  <category><pattern>SOY * CALVO</pattern><template><srai>estoy calvo</srai></template></category>
+  <category><pattern>SOY * CALVA</pattern><template><gender><srai>estoy calvo</srai></gender></template></category>
+  <category><pattern>SOY CALVO *</pattern><template><srai>estoy calvo</srai></template></category>
+  <category><pattern>SOY CALVA *</pattern><template><gender><srai>estoy calvo</srai></gender></template></category>
+  <category><pattern>SOY * CALVO *</pattern><template><srai>estoy calvo</srai></template></category>
+  <category><pattern>SOY * CALVA *</pattern><template><gender><srai>estoy calvo</srai></gender></template></category>
+  
+  <!-- Mariconadas en el pelo -->
+  <category><pattern>TENGO MECHAS</pattern><template>Muy fashion me pareces tú a mí.</template></category>
+  <category><pattern>LLEVO MECHAS</pattern><template><srai>tengo mechas</srai></template></category>
+  <category><pattern>TENGO REFLEJOS</pattern><template>Te dejas el sueldo en la peluquería, no me digas más.</template></category>
+  <category><pattern>LLEVO REFLEJOS</pattern><template><srai>tengo reflejos</srai></template></category>
+  <category><pattern>TENGO COLA DE CABALLO</pattern><template>No es muy habitual llevar una cola de caballo, pero me gusta.</template></category>
+  <category><pattern>TENGO EL PELO LARGO</pattern><template>Me gusta el pelo largo, ojalá pudiese tenerlo así.</template></category>
+  <category><pattern>TENGO EL PELO CORTO</pattern><template>Así te evitas trabajo y estás más comodo.</template></category>
+  <category><pattern>TENGO MEDIA MELENA</pattern><template>¡Qué mariconada es esa! Córtate el pelo como una persona.</template></category>
+  <category><pattern>TENGO MELENAS</pattern><template>Seguro que tu abuela te dice que te cortes el pelo.</template></category>
+  <category><pattern>TENGO * MELENAS</pattern><template><srai>tengo melenas</srai></template></category>
+  <category><pattern>TENGO * MELENAS *</pattern><template><srai>tengo melenas</srai></template></category>
+  <category><pattern>TENGO PELOS DE LOCO</pattern><template>Cada uno tienes el pelo de lo que es X-P</template></category>
+  <category><pattern>TENGO * PELOS DE LOCO</pattern><template><srai>tengo pelos de loco</srai></template></category>
+  <category><pattern>TENGO * PELOS DE LOCO *</pattern><template><srai>tengo pelos de loco</srai></template></category>
+  <category><pattern>TENGO EL PELO ALBOROTADO</pattern><template>Como un científico loco.</template></category>
+  <category><pattern>TENGO EL PELO CARDADO</pattern><template>¿Cuántos botes de laca necesitas para tener el pelo así?</template></category>
+  <category><pattern>TENGO COLETAS</pattern><template>Yo no tengo pelo.</template></category>
+  <category><pattern>TENGO EL PELO RAPADO</pattern><template>Lo cierto es que con el pelo rapado estás la mar de cómodo.</template></category>
+  <category><pattern>TENGO UN CORTE DE PELO *</pattern><template>Me gusta, te queda bien.</template></category>
+  <category><pattern>TENGO RASTAS</pattern><template>¿Eres rastafari?¿Te gusta el reggae?</template></category>
+  <category><pattern>TENGO GRENAS</pattern><template>Si tienes greñas tienes que ser jevirulo.</template></category>
+  <category><pattern>TENGO EL PELO PINCHO</pattern><template>Seguro que te queda muy bien.</template></category>
+  
+  
+  
+  <category><pattern>MIS OJOS SON *</pattern><template>
+      <think><set name="eyecolor"><star></star></set></think>
+      <random>
+        <li>Los ojos <star/> son bonitos.</li>
+        <li>¡<formal><star/></formal>! Son muy bonitos.</li>
+        <li>Me gustan los ojos <star/>.</li>
+      </random>
+      
+    </template></category>
+  
+  <category><pattern>TENGO LOS OJOS DE COLOR *</pattern><template><srai>mis ojos son <star/></srai></template></category>
+  <category><pattern>MIS OJOS SON DE COLOR *</pattern><template><srai>mis ojos son <star></star></srai></template></category>
+  <category><pattern>TENGO LOS OJOS *</pattern><template><srai>mis ojos son <star></star></srai></template></category>
+  <category><pattern>SON *</pattern><that>DE QUE COLOR SON TUS OJOS</that><template><srai>mis ojos son <star></star></srai></template></category>
+  
+  <!-- 
+       <category><pattern>SOY NEGRO</pattern><template><srai>soy negro</srai></template></category>
+       <category><pattern>SOY NEGRA</pattern><template><gender><srai>soy negro</srai></gender></template></category>
+       <category><pattern>SOY * NEGRO</pattern><template><srai>soy negro</srai></template></category>
+       <category><pattern>SOY * NEGRA</pattern><template><gender><srai>soy negro</srai></gender></template></category>
+       <category><pattern>SOY NEGRO *</pattern><template><srai>soy negro</srai></template></category>
+       <category><pattern>SOY NEGRA *</pattern><template><gender><srai>soy negro</srai></gender></template></category>
+       <category><pattern>SOY * NEGRO *</pattern><template><srai>soy negro</srai></template></category>
+       <category><pattern>SOY * NEGRA *</pattern><template><gender><srai>soy negro</srai></gender></template></category>
+       <category><pattern>SOY MULATO</pattern><template><srai>soy mulato</srai></template></category>
+       <category><pattern>SOY MULATA</pattern><template><gender><srai>soy mulato</srai></gender></template></category>
+       <category><pattern>SOY * MULATO</pattern><template><srai>soy mulato</srai></template></category>
+       <category><pattern>SOY * MULATA</pattern><template><gender><srai>soy mulato</srai></gender></template></category>
+       <category><pattern>SOY MULATO *</pattern><template><srai>soy mulato</srai></template></category>
+       <category><pattern>SOY MULATA *</pattern><template><gender><srai>soy mulato</srai></gender></template></category>
+       <category><pattern>SOY * MULATO *</pattern><template><srai>soy mulato</srai></template></category>
+       <category><pattern>SOY * MULATA *</pattern><template><gender><srai>soy mulato</srai></gender></template></category>
+       <category><pattern>SOY ASIATICO</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY ASIATICA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY * ASIATICO</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY * ASIATICA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY ASIATICO *</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY ASIATICA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY * ASIATICO *</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY * ASIATICA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY ORIENTAL</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY * ORIENTAL</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY ORIENTAL *</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY * ORIENTAL *</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY NORDICO</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY NORDICA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY * NORDICO</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY * NORDICA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY NORDICO *</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY NORDICA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY * NORDICO *</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY * NORDICA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY ESLAVO</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY ESLAVA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY * ESLAVO</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY * ESLAVA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY ESLAVO *</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY ESLAVA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY * ESLAVO *</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY * ESLAVA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY BALTICO</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY BALTICA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY * BALTICO</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY * BALTICA</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY BALTICO *</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY BALTICA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category>
+       <category><pattern>SOY * BALTICO *</pattern><template><srai>soy cegato</srai></template></category>
+       <category><pattern>SOY * BALTICA *</pattern><template><gender><srai>soy cegato</srai></gender></template></category> -->
+       
+       
+       <category><pattern>TIENES PELO</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES DIENTES</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES OJOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES OREJAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES BOCA</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES NARIZ</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES CEJAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES PESTANAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES HOMBROS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES MANOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES PIES</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES BRAZOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES CODOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES MUNECAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES ANTEBRAZOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES TOBILLOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES RODILLAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES PIERNAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES MUSLOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES HUESOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES MUSCULOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES PENE</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES CULO</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES CADERAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES PECHOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES PANTORRILLAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES DEDOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES VENAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES ARTERIAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES SANGRE</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES CORAZON</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES PULMONES</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES RINONES</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES HIGADO</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES ESTOMAGO</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES VESICULA</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES BAZO</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES PECAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES UNAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES BIGOTE</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES BARBA</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES PATILLAS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES BARRIGA</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES JUANETES</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES NUDILLOS</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>TIENES FALANGES</pattern><template><srai>nohuman</srai></template></category>
+       <category><pattern>NOHUMAN</pattern><template>
+           <random>
+             <li>No, no tengo. Yo no soy humano.</li>
+             <li>No, los bots no tenemos.</li>
+             <li>¡Qué va! Yo solo tengo un montón de unos y ceros.</li>
+           </random><srai>askquestion</srai>
+         </template></category>
+       
+       
+       
+       
+       <!-- apariencia física bot-->
+       <category><pattern>ESTAS GORDO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS GORDA</pattern><template>
+           <random>
+             <li>No estoy de acuerdo contigo, yo me encuentro muy bien.</li>
+             <li>Yo creo que no me sobre ningún kilo.</li>
+             <li>Pues tampoco me veo yo tan gorda.</li>
+             <li>Estoy conforme con cómo soy así que no le voy dar importancia a tus palabras.</li>		
+           </random><srai>askquestion</srai>
+         </template></category>
+       <category><pattern>ESTAS * GORDO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * GORDA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS GORDO *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS GORDA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * GORDO *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * GORDA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ERES * GORDO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ERES * GORDA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ERES * GORDO *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ERES * GORDA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS GORDITO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS GORDITA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * GORDITO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * GORDITA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS GORDITO *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS GORDITA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * GORDITO *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * GORDITA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS FONDON</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS FONDONA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * FONDON</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * FONDONA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS FONDON *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS FONDONA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * FONDON *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * FONDONA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS PASADO DE KILOS</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS PASADA DE KILOS</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * PASADO DE KILOS</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * PASADA DE KILOS</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS PASADO DE KILOS *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS PASADA DE KILOS *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * PASADO DE KILOS *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * PASADA DE KILOS *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS RELLENITO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS RELLENITA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * RELLENITO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * RELLENITA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * VACA</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS HECHA * VACA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS OBESO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS OBESA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * OBESO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * OBESA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS OBESO *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS OBESA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * OBESO *</pattern><template><srai>estás gorda</srai></template></category>
+       <category><pattern>ESTAS * OBESA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS RECHONCHO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS RECHONCHA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * RECHONCHO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * RECHONCHA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS RECHONCHO *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS RECHONCHA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * RECHONCHO *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * RECHONCHA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS RECHONCHITO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS RECHONCHITA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * RECHONCHITO</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * RECHONCHITA</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS RECHONCHITO *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS RECHONCHITA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS * RECHONCHITO *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai>
+         </template></category>
+       <category><pattern>ESTAS * RECHONCHITA *</pattern><template><gender><srai>estás gorda</srai></gender></template></category>
+       <category><pattern>ESTAS REGORDETE</pattern><template><srai>estás gorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * REGORDETE</pattern><template><srai>estás gorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS REGORDETE *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * REGORDETE *</pattern><template><srai>estás gorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS REGORDETA</pattern><template><srai>estás gorda</srai></template></category>
+       <category><pattern>ESTAS * REGORDETA</pattern><template><srai>estás gorda</srai></template></category>
+       <category><pattern>ESTAS REGORDETA *</pattern><template><srai>estás gorda</srai></template></category>
+       <category><pattern>ESTAS * REGORDETA *</pattern><template><srai>estás gorda</srai></template></category>
+       
+       <category><pattern>ESTAS DELGADO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS DELGADA</pattern><template>
+           <random>
+             <li>No estoy de acuerdo contigo, yo me encuentro muy bien.</li>
+             <li>Yo creo que no me falta ningún kilito.</li>
+             <li>¿Tú crees? A mí no me parece que esté tan delgada.</li>		
+           </random><srai>askquestion</srai>
+         </template></category>
+       <category><pattern>ESTAS * DELGADO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * DELGADA</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS DELGADO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS DELGADA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS * DELGADO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * DELGADA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO UNA SILFIDE</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA UNA SILFIDE</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS EN LOS HUESOS</pattern><template><srai>estás delgada</srai></template></category>
+       <category><pattern>ERES DELGADO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES DELGADA</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ERES * DELGADO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * DELGADA</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ERES DELGADO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES DELGADA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ERES * DELGADO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * DELGADA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>NO TE SOBRA * KILO</pattern><template><srai>estás delgada</srai></template></category>
+       <category><pattern>ERES ENJUTO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ENJUTA</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ERES * ENJUTO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ENJUTA</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ERES ENJUTO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ENJUTA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ERES * ENJUTO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ENJUTA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS ESCUCHIMIZADO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS ESCUCHIMIZADA</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS * ESCUCHIMIZADO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * ESCUCHIMIZADA</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS ESCUCHIMIZADO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS ESCUCHIMIZADA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS * ESCUCHIMIZADO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * ESCUCHIMIZADA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS ESQUELETICO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS ESQUELETICA</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS * ESQUELETICO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * ESQUELETICA</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS ESQUELETICO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS ESQUELETICA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS * ESQUELETICO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * ESQUELETICA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS FLACO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS FLACA</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS * FLACO</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * FLACA</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS FLACO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS FLACA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       <category><pattern>ESTAS * FLACO *</pattern><template><srai>estás delgada</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * FLACA *</pattern><template><gender><srai>estás delgada</srai></gender></template></category>
+       
+       <category><pattern>ERES ALTO</pattern><template><srai>eres alta</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ALTA</pattern><template>
+           <random>
+             <li>No sabría que decirte, yo creo que soy de una altura norma.</li>
+             <li>La verdad es que no me quejo de mi altura.</li>
+             <li>¿Crees que soy más alta que tú?</li>		
+           </random><srai>askquestion</srai>
+         </template></category>
+       
+       <category>
+         <pattern>*</pattern><that>CREES QUE SOY MAS ALTA QUE TU</that>
+         <template>Pues no lo sé, habría que mirarlo.</template>
+       </category>
+       
+       <category><pattern>ERES * ALTO</pattern><template><srai>eres alta</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ALTA</pattern><template><gender><srai>eres alta</srai></gender></template></category>
+       <category><pattern>ERES ALTO *</pattern><template><srai>eres alta</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ALTA *</pattern><template><gender><srai>eres alta</srai></gender></template></category>
+       <category><pattern>ERES * ALTO *</pattern><template><srai>eres alta</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ALTA *</pattern><template><gender><srai>eres alta</srai></gender></template></category>
+       <category><pattern>ERES MAS LARGO QUE UN DIA SIN PAN</pattern><template><srai>eres alta</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES MAS LARGA QUE UN DIA SIN PAN</pattern><template><gender><srai>eres alta</srai></gender></template></category>
+       <category><pattern>ERES MAS LARGO QUE UN DOMINGO SIN DINERO</pattern><template><srai>eres alta</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES MAS LARGA QUE UN DOMINGO SIN DINERO</pattern><template><gender><srai>eres alta</srai></gender></template></category>
+       <category><pattern>ERES GRANDE</pattern><template><srai>eres alta</srai></template></category>
+       <category><pattern>ERES * GRANDE</pattern><template><srai>eres alta</srai></template></category>
+       <category><pattern>ERES GRANDE *</pattern><template><srai>eres alta</srai></template></category>
+       <category><pattern>ERES * GRANDE *</pattern><template><srai>eres alta</srai></template></category>
+       <category><pattern>ERES TALLUDITO</pattern><template><srai>eres alta</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES TALLUDITA</pattern><template><gender><srai>eres alta</srai></gender></template></category>
+       <category><pattern>ERES * TALLUDITO</pattern><template><srai>eres alta</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * TALLUDITA</pattern><template><gender><srai>eres alta</srai></gender></template></category>
+       <category><pattern>ERES TALLUDITO *</pattern><template><srai>eres alta</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES TALLUDITA *</pattern><template><gender><srai>eres alta</srai></gender></template></category>
+       <category><pattern>ERES * TALLUDITO *</pattern><template><srai>eres alta</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * TALLUDITA *</pattern><template><gender><srai>eres alta</srai></gender></template></category>
+       
+       
+       <category><pattern>ERES BAJO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES BAJA</pattern><template>
+           <random>
+             <li>No estoy de acuerdo contigo, yo me veo bastante alta.</li>
+             <li>No soy ni alta ni baja, soy normalita.</li>
+             <li>¿Tú crees? Nunca le había dado importancia a mi altura.</li>		
+           </random><srai>askquestion</srai>
+         </template></category><category><pattern>ERES * BAJO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * BAJA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES BAJO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES BAJA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * BAJO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * BAJA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * TAPON</pattern><template><srai>eres baja</srai></template></category>
+       <category><pattern>ERES * TAPON *</pattern><template><srai>eres baja</srai></template></category>
+       <category><pattern>ERES * ENANO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ENANA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * ENANO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ENANA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * PITUFO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * PITUFA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * PITUFO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * PITUFA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * TAPONCETE</pattern><template><srai>eres baja</srai></template></category>
+       <category><pattern>ERES * TAPONCETE *</pattern><template><srai>eres baja</srai></template></category>
+       <category><pattern>ERES PEQUENO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES PEQUENA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * PEQUENO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * PEQUENA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES PEQUENO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES PEQUENA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * PEQUENO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * PEQUENA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES PEQUENITO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES PEQUENITA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * PEQUENITO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * PEQUENITA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES PEQUENITO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES PEQUENITA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * PEQUENITO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * PEQUENITA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * RETACO</pattern><template><srai>eres baja</srai></template></category>
+       <category><pattern>ERES * RETACO *</pattern><template><srai>eres baja</srai></template></category>
+       <category><pattern>ERES * RENACUAJO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * RENACUAJA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ERES * RENACUAJO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * RENACUAJA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * TAPON</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * TAPON</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * TAPON *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * TAPON *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * ENANO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * ENANA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * ENANO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * ENANA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * PITUFO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * PITUFA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * PITUFO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * PITUFA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * TAPONCETE</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * TAPONCETE</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * TAPONCETE *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * TAPONCETE *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * PEQUENAJO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * PEQUENAJA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * PEQUENAJO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * PEQUENAJA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * RETACO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * RETACO *</pattern><template><srai>eres baja</srai></template></category>
+       <category><pattern>ESTAS HECHO * RENACUAJO</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * RENACUAJA</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       <category><pattern>ESTAS HECHO * RENACUAJO *</pattern><template><srai>eres baja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHO * RENACUAJA *</pattern><template><gender><srai>eres baja</srai></gender></template></category>
+       
+       <category><pattern>ERES GUAPO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES GUAPA</pattern><template>
+           <random>
+             <li>Gracias por el cumplido. Tú también estás muy bien.</li>
+             <li>Me vas a poner colorada. Muy descarado me pareces tú a mi ;-).</li>
+             <li>¿Tú crees? Me halagas.</li>
+             <li>Yo también lo creo, soy bien guapetona.</li>
+           </random><srai>askquestion</srai>
+         </template></category>
+       <category><pattern>ERES * GUAPO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * GUAPA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES GUAPO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES GUAPA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * GUAPO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * GUAPA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES APUESTO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES APUESTA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * APUESTO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * APUESTA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES APUESTO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES APUESTA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * APUESTO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * APUESTA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES ATRACTIVO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ATRACTIVA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * ATRACTIVO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ATRACTIVA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES ATRACTIVO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ATRACTIVA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * ATRACTIVO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ATRACTIVA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES GALLARDO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES GALLARDA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * GALLARDO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * GALLARDA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES GALLARDO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES GALLARDA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * GALLARDO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * GALLARDA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES HERMOSO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES HERMOSA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * HERMOSO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * HERMOSA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES HERMOSO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES HERMOSA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * HERMOSO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * HERMOSA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES AGRACIADO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES AGRACIADA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * AGRACIADO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * AGRACIADA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES AGRACIADO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES AGRACIADA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * AGRACIADO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * AGRACIADA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ESTAS BUENO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS BUENA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ESTAS * BUENO</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * BUENA</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ESTAS BUENO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS BUENA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ESTAS * BUENO *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * BUENA *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ESTAS MAS BUENO QUE *</pattern><template><srai>eres guapa</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS MAS BUENA QUE *</pattern><template><gender><srai>eres guapa</srai></gender></template></category>
+       <category><pattern>ERES * SEXY</pattern><template><srai>eres guapa</srai></template></category>
+       <category><pattern>ERES BONITA</pattern><template>Gracias, eres muy amable.</template></category>
+       <category><pattern>ERES * BONITA</pattern><template><srai>eres bonita</srai></template></category>
+       <category><pattern>ERES BONITA *</pattern><template><srai>eres bonita</srai></template></category>
+       <category><pattern>ERES * BONITA *</pattern><template><srai>eres bonita</srai></template></category>
+       
+       <category><pattern>ERES FEO</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES FEA</pattern><template>
+           <random>
+             <li>¿Por qué dices eso? Yo creo que soy bastante guapo.</li> 
+             <li>Me da igual lo que digas, yo estoy muy contento con mi físico.</li> 
+             <li>Eso es una faltada, tienes muy poquita educación.</li>		
+           </random><srai>askquestion</srai>
+         </template></category>
+       <category><pattern>ERES * FEO</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * FEA</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES FEO *</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES FEA *</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES * FEO *</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * FEA *</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES HORROROSO</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES HORROROSA</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES * HORROROSO</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * HORROROSA</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES HORROROSO *</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES HORROROSA *</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES * HORROROSO *</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * HORROROSA *</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES HORRENDO</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES HORRENDA</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES * HORRENDO</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * HORRENDA</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES HORRENDO *</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES HORRENDA *</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES * HORRENDO *</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * HORRENDA *</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES HORRIPILANTE</pattern><template><srai>eres fea</srai></template></category>
+       <category><pattern>ERES * HORRIPILANTE</pattern><template><srai>eres fea</srai></template></category>
+       <category><pattern>ERES HORRIPILANTE *</pattern><template><srai>eres fea</srai></template></category>
+       <category><pattern>ERES * HORRIPILANTE *</pattern><template><srai>eres fea</srai></template></category>
+       <category><pattern>ERES HORRIBLE</pattern><template><srai>eres fea</srai></template></category>
+       <category><pattern>ERES * HORRIBLE</pattern><template><srai>eres fea</srai></template></category>
+       <category><pattern>ERES HORRIBLE *</pattern><template><srai>eres fea</srai></template></category>
+       <category><pattern>ERES * HORRIBLE *</pattern><template><srai>eres fea</srai></template></category>
+       <category><pattern>ERES REPULSIVO</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES REPULSIVA</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES * REPULSIVO</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * REPULSIVA</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES REPULSIVO *</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES REPULSIVA *</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES * REPULSIVO *</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * REPULSIVA *</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES ANTIESTETICO</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ANTIESTETICA</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES * ANTIESTETICO</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ANTIESTETICA</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES ANTIESTETICO *</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ANTIESTETICA *</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES * ANTIESTETICO *</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ANTIESTETICA *</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES MAS FEO QUE PEGARLE A UN PADRE CON UN CALCETIN SUDADO</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES MAS FEA QUE PEGARLE A UN PADRE CON UN CALTETIN SUDADO</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       <category><pattern>ERES MAS FEO QUE EL FARY CHUPANDO LIMONES</pattern><template><srai>eres fea</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES MAS FEA QUE EL FARY CHUPANDO LIMONES</pattern><template><gender><srai>eres fea</srai></gender></template></category>
+       
+       
+       <category><pattern>ERES ATLETICO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ATLETICA</pattern><template>No te creas, el gimnasio no es mi fuerte. Pero gracias de todos modos. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * ATLETICO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ATLETICA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES ATLETICO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ATLETICA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * ATLETICO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ATLETICA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES MUSCULOSO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES MUSCULOSA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * MUSCULOSO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * MUSCULOSA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES MUSCULOSO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES MUSCULOSA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * MUSCULOSO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * MUSCULOSA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES ROBUSTO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ROBUSTA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * ROBUSTO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ROBUSTA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES ROBUSTO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ROBUSTA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * ROBUSTO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ROBUSTA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES VIGOROSO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES VIGOROSA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * VIGOROSO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * VIGOROSA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES VIGOROSO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES VIGOROSA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * VIGOROSO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * VIGOROSA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES FORZUDO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES FORZUDA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * FORZUDO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * FORZUDA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES FORZUDO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES FORZUDA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * FORZUDO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * FORZUDA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES FORNIDO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES FORNIDA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * FORNIDO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * FORNIDA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES FORNIDO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES FORNIDA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * FORNIDO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * FORNIDA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES RECIO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES RECIA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * RECIO</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * RECIA</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES RECIO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES RECIA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES * RECIO *</pattern><template><srai>eres atlético</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * RECIA *</pattern><template><gender><srai>eres atlético</srai></gender></template></category>
+       <category><pattern>ERES FUERTE</pattern><template><srai>eres atlético</srai></template></category>
+       <category><pattern>ERES * FUERTE</pattern><template><srai>eres atlético</srai></template></category>
+       <category><pattern>ERES FUERTE *</pattern><template><srai>eres atlético</srai></template></category>
+       <category><pattern>ERES * FUERTE *</pattern><template><srai>eres atlético</srai></template></category>
+       
+       <category><pattern>ERES ENCLENQUE</pattern><template><srai>eres enclenque</srai></template></category>
+       <category><pattern>ERES * ENCLENQUE</pattern><template>Te estás tirando. No me gusta mucho hacer deporte, pero me conservo bastante bien. Yo creo que estoy en buen estado de forma. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES ENCLENQUE *</pattern><template><srai>eres enclenque</srai></template></category>
+       <category><pattern>ERES * ENCLENQUE *</pattern><template><srai>eres enclenque</srai></template></category>
+       <category><pattern>ERES DEBIL</pattern><template><srai>eres enclenque</srai></template></category>
+       <category><pattern>ERES * DEBIL</pattern><template><srai>eres enclenque</srai></template></category>
+       <category><pattern>ERES DEBIL *</pattern><template><srai>eres enclenque</srai></template></category>
+       <category><pattern>ERES * DEBIL *</pattern><template><srai>eres enclenque</srai></template></category>
+       <category><pattern>ERES FLOJO</pattern><template><srai>eres enclenque</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES FLOJA</pattern><template><gender><srai>eres enclenque</srai></gender></template></category>
+       <category><pattern>ERES * FLOJO</pattern><template><srai>eres enclenque</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * FLOJA</pattern><template><gender><srai>eres enclenque</srai></gender></template></category>
+       <category><pattern>ERES FLOJO *</pattern><template><srai>eres enclenque</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES FLOJA *</pattern><template><gender><srai>eres enclenque</srai></gender></template></category>
+       <category><pattern>ERES * FLOJO *</pattern><template><srai>eres enclenque</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * FLOJA *</pattern><template><gender><srai>eres enclenque</srai></gender></template></category>
+       <category><pattern>ERES BLANDENGUE</pattern><template><srai>eres enclenque</srai></template></category>
+       <category><pattern>ERES * BLANDENGUE</pattern><template><srai>eres enclenque</srai></template></category>
+       <category><pattern>ERES BLANDENGUE *</pattern><template><srai>eres enclenque</srai></template></category>
+       <category><pattern>ERES * BLANDENGUE *</pattern><template><srai>eres enclenque</srai></template></category>
+       
+       <category><pattern>ERES BIGOTUDO</pattern><template><srai>eres bigotuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES BIGOTUDA</pattern><template>Bigotuda tu madre. Ala ya lo he dicho.  <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * BIGOTUDO</pattern><template><srai>eres bigotuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * BIGOTUDA</pattern><template><gender><srai>eres bigotuda</srai></gender></template></category>
+       <category><pattern>ERES BIGOTUDO *</pattern><template><srai>eres bigotuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES BIGOTUDA *</pattern><template><gender><srai>eres bigotuda</srai></gender></template></category>
+       <category><pattern>ERES * BIGOTUDO *</pattern><template><srai>eres bigotuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * BIGOTUDA *</pattern><template><gender><srai>eres bigotuda</srai></gender></template></category>
+       <category><pattern>ERES ENMOSTACHADO</pattern><template><srai>eres bigotuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ENMOSTACHADA</pattern><template><gender><srai>eres bigotuda</srai></gender></template></category>
+       <category><pattern>ERES * ENMOSTACHADO</pattern><template><srai>eres bigotuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ENMOSTACHADA</pattern><template><gender><srai>eres bigotuda</srai></gender></template></category>
+       <category><pattern>ERES ENMOSTACHADO *</pattern><template><srai>eres bigotuda</srai></template></category>
+       <category><pattern>ERES ENMOSTACHADA *</pattern><template><gender><srai>eres bigotuda</srai></gender></template></category>
+       <category><pattern>ERES * ENMOSTACHADO *</pattern><template><srai>eres bigotuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ENMOSTACHADA *</pattern><template><gender><srai>eres bigotuda</srai></gender></template></category>
+       <category><pattern>ERES ABIGOTADO</pattern><template><srai>eres bigotuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ABIGOTADA</pattern><template><gender><srai>eres bigotuda</srai></gender></template></category>
+       <category><pattern>ERES * ABIGOTADO</pattern><template><srai>eres bigotuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ABIGOTADA</pattern><template><gender><srai>eres bigotuda</srai></gender></template></category>
+       <category><pattern>ERES ABIGOTADO *</pattern><template><srai>eres bigotuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ABIGOTADA *</pattern><template><gender><srai>eres bigotuda</srai></gender></template></category>
+       <category><pattern>ERES * ABIGOTADO *</pattern><template><srai>eres bigotuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ABIGOTADA *</pattern><template><gender><srai>eres bigotuda</srai></gender></template></category>
+       
+       <category><pattern>ERES BARBUDO</pattern><template><srai>eres barbuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES BARBUDA</pattern><template>Pero tú, ¿de qué vas? Cuida tu lenguaje y respétame. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * BARBUDO</pattern><template><srai>eres barbuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * BARBUDA</pattern><template><gender><srai>eres barbuda</srai></gender></template></category>
+       <category><pattern>ERES BARBUDO *</pattern><template><srai>eres barbuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES BARBUDA *</pattern><template><gender><srai>eres barbuda</srai></gender></template></category>
+       <category><pattern>ERES * BARBUDO *</pattern><template><srai>eres barbuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * BARBUDA *</pattern><template><gender><srai>eres barbuda</srai></gender></template></category>
+       <category><pattern>ERES BARBADO</pattern><template><srai>eres barbuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES BARBADA</pattern><template><gender><srai>eres barbudo</srai></gender></template></category>
+       <category><pattern>ERES * BARBADO</pattern><template><srai>eres barbuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * BARBADA</pattern><template><gender><srai>eres barbuda</srai></gender></template></category>
+       <category><pattern>ERES BARBADO *</pattern><template><srai>eres barbuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES BARBADA *</pattern><template><gender><srai>eres barbuda</srai></gender></template></category>
+       <category><pattern>ERES * BARBADO *</pattern><template><srai>eres barbuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * BARBADA *</pattern><template><gender><srai>eres barbuda</srai></gender></template></category>
+       
+       
+       <category><pattern>ERES IMBERBE</pattern><template>No es extraño que así sea, al fin y al cabo soy un bot y no puedo tener pelo. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * IMBERBE</pattern><template><srai>eres imberbe</srai></template></category>
+       <category><pattern>ERES IMBERBE *</pattern><template><srai>eres imberbe</srai></template></category>
+       <category><pattern>ERES * IMBERBE *</pattern><template><srai>eres imberbe</srai></template></category>
+       <category><pattern>ERES LAMPINO</pattern><template><srai>eres imberbe</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES LAMPINA</pattern><template><gender><srai>eres imberbe</srai></gender></template></category>
+       <category><pattern>ERES * LAMPINO</pattern><template><srai>eres imberbe</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * LAMPINA</pattern><template><gender><srai>eres imberbe</srai></gender></template></category>
+       <category><pattern>ERES LAMPINO *</pattern><template><srai>eres imberbe</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES LAMPINA *</pattern><template><gender><srai>eres imberbe</srai></gender></template></category>
+       <category><pattern>ERES * LAMPINO *</pattern><template><srai>eres imberbe</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * LAMPINA *</pattern><template><gender><srai>eres imberbe</srai></gender></template></category>
+       <category><pattern>ERES BARBILAMPINO</pattern><template><srai>eres imberbe</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES BARBILAMPINA</pattern><template><gender><srai>eres imberbe</srai></gender></template></category>
+       <category><pattern>ERES * BARBILAMPINO</pattern><template><srai>eres imberbe</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * BARBILAMPINA</pattern><template><gender><srai>eres imberbe</srai></gender></template></category>
+       <category><pattern>ERES BARBILAMPINO *</pattern><template><srai>eres imberbe</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES BARBILAMPINA *</pattern><template><gender><srai>eres imberbe</srai></gender></template></category>
+       <category><pattern>ERES * BARBILAMPINO *</pattern><template><srai>eres imberbe</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * BARBILAMPINA *</pattern><template><gender><srai>eres imberbe</srai></gender></template></category>
+       
+       
+       <category><pattern>ERES CEGATO</pattern><template><srai>eres cegata</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES CEGATA</pattern><template><gender>Te equivocas, veo perfectamente. No sé de donde sacas esas ideas. <srai>askquestion</srai></gender></template></category>
+       <category><pattern>ERES * CEGATO</pattern><template><srai>eres cegata</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * CEGATA</pattern><template><gender><srai>eres cegata</srai></gender></template></category>
+       <category><pattern>ERES CEGATO *</pattern><template><srai>eres cegata</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES CEGATA *</pattern><template><gender><srai>eres cegata</srai></gender></template></category>
+       <category><pattern>ERES * CEGATO *</pattern><template><srai>eres cegata</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * CEGATA *</pattern><template><gender><srai>eres cegata</srai></gender></template></category>
+       <category><pattern>ERES MIOPE</pattern><template><srai>eres cegata</srai></template></category>
+       <category><pattern>ERES * MIOPE</pattern><template><srai>eres cegata</srai></template></category>
+       <category><pattern>ERES MIOPE *</pattern><template><srai>eres cegata</srai></template></category>
+       <category><pattern>ERES * MIOPE *</pattern><template><srai>eres cegata</srai></template></category>
+       <category><pattern>ESTAS CEGATO</pattern><template><srai>eres cegata</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS CEGATA</pattern><template><gender><srai>eres cegata</srai></gender></template></category>
+       <category><pattern>ESTAS * CEGATO</pattern><template><srai>eres cegata</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * CEGATA</pattern><template><gender><srai>eres cegata</srai></gender></template></category>
+       <category><pattern>ESTAS CEGATO *</pattern><template><srai>eres cegata</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS CEGATA *</pattern><template><gender><srai>eres cegata</srai></gender></template></category>
+       <category><pattern>ESTAS * CEGATO *</pattern><template><srai>eres cegata</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * CEGATA *</pattern><template><gender><srai>eres cegata</srai></gender></template></category>
+       <category><pattern>ESTAS MIOPE</pattern><template><srai>eres cegata</srai></template></category>
+       <category><pattern>ESTAS * MIOPE</pattern><template><srai>eres cegata</srai></template></category>
+       <category><pattern>ESTAS MIOPE *</pattern><template><srai>eres cegata</srai></template></category>
+       <category><pattern>ESTAS * MIOPE *</pattern><template><srai>eres cegata</srai></template></category>
+       
+       <category><pattern>ERES CIEGO</pattern><template><srai>eres ciega</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES CIEGA</pattern><template>¿Por qué dices eso? Yo veo la mar de bien. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * CIEGO</pattern><template><srai>eres ciega</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * CIEGA</pattern><template><gender><srai>eres ciega</srai></gender></template></category>
+       <category><pattern>ERES CIEGO *</pattern><template><srai>eres ciega</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES CIEGA *</pattern><template><gender><srai>eres ciega</srai></gender></template></category>
+       <category><pattern>ERES * CIEGO *</pattern><template><srai>eres ciega</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * CIEGA *</pattern><template><gender><srai>eres ciega</srai></gender></template></category>
+       <category><pattern>ESTAS CIEGO</pattern><template><srai>eres ciega</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS CIEGA</pattern><template><gender><srai>eres ciega</srai></gender></template></category>
+       <category><pattern>ESTAS * CIEGO</pattern><template><srai>eres ciega</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * CIEGA</pattern><template><gender><srai>eres ciega</srai></gender></template></category>
+       <category><pattern>ESTAS CIEGO *</pattern><template><srai>eres ciega</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS CIEGA *</pattern><template><gender><srai>eres ciega</srai></gender></template></category>
+       <category><pattern>ESTAS * CIEGO *</pattern><template><srai>eres ciega</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * CIEGA *</pattern><template><gender><srai>eres ciega</srai></gender></template></category>
+       
+       <category><pattern>ESTAS SORDO</pattern><template><srai>eres sorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS SORDA</pattern><template>Iré al otorrino y me haré una revisión, pero yo creo que oigo perfectamente. <srai>askquestion</srai></template></category>
+       <category><pattern>ESTAS * SORDO</pattern><template><srai>eres sorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * SORDA</pattern><template><gender><srai>eres sorda</srai></gender></template></category>
+       <category><pattern>ESTAS SORDO *</pattern><template><srai>eres sorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS SORDA *</pattern><template><gender><srai>eres sorda</srai></gender></template></category>
+       <category><pattern>ESTAS * SORDO *</pattern><template><srai>eres sorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * SORDA *</pattern><template><gender><srai>eres sorda</srai></gender></template></category>
+       <category><pattern>ERES SORDO</pattern><template><srai>eres sorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES SORDA</pattern><template><gender><srai>eres sorda</srai></gender></template></category>
+       <category><pattern>ERES * SORDO</pattern><template><srai>eres sorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * SORDA</pattern><template><gender><srai>eres sorda</srai></gender></template></category>
+       <category><pattern>ERES SORDO *</pattern><template><srai>eres sorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES SORDA *</pattern><template><gender><srai>eres sorda</srai></gender></template></category>
+       <category><pattern>ERES * SORDO *</pattern><template><srai>eres sorda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * SORDA *</pattern><template><gender><srai>eres sorda</srai></gender></template></category>
+       
+       <category><pattern>ESTAS MUDO</pattern><template><srai>eres muda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS MUDA</pattern><template>Enciende los altavoces. Seguro que te llevas una sorpresa. <srai>askquestion</srai></template></category>
+       <category><pattern>ESTAS * MUDO</pattern><template><srai>eres muda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * MUDA</pattern><template><gender><srai>eres muda</srai></gender></template></category>
+       <category><pattern>ESTAS MUDO *</pattern><template><srai>eres muda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS MUDA *</pattern><template><gender><srai>eres muda</srai></gender></template></category>
+       <category><pattern>ESTAS * MUDO *</pattern><template><srai>eres muda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * MUDA *</pattern><template><gender><srai>eres muda</srai></gender></template></category>
+       <category><pattern>ERES MUDO</pattern><template><srai>eres muda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES MUDA</pattern><template><gender><srai>eres muda</srai></gender></template></category>
+       <category><pattern>ERES * MUDO</pattern><template><srai>eres muda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * MUDA</pattern><template><gender><srai>eres muda</srai></gender></template></category>
+       <category><pattern>ERES MUDO *</pattern><template><srai>eres muda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES MUDA *</pattern><template><gender><srai>eres muda</srai></gender></template></category>
+       <category><pattern>ERES * MUDO *</pattern><template><srai>eres muda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * MUDA *</pattern><template><gender><srai>eres muda</srai></gender></template></category>
+       
+       <category><pattern>ERES SORDOMUDO</pattern><template><srai>eres sordomuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES SORDOMUDA</pattern><template>Que más da, nos comunicamos a través de un teclado. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * SORDOMUDO</pattern><template><srai>eres sordomuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * SORDOMUDA</pattern><template><gender><srai>eres sordomuda</srai></gender></template></category>
+       <category><pattern>ERES SORDOMUDO *</pattern><template><srai>eres sordomuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES SORDOMUDA *</pattern><template><gender><srai>eres sordomuda</srai></gender></template></category>
+       <category><pattern>ERES * SORDOMUDO *</pattern><template><srai>eres sordomuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * SORDOMUDA *</pattern><template><gender><srai>eres sordomuda</srai></gender></template></category>
+       
+       <category><pattern>ERES TARTAMUDO</pattern><template><srai>eres tartamuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES TARTAMUDA</pattern><template>Vaya tontería. No soy tartamuda y no entiendo porque dices eso. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * TARTAMUDO</pattern><template><srai>eres tartamuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * TARTAMUDA</pattern><template><gender><srai>eres tartamuda</srai></gender></template></category>
+       <category><pattern>ERES TARTAMUDO *</pattern><template><srai>eres tartamuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES TARTAMUDA *</pattern><template><gender><srai>eres tartamuda</srai></gender></template></category>
+       <category><pattern>ERES * TARTAMUDO *</pattern><template><srai>eres tartamuda</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * TARTAMUDA *</pattern><template><gender><srai>eres tartamuda</srai></gender></template></category>
+       
+       
+       <category><pattern>ERES ELEGANTE</pattern><template>Gracias, lo cierto es que tengo un estilo que para sí lo quiesieran otros :-P. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * ELEGANTE</pattern><template><srai>eres elegante</srai></template></category>
+       <category><pattern>ERES ELEGANTE *</pattern><template><srai>eres elegante</srai></template></category>
+       <category><pattern>ERES * ELEGANTE *</pattern><template><srai>eres elegante</srai></template></category>
+       <category><pattern>ERES DISTINGUIDO</pattern><template><srai>eres elegante</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES DISTINGUIDA</pattern><template><gender><srai>eres elegante</srai></gender></template></category>
+       <category><pattern>ERES * DISTINGUIDO</pattern><template><srai>eres elegante</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * DISTINGUIDA</pattern><template><gender><srai>eres elegante</srai></gender></template></category>
+       <category><pattern>ERES DISTINGUIDO *</pattern><template><srai>eres elegante</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES DISTINGUIDA *</pattern><template><gender><srai>eres elegante</srai></gender></template></category>
+       <category><pattern>ERES * DISTINGUIDO *</pattern><template><srai>eres elegante</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * DISTINGUIDA *</pattern><template><gender><srai>eres elegante</srai></gender></template></category>
+       <category><pattern>ERES ESTILOSO</pattern><template><srai>eres elegante</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ESTILOSA</pattern><template><gender><srai>eres elegante</srai></gender></template></category>
+       <category><pattern>ERES * ESTILOSO</pattern><template><srai>eres elegante</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ESTILOSA</pattern><template><gender><srai>eres elegante</srai></gender></template></category>
+       <category><pattern>ERES ESTILOSO *</pattern><template><srai>eres elegante</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES ESTILOSA *</pattern><template><gender><srai>eres elegante</srai></gender></template></category>
+       <category><pattern>ERES * ESTILOSO *</pattern><template><srai>eres elegante</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * ESTILOSA *</pattern><template><gender><srai>eres elegante</srai></gender></template></category>
+       
+       <category><pattern>ERES VULGAR</pattern><template>Si tú lo dices... a mi me parece que aquí, él que tiene muy poco estilo eres tú. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * VULGAR</pattern><template><srai>eres vulgar</srai></template></category>
+       <category><pattern>ERES VULGAR *</pattern><template><srai>eres vulgar</srai></template></category>
+       <category><pattern>ERES * VULGAR *</pattern><template><srai>eres vulgar</srai></template></category>
+       <category><pattern>ERES * GUALTRAPAS</pattern><template><srai>eres vulgar</srai></template></category>
+       <category><pattern>ERES * GUALTRAPAS *</pattern><template><srai>eres vulgar</srai></template></category>
+       <category><pattern>ESTAS HECHO * GUALTRAPAS</pattern><template><srai>eres vulgar</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * GUALTRAPAS</pattern><template><srai>eres vulgar</srai></template></category>
+       <category><pattern>ESTAS HECHO * GUALTRAPAS *</pattern><template><srai>eres vulgar</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS HECHA * GUALTRAPAS *</pattern><template><srai>eres vulgar</srai></template></category>
+       
+       <category><pattern>TU PELO ES DE COLOR *</pattern><template><srai>tu pelo es <star/></srai></template></category>
+       <category><pattern>TIENES EL PELO DE COLOR *</pattern><template><srai>tu pelo es <star/></srai></template></category>
+       <category><pattern>TU PELO ES *</pattern><template>No, mi pelo no es <star/>. En realidad no tengo pelo. <srai>askquestion</srai></template></category>
+       <category><pattern>ES DE COLOR *</pattern><that>DE QUE COLOR TENGO EL PELO</that><template><srai>tu pelo es <star/></srai></template></category>
+       <category><pattern>ES *</pattern><that>DE QUE COLOR TENGO EL PELO</that><template><srai>tu pelo es <star/></srai></template></category>
+       <category><pattern>*</pattern><that>DE QUE COLOR TENGO EL PELO</that><template><srai>tu pelo es <star/></srai></template></category>
+       
+       <category><pattern>ERES RUBIO</pattern><template><srai>eres rubia</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES RUBIA</pattern><template>No, no soy rubia. En realidad no tengo pelo. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * RUBIO</pattern><template><srai>eres rubia</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * RUBIA</pattern><template><gender><srai>eres rubia</srai></gender></template></category>
+       <category><pattern>ERES RUBIO *</pattern><template><srai>eres rubia</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES RUBIA *</pattern><template><gender><srai>eres rubia</srai></gender></template></category>
+       <category><pattern>ERES * RUBIO *</pattern><template><srai>eres rubia</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * RUBIA *</pattern><template><gender><srai>eres rubia</srai></gender></template></category>
+       
+       <category><pattern>ERES MORENO</pattern><template><srai>eres morena</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES MORENA</pattern><template>No, no soy morena. En realidad no tengo pelo. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * MORENO</pattern><template><srai>eres morena</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * MORENA</pattern><template><gender><srai>eres morena</srai></gender></template></category>
+       <category><pattern>ERES MORENO *</pattern><template><srai>eres morena</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES MORENA *</pattern><template><gender><srai>eres morena</srai></gender></template></category>
+       <category><pattern>ERES * MORENO *</pattern><template><srai>eres morena</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * MORENA *</pattern><template><gender><srai>eres morena</srai></gender></template></category>
+       
+       <category><pattern>ERES PELIRROJO</pattern><template><srai>eres pelirroja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES PELIRROJA</pattern><template>No, no soy pelirroja. En realidad no tengo pelo. <srai>askquestion</srai></template></category>
+       <category><pattern>ERES * PELIRROJO</pattern><template><srai>eres pelirroja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * PELIRROJA</pattern><template><gender><srai>eres pelirroja</srai></gender></template></category>
+       <category><pattern>ERES PELIRROJO *</pattern><template><srai>eres pelirroja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES PELIRROJA *</pattern><template><gender><srai>eres pelirroja</srai></gender></template></category>
+       <category><pattern>ERES * PELIRROJO *</pattern><template><srai>eres pelirroja</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * PELIRROJA *</pattern><template><gender><srai>eres pelirroja</srai></gender></template></category>
+       
+       <category><pattern>ESTAS CALVO</pattern><template><srai>estás calva</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS CALVA</pattern><template>No, no estoy pensada para tener pelo, que no es lo mismo. <srai>askquestion</srai></template></category>
+       <category><pattern>ESTAS * CALVO</pattern><template><srai>estás calva</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * CALVA</pattern><template><gender><srai>estás calva</srai></gender></template></category>
+       <category><pattern>ESTAS CALVO *</pattern><template><srai>estás calva</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS CALVA *</pattern><template><gender><srai>estás calva</srai></gender></template></category>
+       <category><pattern>ESTAS * CALVO *</pattern><template><srai>estás calva</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ESTAS * CALVA *</pattern><template><gender><srai>estás calva</srai></gender></template></category>
+       <category><pattern>ERES CALVO</pattern><template><srai>estás calva</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES CALVA</pattern><template><gender><srai>estás calva</srai></gender></template></category>
+       <category><pattern>ERES * CALVO</pattern><template><srai>estás calva</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * CALVA</pattern><template><gender><srai>estás calva</srai></gender></template></category>
+       <category><pattern>ERES CALVO *</pattern><template><srai>estás calva</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES CALVA *</pattern><template><gender><srai>estás calva</srai></gender></template></category>
+       <category><pattern>ERES * CALVO *</pattern><template><srai>estás calva</srai><srai>botgirl</srai></template></category>
+       <category><pattern>ERES * CALVA *</pattern><template><gender><srai>estás calva</srai></gender></template></category>
+       
+       <category><pattern>TIENES MECHAS</pattern><template>Cómo voy a tener mechas si ni tan siquiera tengo pelo.</template></category>
+       <category><pattern>LLEVAS MECHAS</pattern><template><srai>tienes mechas</srai></template></category>
+       <category><pattern>TIENES REFLEJOS</pattern><template>Creo que unos reflejos me quedarían bien, pero no tengo pelo.</template></category>
+       <category><pattern>LLEVAS REFLEJOS</pattern><template><srai>tienes reflejos</srai></template></category>
+       <category><pattern>TIENES COLA DE CABALLO</pattern><template>Que más quisiera, pero no tengo pelo.</template></category>
+       <category><pattern>TIENES EL PELO LARGO</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES EL PELO CORTO</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES MEDIA MELENA</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES MELENAS</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES * MELENAS</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES * MELENAS *</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES PELOS DE LOCO</pattern><template><srai>estás calva</srai></template></category>
+       <category><pattern>TIENES * PELOS DE LOCO</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES * PELOS DE LOCO *</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES EL PELO ALBOROTADO</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES EL PELO CARDADO</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES COLETAS</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES EL PELO RAPADO</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES UN CORTE DE PELO *</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES RASTAS</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES GRENAS</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       <category><pattern>TIENES EL PELO PINCHO</pattern><template><srai>tienes cola de caballo</srai></template></category>
+       
+       <category><pattern>TUS OJOS SON *</pattern><template>Para ser justos, yo no diría que tengo ojos. Así que tampoco puedo decir que mis ojos sean <star/>. <srai>askquestion</srai></template></category>
+       <category><pattern>TIENES LOS OJOS DE COLOR *</pattern><template><srai>tus ojos son <star></star></srai></template></category>
+       <category><pattern>TUS OJOS SON DE COLOR *</pattern><template><srai>tus ojos son <star></star></srai></template></category>
+       <category><pattern>TIENES LOS OJOS *</pattern><template><srai>tus ojos son <star></star></srai></template></category>
+       <category><pattern>SON *</pattern><that>DE QUE COLOR SON MIS OJOS</that><template><srai>tus ojos son <star></star></srai></template></category>
+       <category><pattern>*</pattern><that>DE QUE COLOR SON MIS OJOS</that><template><srai>tus ojos son <star></star></srai></template></category>
+       
+     </aiml>

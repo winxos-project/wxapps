@@ -1,0 +1,28 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Pesos de modelos y datos (no versionar binarios pesados)
+/models/
+*.pth
+*.safetensors
+*.onnx
+*.ckpt
+
+# Audio generado
+/out/
+*.wav
+!tests/**/*.wav
+
+# Python (herramientas de conversion)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / SO
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

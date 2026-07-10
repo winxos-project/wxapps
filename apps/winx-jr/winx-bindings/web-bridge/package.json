@@ -1,0 +1,10 @@
+{
+  "name": "@winx/web-bridge",
+  "version": "0.1.0-dev",
+  "description": "Dual native/browser rendering bridge for WinX apps (v1.3)",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "main": "index.ts",
+  "exports": { ".": "./index.ts" }
+}

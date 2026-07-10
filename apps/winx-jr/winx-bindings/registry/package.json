@@ -1,0 +1,10 @@
+{
+  "name": "@winx/registry",
+  "version": "0.1.0-dev",
+  "description": "NT Registry read/write access for WinX apps",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "main": "index.ts",
+  "exports": { ".": "./index.ts" }
+}

@@ -1,0 +1,8 @@
+# Multi-arch (ADR-0002) para winx-tts. El backend candle CPU es Rust puro
+# (gemm con intrinsics por arch); cross-compila a aarch64 sin libtorch/ONNX.
+# Reproducibilidad (ADR-0045): SOURCE_DATE_EPOCH (CI/env) + [profile.release]
+# (lto/codegen-units) del Cargo.toml del workspace.
+
+[target.aarch64-unknown-linux-gnu]
+# Linker de cross (apt-get install gcc-aarch64-linux-gnu).
+linker = "aarch64-linux-gnu-gcc"

@@ -1,0 +1,17 @@
+[package]
+id          = "winx-sync"
+name        = "Sync"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "UI nativa de Syncthing sobre su REST API"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://network/sync"
+exec       = "/usr/bin/winx-sync"
+categories = ["System", "Network"]

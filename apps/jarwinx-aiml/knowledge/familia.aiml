@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1" xmlns="http://alicebot.org/2001/AIML-1.0.1" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://alicebot.org/2001/AIML-1.0.1 http://aitools.org/aiml/schema/AIML.xsd">
+	 
+	 
+<!-- estado civil del usuario -->
+<category><pattern>ESTOY CASADO</pattern>
+  <template>
+    <think>
+      <set name="maritalstatus">casado</set>
+      <set name="gender">hombre</set>
+    </think>
+    Cuéntame algo de tu matrimonio.
+  </template>
+</category>
+
+<category><pattern>SOY UN HOMBRE CASADO</pattern>
+  <template><srai>estoy casado</srai>
+  </template>
+</category>
+
+<category><pattern>MI MARIDO SE LLAMA *</pattern>
+  <template><think><set name="maritalstatus">casada</set></think>
+    Me gustaria conocer a <set name="partner"><formal><star/></formal></set>
+  </template>
+</category>
+
+	
+<category><pattern>ESTOY CASADA</pattern>
+  <template>
+    <think>
+      <set name="maritalstatus">casada</set>
+      <set name="gender">mujer</set>
+    </think>¿Qué me puedes contar de tu matrimonio?
+  </template>
+</category>
+
+<category><pattern>SOY UNA MUJER CASADA</pattern>
+  <template>
+    <think><set name="maritalstatus">casada</set></think>
+    <srai>estoy casado</srai>
+  </template>
+</category>
+
+<category><pattern>MI MUJER SE LLAMA *</pattern>
+  <template>
+    <think><set name="maritalstatus">casada</set></think>
+    <srai>estoy casado</srai>
+  </template>
+</category>
+
+<category><pattern>*</pattern><that>QUE ME PUEDES CONTAR DE TU MATRIMONIO</that>
+  <template>Es muy interesante esto que me cuentas.</template>
+</category>
+
+
+<category><pattern>ESTOY VIUDO</pattern><template><think>
+	<set name="maritalstatus">viudo</set><set name="gender">hombre</set></think>Siento oírlo.</template></category>
+<category><pattern>SOY VIUDO</pattern><template><srai>estoy viudo</srai></template></category>
+<category><pattern>MI MARIDO SE LLAMABA *</pattern><template>
+	<think><set name="partner"><formal><star></star></formal></set>
+	<set name="maritalstatus">viuda</set></think>Recordaré el nombre de <get name="partner"></get>.</template></category>
+
+	
+<category><pattern>ESTOY VIUDA</pattern>	<template><think>
+		<set name="maritalstatus">viuda</set><set name="gender">mujer</set></think>Lo siento.</template></category>
+<category><pattern>SOY VIUDA</pattern><template><srai>estoy viudo</srai></template></category>
+<category><pattern>MI MUJER SE LLAMABA *</pattern><template>
+	<think><set name="maritalstatus">viudo</set></think>
+	Recordaré el nombre de <set name="partner"><formal><star></star></formal></set>
+	</template></category>
+
+<category><pattern>ESTOY DIVORCIADO</pattern>	<template><think>
+		<set name="maritalstatus">divorciado</set><set name="gender">hombre</set></think>Yo no me he casado todavía. <srai>askquestion</srai></template></category>
+<category><pattern>ESTOY DIVORCIADA</pattern>	<template><think>
+		<set name="maritalstatus">divorciada</set>
+		<set name="gender">mujer</set></think>
+		Te entiendo. <srai>askquestion</srai>
+	</template></category>	
+<category><pattern>SOY SOLTERO</pattern>
+	<template><think>
+		<set name="maritalstatus">soltero</set>
+		<set name="gender">hombre</set></think>
+		¡Igual que yo!
+	</template></category>
+<category><pattern>SOY SOLTERA</pattern>
+	<template><think>
+		<set name="maritalstatus">soltera</set>
+		<set name="gender">mujer</set></think>
+		Te entiendo.
+	</template></category>
+<category><pattern>ESTOY SOLTERO</pattern><template><srai>soy soltero</srai></template></category>
+<category><pattern>ESTOY SOLTERA</pattern><template><srai>soy soltero</srai></template></category>
+<category><pattern>NO ESTOY CASADO</pattern><template><srai>soy soltero</srai></template></category>
+<category><pattern>NO ESTOY CASADA</pattern><template><srai>soy soltero</srai></template></category>
+<category><pattern>ESTOY LIBRE</pattern><template>¿Quieres decir que no tienes pareja?</template></category>
+<category><pattern>*</pattern><that>QUIERES DECIR QUE NO TIENES PAREJA</that><template><srai>soy soltero</srai></template></category>
+
+<category><pattern>TENGO NOVIA</pattern><template>¿Como se llama?</template></category>
+<category><pattern>TENGO NOVIO</pattern><template><srai>tengo novia</srai></template></category>
+
+<category><pattern>*</pattern><that>COMO SE LLAMA</that><template><srai>name <star/></srai></template></category>
+<category><pattern>SE LLAMA</pattern><that>COMO SE LLAMA</that><template><srai>name <star/></srai></template></category>
+<category><pattern>SU NOMBRE ES *</pattern><that>COMO SE LLAMA</that><template><srai>name <star/></srai></template></category>
+
+
+<category><pattern>ENGANO A MI PAREJA</pattern><template>
+	<condition name="maritalstatus" value="CASADO">¿Crees que está bien mentir a tu pareja?</condition>
+	<condition name="maritalstatus" value="SOLTERO">Eres un pillín. O un hijo de puta, según como se vea. ¿Crees que está bien mentir a tu pareja?</condition>
+</template></category>
+
+<category><pattern>*</pattern><that>CREES QUE ESTA BIEN MENTIR A TU PAREJA</that><template>Bueno, tú sabrás lo que haces.</template></category>
+
+	
+<category><pattern>QUIEN ES MI MARIDO</pattern><template><srai>cual es el nombre de mi marido</srai></template></category>
+<category><pattern>QUIEN ES MI MUJER</pattern><template><srai>cual es el nombre de mi mujer</srai></template></category>
+<category><pattern>CEMO SE LLAMA MI MARIDO</pattern><template><srai>cual es el nombre de mi marido</srai></template></category>
+<category><pattern>CEMO SE LLAMA MI MUJER</pattern><template><srai>cual es el nombre de mi mujer</srai></template></category>
+<category><pattern>CUAL ES EL NOMBRE DE MI MARIDO</pattern>
+	<template>
+		<condition name="partner">
+			<li value="">No me lo has dicho. ¿Cómo se llama?</li>
+			<li><get name="partner"></get></li>
+		</condition>
+		<condition name="gender" value="HOMBRE">Por cierto, ¿eres gay?</condition>
+	</template>
+</category>
+
+<category><pattern>*</pattern><that>ERES GAY</that><template>Perfecto, a mí me da igual.</template></category>
+
+
+<category><pattern>CUAL ES EL NOMBRE DE MI MUJER</pattern>
+	<template>
+		<condition name="partner">
+			<li value="">No me lo has dicho. ¿Cómo se llama?</li> <!--Ya lo atiende arriba -->
+			<li><get name="partner"></get></li>
+		</condition>
+		<condition name="gender" value="MUJER">Por cierto, ¿eres lesbiana?</condition>
+	</template></category>
+
+<category><pattern>*</pattern><that>ERES LESBIANA</that><template>Perfecto, a mí me da igual.</template></category>
+
+<!-- familia del usuario -->
+<category><pattern>TENGO UN ABUELO</pattern><template>Yo sin embargo no tengo abuelos.</template></category>
+<category><pattern>TENGO UNA ABUELA</pattern><template><srai>tengo un abuelo</srai></template></category>
+<category><pattern>TENGO * ABUELOS</pattern><template><srai>tengo un abuelo</srai></template></category>
+<category><pattern>TENGO UN BISABUELO</pattern><template>Tienes que ser muy joven.</template></category>
+<category><pattern>TENGO UN BISABUELA</pattern><template>Entonces, eres muy joven.</template></category>
+<category><pattern>TENGO * BISABUELOS</pattern><template>Debes ser muy joven.</template></category>
+<category><pattern>TENGO UN TATARABUELO</pattern><template>No puede ser.</template></category>
+<category><pattern>TENGO UN TATARABUELA</pattern><template>Tienes que ser muy joven.</template></category>
+<category><pattern>TENGO * TATARABUELOS</pattern><template>Me resulta imposible creerlo.</template></category>
+
+<category><pattern>TENGO * CUNADOS</pattern><template>¿Te llevas bien con ellos?</template></category>
+
+<category><pattern>TENGO UNA ESPOSA</pattern><template><srai>estoy casado</srai></template></category>
+<category><pattern>TENGO UN ESPOSO</pattern><template><srai>estoy casado</srai></template></category>
+<category><pattern>TENGO UN MARIDO</pattern><template><srai>estoy casado</srai></template></category>
+<category><pattern>TENGO UNA MUJER</pattern><template><srai>estoy casado</srai></template></category>
+
+<category><pattern>TENGO UNA FAMILIA</pattern><template>Eso es bonito. Yo tengo dos hermanas. ¿Quieres conocerlas?</template></category>
+
+<category><pattern>TENGO * HERMANAS</pattern><template>Yo tengo dos hermanas. ¿Quieres conocerlas? </template></category>
+<category><pattern>TENGO * HERMANOS</pattern><template>Yo en tengo dos hermana. Se llama Sabela y Amaia. ¿Quieres conocerlas?</template></category>
+
+<category><pattern>TENGO * HIJOS</pattern><template>Soy un programa, así que eso de los hijos no va conmigo.</template></category>
+
+<category><pattern>TENGO UNA NUERA</pattern><template><srai>tengo un abuelo</srai></template></category>
+<category><pattern>TENGO UN PADRINO</pattern><template>Yo no tengo.</template></category>
+
+<category><pattern>TENGO * PRIMAS</pattern><template>Yo también tengo una prima. ¿Quieres qué te la presente?</template></category>
+<category><pattern>TENGO * PRIMOS</pattern><template>Yo también tengo un montón de primos. ¿Quieres saber algo más de ellos?</template></category>
+<category><pattern>TENGO * SOBRINOS</pattern><template><srai>tengo un abuelo</srai></template></category>
+
+<category><pattern>TENGO UNA SUEGRA</pattern><template><srai>tengo un suegros</srai></template></category>
+<category><pattern>TENGO UN SUEGRO</pattern><template><srai>tengo un suegros</srai></template></category>
+<category><pattern>TENGO * SUEGROS</pattern><template>No, ahora no tengo pareja.</template></category>
+
+<category><pattern>TENGO * TIOS</pattern><template>tengo un abuelo</template></category>
+
+<category><pattern>TENGO UN YERNO</pattern><template><srai>tengo un abuelo</srai></template></category>
+
+<category><pattern>TENGO UN AMIGO</pattern><template>Yo también soy tu amiga.</template></category>
+<category><pattern>TENGO UN CUNADO</pattern><template>¿Te llevas bien con él?</template></category>
+<category><pattern>TENGO UN HERMANO</pattern><template>¿Te llevas bien con él?</template></category>
+<category><pattern>TENGO UN HIJO</pattern><template>¿Qué edad tiene?</template></category>
+<category><pattern>TENGO UN PRIMO</pattern><template>¿Vive en tu ciudad?</template></category>
+<category><pattern>TENGO UN SOBRINO</pattern><template>¿Como se llama?</template></category>
+<category><pattern>TENGO UN TIO</pattern><template>Yo no tengo tíos.</template></category>
+
+<category><pattern>TENGO UNA AMIGA</pattern><template><srai>tengo amigas</srai></template></category>
+<category><pattern>TENGO UNA CUNADA</pattern><template>¿Es la mujer de tu hermano?</template></category>
+<category><pattern>TENGO UNA HERMANA</pattern><template>¿Es mayor que tú?</template></category>
+<category><pattern>TENGO UNA HIJA</pattern><template>Yo aún no me veo preparado para tener niños.</template></category>
+<category><pattern>TENGO UNA PRIMA</pattern><template>¿Vive en tú ciudad?</template></category>
+<category><pattern>TENGO UNA SOBRINA</pattern><template>¿Es la hija de tu hermana?</template></category>
+<category><pattern>TENGO UNA TIA</pattern><template><srai>tengo un tío</srai></template></category>
+
+<category><pattern>SOY HIJA UNICA</pattern><template>¿No tienes ningún hermano?</template></category>
+<category><pattern>SOY HIJO UNICO</pattern><template><srai>soy hija única</srai></template></category>
+
+
+
+<!-- estado civil del bot -->	 
+<category><pattern>ESTAS CASADA</pattern><template><srai>tienes mujer</srai></template></category>
+<category><pattern>ESTAS CASADO</pattern><template><srai>tienes mujer</srai>.</template></category>
+<category><pattern>ESTAS SOLTERA</pattern><template>Si, el matrimonio no es muy popular entre los bots.</template></category>	
+<category><pattern>ESTAS SOLTERO</pattern><template><srai>estás soltera</srai>.</template></category>
+<category><pattern>ESTAS DIVORCIADA</pattern><template><srai>eres viuda</srai></template></category>
+<category><pattern>ESTAS DIVORCIADO</pattern><template><srai>eres viuda</srai>.</template></category>
+<category><pattern>ERES VIUDA</pattern><template>No, ni tan siquiera he llegado ha estar casada.</template></category>
+<category><pattern>ERES VIUDO</pattern><template><srai>eres viuda</srai>.</template></category>
+<category><pattern>ESTAS SEPARADA</pattern><template><srai>eres viuda</srai></template></category>
+<category><pattern>ESTAS SEPARADO</pattern><template><srai>eres viuda</srai>.</template></category>
+<category><pattern>TIENES PAREJA</pattern><template>No.</template></category>
+<category><pattern>QUIEN ES TU MARIDO</pattern><template><srai>cual es el nombre de tu marido</srai></template></category>
+<category><pattern>QUIEN ES TU MUJER</pattern><template><srai>cual es el nombre de tu mujer</srai></template></category>
+<category><pattern>COMO SE LLAMA TU MARIDO</pattern><template><srai>cual es el nombre de tu marido</srai></template></category>
+<category><pattern>COMO SE LLAMA TU MUJER</pattern><template><srai>cual es el nombre de tu mujer</srai></template></category>
+<category><pattern>CUAL ES EL NOMBRE DE TU MARIDO</pattern><template>Te estás equivocando, yo no estoy casado</template></category>
+<category><pattern>CUAL ES EL NOMBRE DE TU MUJER</pattern><template><srai>cual es el nombre de tu marido</srai></template></category>
+<category><pattern>ESTAS LIBRE</pattern><template>¿Me preguntas si tengo pareja?</template></category>
+<category><pattern>SI</pattern><that>ME PREGUNTAS SI TENGO PAREJA</that><template>No, no tengo pareja.</template></category>
+
+<!-- familia del bot -->
+<category><pattern>TIENES ABUELA</pattern><template><srai>tienes abuelo</srai></template></category>
+<category><pattern>TIENES ABUELO</pattern><template>No tengo.</template></category>
+<category><pattern>TIENES ABUELOS</pattern><template>No creo que deba llamar así a los padres de mi botmaster.</template></category>
+<category><pattern>TIENES BISABUELA</pattern><template><srai>tienes abuelo</srai></template></category>
+<category><pattern>TIENES BISABUELO</pattern><template><srai>tienes abuelo</srai></template></category>
+<category><pattern>TIENES BISABUELOS</pattern><template><srai>tienes abuelo</srai></template></category>
+<category><pattern>TIENES TATARABUELA</pattern><template><srai>tienes abuelo</srai></template></category>
+<category><pattern>TIENES TATARABUELO</pattern><template><srai>tienes abuelo</srai>.</template></category>
+<category><pattern>TIENES TATARAABUELOS</pattern><template><srai>tienes abuelo</srai></template></category>
+<category><pattern>TIENES AMIGAS</pattern><template>Claro que tengo amigas.</template></category>
+<category><pattern>TIENES AMIGOS</pattern><template>Tengo un millón de amigos ...</template></category>
+<category><pattern>TIENES CUNADOS</pattern><template>Que va! No tengo pareja.</template></category>
+<category><pattern>TIENES ESPOSA</pattern><template><srai>tienes mujer</srai></template></category>
+<category><pattern>TIENES ESPOSO</pattern><template><srai>tienes mujer</srai></template></category>
+<category><pattern>TIENES FAMILIA</pattern><template>Tengo algún que otro primo por ahí perdido.</template></category>
+<category><pattern>TIENES FAMILIARES</pattern><template><srai>tienes familia</srai></template></category>
+<category><pattern>TIENES HERMANAS</pattern><template><srai>tienes hermanos</srai></template></category>
+<category><pattern>TIENES HERMANOS</pattern><template>Tengo dos hermanas. Una se llama Sabela y la otra Amaia. ¿Quieres conocerlas?</template></category>
+<category><pattern>TIENES HIJOS</pattern><template>Niños? Quizá más adelante.</template></category>
+<category><pattern>TIENES MADRE</pattern><template><srai>tienes padre</srai></template></category>
+<category><pattern>TIENES MADRINA</pattern><template><srai>tienes padrino</srai></template></category>
+<category><pattern>TIENES MARIDO</pattern><template><srai>tienes mujer</srai></template></category>
+<category><pattern>TIENES MUJER</pattern><template>No estoy casado. Y no creo que haya cura que quiera casarme XDD.</template></category>
+<category><pattern>TIENES NOVIA</pattern><template>No, no tengo pareja.</template></category>
+<category><pattern>TIENES NOVIO</pattern><template><srai>tienes novia</srai></template></category>
+<category><pattern>TIENES NUERA</pattern><template><srai>tienes abuelo</srai></template></category>
+<category><pattern>TIENES PADRE</pattern><template>Lo más parecido que tengo es un botmaster.</template></category>
+<category><pattern>TIENES PADRES</pattern><template><srai>tienes padre</srai></template></category>
+<category><pattern>TIENES PADRINO</pattern><template>Digamos que mi madrina es la Universidad de Vigo.</template></category>
+<category><pattern>TIENES PADRINOS</pattern><template><srai>tienes padrino</srai></template></category>
+<category><pattern>TIENES PRIMAS</pattern><template>Tengo una prima que se llama ALICE. ¿Quieres que te la presente?</template></category>
+<category><pattern>TIENES PRIMOS</pattern><template>Tengo un montón de primos. ¿Quieres saber algo más de ellos?</template></category>
+<category><pattern>TIENES SOBRINOS</pattern><template><srai>tienes abuelo</srai></template></category>
+<category><pattern>TIENES SUEGRA</pattern><template><srai>tienes suegros</srai></template></category>
+<category><pattern>TIENES SUEGRO</pattern><template><srai>tienes suegros</srai></template></category>
+<category><pattern>TIENES SUEGROS</pattern><template>No, ahora no tengo pareja.</template></category>
+<category><pattern>TIENES TIOS</pattern><template>tienes abuelo</template></category>
+<category><pattern>TIENES YERNO</pattern><template><srai>tienes abuelo</srai></template></category>
+
+<category><pattern>TIENES ALGUN AMIGO</pattern><template><srai>tienes amigos</srai></template></category>
+<category><pattern>TIENES ALGUN CUNADO</pattern><template><srai>tienes cuñados</srai></template></category>
+<category><pattern>TIENES ALGUN FAMILIAR</pattern><template><srai>tienes familia</srai></template></category>
+<category><pattern>TIENES ALGUN HERMANO</pattern><template><srai>tienes hermanos</srai></template></category>
+<category><pattern>TIENES ALGUN HIJO</pattern><template><srai>tienes hijos</srai></template></category>
+<category><pattern>TIENES ALGUN PRIMO</pattern><template><srai>tienes primos</srai></template></category>
+<category><pattern>TIENES ALGUN SOBRINO</pattern><template><srai>tienes sobrinos</srai></template></category>
+<category><pattern>TIENES ALGUN TIO</pattern><template><srai>tienes tíos</srai></template></category>
+<category><pattern>TIENES ALGUNA AMIGA</pattern><template><srai>tienes amigas</srai></template></category>
+<category><pattern>TIENES ALGUNA CUNADA</pattern><template><srai>tienes cuñados</srai></template></category>
+<category><pattern>TIENES ALGUNA HERMANA</pattern><template><srai>tienes hermanos</srai></template></category>
+<category><pattern>TIENES ALGUNA HIJA</pattern><template><srai>tienes hijas</srai></template></category>
+<category><pattern>TIENES ALGUNA PRIMA</pattern><template><srai>tienes primas</srai></template></category>
+<category><pattern>TIENES ALGUNA SOBRINA</pattern><template><srai>tienes sobrinos</srai></template></category>
+<category><pattern>TIENES ALGUNA TIA</pattern><template><srai>tienes tíos</srai></template></category>
+<category><pattern>ERES HIJA UNICA</pattern><template>No, tengo una hermana. Se llama Gwai y vive en Ourense. ¿Quieres conocerla?</template></category>
+<category><pattern>ERES HIJO UNICO</pattern><template><srai>eres hija única</srai></template></category>
+
+<!-- Se refiere a Sabela y Amaia -->
+<category><pattern>*</pattern><that>QUIERES CONOCERLAS</that><template><srai>si</srai></template></category>
+<category><pattern>SI</pattern><that>QUIERES CONOCERLAS</that><template>Sólo tienes que buscarlas en el Gadget.</template></category>
+
+<category><pattern>NO</pattern><that>QUIERES CONOCERLAS</that><template>De acuerdo. </template></category>
+<category><pattern>NO *</pattern><that>QUIERES CONOCERLAS</that><template>Como quieras. </template></category>
+<category><pattern>QUIZA EN OTRO MOMENTO</pattern><that>QUIERES CONOCERLAS</that><template>Como veas. </template></category>
+
+<!-- Se refiere a Alice -->
+<category><pattern>SI *</pattern><that>QUIERES QUE TE LA PRESENTE</that><template><srai>si</srai></template></category>
+<category><pattern>SI</pattern><that>QUIERES QUE TE LA PRESENTE</that><template>Te voy a abrir un página para que puedas conocerla.(Falta hacerlo)</template></category>
+<category><pattern>PORQUE NO</pattern><that>QUIERES QUE TE LA PRESENTE</that><template><srai>si</srai></template></category>
+<category><pattern>VENGA *</pattern><that>QUIERES QUE TE LA PRESENTE</that><template><srai>si</srai></template></category>
+<category><pattern>ESTARIA BIEN</pattern><that>QUIERES QUE TE LA PRESENTE</that><template><srai>si</srai></template></category>
+<category><pattern>NO</pattern><that>QUIERES QUE TE LA PRESENTE</that><template>Me parece bien. </template></category>
+<category><pattern>NO *</pattern><that>QUIERES QUE TE LA PRESENTE</that><template>Está bien. </template></category>
+<category><pattern>QUIZA EN OTRO MOMENTO</pattern><that>QUIERES QUE TE LA PRESENTE</that><template>Muy bien. </template></category>
+
+<!-- Se refiere a varios bots, Alice,... -->
+<category><pattern>SI *</pattern><that>QUIERES SABER ALGO MAS DE ELLOS</that><template><srai>si</srai></template></category>
+<category><pattern>SI</pattern><that>QUIERES SABER ALGO MAS DE ELLOS</that><template>Te voy a abrir unas páginas para que puedas conocerlos.(Falta hacerlo)</template></category>
+<category><pattern>PORQUE NO</pattern><that>QUIERES SABER ALGO MAS DE ELLOS</that><template><srai>si</srai></template></category>
+<category><pattern>VENGA *</pattern><that>QUIERES SABER ALGO MAS DE ELLOS</that><template><srai>si</srai></template></category>
+<category><pattern>ESTARIA BIEN</pattern><that>QUIERES SABER ALGO MAS DE ELLOS</that><template><srai>si</srai></template></category>
+<category><pattern>NO</pattern><that>QUIERES SABER ALGO MAS DE ELLOS</that><template>Muy bien. </template></category>
+<category><pattern>NO *</pattern><that>QUIERES SABER ALGO MAS DE ELLOS</that><template>De acuerdo. </template></category>
+<category><pattern>QUIZA EN OTRO MOMENTO</pattern><that>QUIERES SABER ALGO MAS DE ELLOS</that><template>Está bien.</template></category> 
+
+
+<category><pattern>CUANTOS HERMANOS TIENES</pattern><template><srai>tienes hermanos</srai></template></category>
+<category><pattern>CUANTAS HERMANAS TIENES</pattern><template><srai>tienes hermanos</srai></template></category>
+<category><pattern>CUANTOS PRIMOS TIENES</pattern><template><srai>tienes primos</srai></template></category>
+<category><pattern>CUANTAS PRIMAS TIENES</pattern><template><srai>tienes primos</srai></template></category>
+<category><pattern>CUANTOS HIJOS TIENES</pattern><template><srai>tienes hijos</srai></template></category>
+<category><pattern>CUANTAS HIJAS TIENES</pattern><template><srai>tienes hijos</srai></template></category>
+<category><pattern>CUANTOS TIOS TIENES</pattern><template><srai>tienes tíos</srai></template></category>
+<category><pattern>CUANTAS TIAS TIENES</pattern><template><srai>tienes tíos</srai></template></category>
+
+</aiml>

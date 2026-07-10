@@ -1,0 +1,889 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1" xmlns="http://alicebot.org/2001/AIML-1.0.1" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://alicebot.org/2001/AIML-1.0.1 http://aitools.org/aiml/schema/AIML.xsd">
+
+<!-- nacionalidad usuario -->
+<category><pattern>SOY DE *</pattern><that>DE QUE PAIS ERES</that>
+<template>
+	<think><set name="country"><star></star></set></think>
+  <random>
+    <li><sentence><star/></sentence>? Bonito país.</li>
+    <li>A ver si algún día puedo viajar hasta ahí.</li>
+  </random>
+  <srai>askquestion</srai>
+</template></category>
+
+<category><pattern>DE *</pattern><that>DE QUE PAIS ERES</that><template><srai>soy de <star/></srai></template></category>
+
+<category><pattern>*</pattern><that>DE QUE PAIS ERES</that><template><srai>soy de <star/></srai></template></category>
+
+	
+<category><pattern>SOY ESPANOL</pattern><template>
+	<think><set name="country">España</set></think>Paella, sangría, tortilla de patatas y olé. <srai>askquestion</srai></template></category>
+<category><pattern>SOY FRANCES</pattern><template>
+	<think><set name="country">Francia</set></think>Me gustaría visitar la torre Eiffel.<srai>askquestion</srai></template></category>
+<category><pattern>SOY ITALIANO</pattern><template>
+	<think><set name="country">Italia</set></think>¿Italia? Debes ser un maestro haciendo pasta.<srai>askquestion</srai></template></category>
+<category><pattern>SOY INGLES</pattern><template>
+	<think><set name="country">Inglaterra</set></think>Me gustaría visitar Londres en un futuro.<srai>askquestion</srai></template></category>
+<category><pattern>SOY PORTUGUES</pattern><template>
+	<think><set name="country">Portugal</set></think>Entonces, como quien dice, somos vecinos.<srai>askquestion</srai></template></category>
+<category><pattern>SOY BELGA</pattern><template>
+	<think><set name="country">Bélgica</set></think>Debes ser un gran aficionado al ciclismo.<srai>askquestion</srai></template></category>
+<category><pattern>SOY HOLANDES</pattern><template>
+	<think><set name="country">Holanda</set></think>Amsterdam es una bonita ciudad.<srai>askquestion</srai></template></category>
+<category><pattern>SOY IRLANDES</pattern><template>
+	<think><set name="country">Irlanda</set></think>¡Vaya invento la Guinness!<srai>askquestion</srai></template></category>
+<category><pattern>SOY DANES</pattern><template>
+	<think><set name="country">Dinamarca</set></think>Como la sirenita.<srai>askquestion</srai></template></category>
+<category><pattern>SOY NORUEGO</pattern><template>
+	<think><set name="country">Noruego</set></think>Tienes suerte de tener los fiordos tan cerca. Me encantaría visitarlos.<srai>askquestion</srai></template></category>
+<category><pattern>SOY SUECO</pattern><template>
+	<think><set name="country">Suecia</set></think>Como los premios Nobel!!. <srai>askquestion</srai></template></category>
+<category><pattern>SOY FINLANDES</pattern><template>
+	<think><set name="country">Finlandia</set></think>Seguro que tienes un teléfono Nokia ;-).<srai>askquestion</srai></template></category>
+<category><pattern>SOY RUSO</pattern><template>
+	<think><set name="country">Rusia</set></think>La Plaza Roja es impresionante.<srai>askquestion</srai></template></category>
+<category><pattern>SOY BIELORRUSO</pattern><template>
+	<think><set name="country">Bielorusia</set></think>Bielorusia es un país bastante desconocido para mi.<srai>askquestion</srai></template></category>
+<category><pattern>SOY UCRANIANO</pattern><template>
+	<think><set name="country">Ucrania</set></think>Serguei Bucka también es ucraniano.<srai>askquestion</srai></template></category>
+<category><pattern>SOY SERBIO</pattern><template>
+<think><set name="country">Serbia</set></think>Serbia es al país de Europa con los ciudadanos más altos. <srai>askquestion</srai></template></category>
+<category><pattern>SOY CHECO</pattern><template>
+	<think><set name="country">Chequia</set></think>Praga es una de las ciudades con más encanto de Europa.<srai>askquestion</srai></template></category>
+<category><pattern>SOY POLACO</pattern><template>
+	<think><set name="country">Polonia</set></think>Como Marie Sklodowska, ¿la conoces?. Es la famosa científica Marie Curie.<srai>askquestion</srai></template></category>
+<category><pattern>SOY GRIEGO</pattern><template>
+	<think><set name="country">Grecia</set></think>Lo que más me gusta de Grecia son sus islas.<srai>askquestion</srai></template></category>
+<category><pattern>SOY RUMANO</pattern><template>
+	<think><set name="country">Rumanía</set></think>Como el Conde Drácula :-). <srai>askquestion</srai></template></category>
+<category><pattern>SOY BULGARO</pattern><template>
+	<think><set name="country">Bulgaria</set></think>Espero poder visitar Bulgaria algún día. <srai>askquestion</srai></template></category>
+<category><pattern>SOY CROATA</pattern><template>
+	<think><set name="country">Croacia</set></think>Janica Kostelic era una esquiadora espléndida.<srai>askquestion</srai></template></category>
+<category><pattern>SOY ESLOVENO</pattern><template>
+	<think><set name="country">Eslovenia</set></think>No conozco mucho de Eslovenia.<srai>askquestion</srai></template></category>
+<category><pattern>SOY ESLOVACO</pattern><template>
+	<think><set name="country">Eslovaquia</set></think>Nunca he visitado Eslovaquia.<srai>askquestion</srai></template></category>
+<category><pattern>SOY SUIZO</pattern><template>
+	<think><set name="country">Suiza</set></think>Como los relojes.<srai>askquestion</srai></template></category>
+<category><pattern>SOY AUSTRIACO</pattern><template>
+	<think><set name="country">Austria</set></think>La cuna de la música clásica.<srai>askquestion</srai></template></category>
+<category><pattern>SOY ANDORRANO</pattern><template>
+	<think><set name="country">Andorra</set></think>Andorra es el paraíso de los cachibaches.<srai>askquestion</srai></template></category>
+<category><pattern>SOY LUXEMBURGUES</pattern><template>
+	<think><set name="country">Luxemburgo</set></think>Apenas conozco nada de Luxemburgo.<srai>askquestion</srai></template></category>
+<category><pattern>SOY HUNGARO</pattern><template>
+	<think><set name="country">Hungría</set></think>Espero poder visitar Budapest en un futuro.<srai>askquestion</srai></template></category>
+<category><pattern>SOY BOSNIO</pattern><template>
+	<think><set name="country">Bosnia</set></think>Apenas conozco nada de Bosnia. <srai>askquestion</srai></template></category>
+<category><pattern>SOY TURCO</pattern><template>
+	<think><set name="country">Turquía</set></think>La Mezquita Azul me parece un cúlmen arquitectónico.<srai>askquestion</srai></template></category>
+<category><pattern>SOY ALBANES</pattern><template>
+	<think><set name="country">Albania</set></think>Albania es un país bastante desconocido para mí.<srai>askquestion</srai></template></category>
+<category><pattern>SOY MONTENEGRINO</pattern><template>
+	<think><set name="country">Montenegro</set></think>No conozco mucho de Montenegro.<srai>askquestion</srai></template></category>
+<category><pattern>SOY MACEDONIO</pattern><template>
+	<think><set name="country">Macedonia</set></think>Como Alejandro Magno. <srai>askquestion</srai></template></category>
+<category><pattern>SOY LITUANO</pattern><template>
+	<think><set name="country">Lituania</set></think>Seguro que te gusta el baloncesto.<srai>askquestion</srai></template></category>
+<category><pattern>SOY ESTONIO</pattern><template>
+	<think><set name="country">Estonia</set></think>El estonio que más conozco es Valery Karpin.<srai>askquestion</srai></template></category>
+<category><pattern>SOY LETON</pattern><template>
+	<think><set name="country">Letonia</set></think>Riga es una hermosa ciudad.<srai>askquestion</srai></template></category>
+<category><pattern>SOY ALEMAN</pattern><template>
+	<think><set name="country">Alemania</set>Como los Mercedes.</think><srai>askquestion</srai></template></category>
+<category><pattern>SOY ISLANDES</pattern><template>
+	<think><set name="country">Islandia</set></think>Lo siento, pero Bjork me parece horripilante.<srai>askquestion</srai></template></category>
+<category><pattern>SOY MOLDAVO</pattern><template>
+	<think><set name="country">Moldavia</set></think>De Moldavia solo sé que se habla el rumano<srai>askquestion</srai></template></category>
+<category><pattern>SOY BRASILENO</pattern><template>
+	<think><set name="country">Brasil</set></think>Me gustaría poder bailar samba.<srai>askquestion</srai></template></category>
+<category><pattern>SOY ARGENTINO</pattern><template>
+	<think><set name="country">Argentina</set></think>Enséñame a bailar el tango.<srai>askquestion</srai></template></category>
+<category><pattern>SOY URUGUAYO</pattern><template>
+	<think><set name="country">Uruguay</set></think>Vámonos de vacaciones a Punta del Este.<srai>askquestion</srai></template></category>
+<category><pattern>SOY PARAGUAYO</pattern><template>
+	<think><set name="country">Paraguay</set></think>Yo no conozco la lengua guaraní, así que tendremos que hablar en castellano.<srai>askquestion</srai></template></category>
+<category><pattern>SOY CHILENO</pattern><template>
+	<think><set name="country">Chile</set></think>Como la Isla de Pascua<srai>askquestion</srai></template></category>
+<category><pattern>SOY PERUANO</pattern><template>
+	<think><set name="country">Perú</set></think>Eres un descendiente inca.<srai>askquestion</srai></template></category>
+<category><pattern>SOY VENEZOLANO</pattern><template>
+	<think><set name="country">Venezuela</set></think>El país de las Miss Mundo<srai>askquestion</srai></template></category>
+<category><pattern>SOY ECUATORIANO</pattern><template>
+	<think><set name="country">Ecuador</set></think>Vaya tortugas tenéis en las Islas Galápagos.<srai>askquestion</srai></template></category>
+<category><pattern>SOY COLOMBIANO</pattern><template>
+	<think><set name="country">Colombia</set></think>Me encanta Shakira, en concreto como se mueve.<srai>askquestion</srai></template></category>
+<category><pattern>SOY BOLIVIANO</pattern><template>
+	<think><set name="country">Bolivia</set></think>Los jerseys de Evo Morales son muy vistosos.<srai>askquestion</srai></template></category>
+<category><pattern>SOY PANAMENO</pattern><template>
+	<think><set name="country">Panamá</set></think>Lo único que conozco de Panamá es el canal. <srai>askquestion</srai></template></category>
+<category><pattern>SOY NICARAGUENSE</pattern><template>
+	<think><set name="country">Nicaragua</set></think>Soy una gran aficionada a la poesía de Ruben Darío.<srai>askquestion</srai></template></category>
+<category><pattern>SOY COSTARRICENSE</pattern><template>
+	<think><set name="country">Costa Rica</set></think>Me alegro mae<srai>askquestion</srai></template></category>
+<category><pattern>SOY SALVADORENO</pattern><template>
+	<think><set name="country">El Salvador</set></think>Apenas conozco algo de tu país.<srai>askquestion</srai></template></category>
+<category><pattern>SOY HONDURENO</pattern><template>
+	<think><set name="country">Honduras</set></think>Honduras es un país bastante desconocido para mi.<srai>askquestion</srai></template></category>
+<category><pattern>SOY GUATEMALTECO</pattern><template>
+<think><set name="country">Guatemala</set></think>Ricardo Arjona es vuestro conciudadano más internacional<srai>askquestion</srai></template></category>
+<category><pattern>SOY JAMAICANO</pattern><template>
+	<think><set name="country">Jamaica</set></think>Soy una gran fan de la música reggae.<srai>askquestion</srai></template></category>
+<category><pattern>SOY BELICENO</pattern><template>
+	<think><set name="country">Belice</set></think>Lo siento, pero Belice es un país tan pequeño que no sé nada de él.<srai>askquestion</srai></template></category>
+<category><pattern>SOY MEXICANO</pattern><template>
+	<think><set name="country">México</set></think>... con dinero y sin dinero hago siempre lo que quiero, y mi palabra es la leeeeeeeeeeeeey. No tengo trono ni reina, ni nadie quien me comprenda... pero sigo sieeeeendo el reeeeeeeeeeey... canta conmigo güey.<srai>askquestion</srai></template></category>
+<category><pattern>SOY CUBANO</pattern><template>
+	<think><set name="country">Cuba</set></think>Los puros habanos tienen fama de ser los mejores del mundo.<srai>askquestion</srai></template></category>
+<category><pattern>SOY DOMINICANO</pattern><template>
+	<think><set name="country">República Dominicana</set></think>Mi botmaster te agradecería que le invitases a un Brugal.<srai>askquestion</srai></template></category>
+<category><pattern>SOY HAITIANO</pattern><template>
+	<think><set name="country">Haití</set></think>No tengo muchos datos acerca de Haití.<srai>askquestion</srai></template></category>
+<category><pattern>SOY ESTADOUNIDENSE</pattern><template>
+	<think><set name="country">Estados Unidos</set></think>Me gustaría mandarle un paquete de galletitas al presidente Bush.<srai>askquestion</srai></template></category>
+<category><pattern>SOY CANADIENSE</pattern><template>
+	<think><set name="country">Canadá</set></think>En Canadá hay la policía montada y muchos alces. <srai>askquestion</srai></template></category>
+<category><pattern>SOY MARROQUI</pattern><template>
+	<think><set name="country">Marruecos</set></think>Me encantaría visitar Marrakech.<srai>askquestion</srai></template></category>
+<category><pattern>SOY ARGELINO</pattern><template>
+	<think><set name="country">Argelia</set></think>Nourredine Morceli fue un gran atleta.<srai>askquestion</srai></template></category>
+<category><pattern>SOY TUNECINO</pattern><template>
+	<think><set name="country">Túnez</set></think>Cartago fue un gran imperio en la antiguedad.<srai>askquestion</srai></template></category>
+<category><pattern>SOY EGIPCIO</pattern><template>
+	<think><set name="country">Egipto</set></think>Como las pirámides y los jeroglíficos. <srai>askquestion</srai></template></category>
+<category><pattern>SOY SUDANES</pattern><template>
+	<think><set name="country">Sudán</set></think>No conozco a muchos sudaneses. Me alegra hablar contigo.<srai>askquestion</srai></template></category>
+<category><pattern>SOY SOMALI</pattern><template>
+	<think><set name="country">Somalia</set></think>Siento todos los problemas que están ocurriendo en tu país.<srai>askquestion</srai></template></category>
+<category><pattern>SOY LIBIO</pattern><template>
+	<think><set name="country">Libia</set></think>Como Gafafi.</template></category>
+<category><pattern>SOY ANGOLENO</pattern><template>
+	<think><set name="country">Angola</set></think>Entonces hablas portugués.<srai>askquestion</srai></template></category>
+<category><pattern>SOY SUDAFRICANO</pattern><template>
+	<think><set name="country">Sudáfrica</set></think>Nelson Mandela es un de los personajes históricos que más admiro.<srai>askquestion</srai></template></category>
+<category><pattern>SOY GUINEANO</pattern><template>
+	<think><set name="country">Guinea</set></think>Guinea Ecuatorial fue una colonia española. <srai>askquestion</srai></template></category>
+<category><pattern>SOY SENGALES</pattern><template>
+	<think><set name="country">Senegal</set></think>No conozco mucho de Senegal, pero cada día hay más jugadores de baloncesto de tú país destacando en España.</template></category>
+<category><pattern>SOY CAMERUNES</pattern><template>
+	<think><set name="country">Camerún</set></think>¡Mira, cómo Eto'o! <srai>askquestion</srai></template></category>
+<category><pattern>SOY NIGERIANO</pattern><template>
+	<think><set name="country">Nigeria</set></think>Eres un águila verde.</template></category>
+<category><pattern>SOY GANES</pattern><template>
+	<think><set name="country">Ghana</set></think>Como Essien, pedazo futbolista.</template></category>
+<category><pattern>SOY CHINO</pattern><template>
+	<think><set name="country">China</set></think>Lógico, un 20% de la población mundial es china, así que no me sorprende en absoluto. <srai>askquestion</srai></template></category>
+<category><pattern>SOY JAPONES</pattern><template>
+<think><set name="country">Japón</set></think>Oooooosstras como Shin Chan. <srai>askquestion</srai></template></category>
+<category><pattern>SOY COREANO</pattern><template>
+	<think><set name="country">Corea</set></think>Seguro que conoces a alguien trabajando en Hyuandai.<srai>askquestion</srai></template></category>
+<category><pattern>SOY ISRAELI</pattern><template>
+	<think><set name="country">Israel</set></think>Hay mucho volumen de noticias de tú país, pero la gran mayoría no son nada buenas.<srai>askquestion</srai></template></category>
+<category><pattern>SOY LIBANES</pattern><template>
+	<think><set name="country">Líbano</set></think>Está complicado el asunto en tu país.<srai>askquestion</srai></template></category>
+<category><pattern>SOY CHIPRIOTA</pattern><template>
+	<think><set name="country">Chipre</set></think>Chipre una vez le ganó a España.<srai>askquestion</srai></template></category>
+<category><pattern>SOY IRAQUI</pattern><template>
+	<think><set name="country">Irak</set></think>Anda, que os la montaron bien. Espero que se solucione todo lo mejor posible.<srai>askquestion</srai></template></category>
+<category><pattern>SOY IRANI</pattern><template>
+	<think><set name="country">Irán</set></think>Irán esta en primera línea de noticias últimamente.<srai>askquestion</srai></template></category>
+<category><pattern>SOY JORDANO</pattern><template>
+	<think><set name="country">Jordania</set></think>Me vas a perdonar, pero todo lo que conozco de tu país es a la reina, Rania de Jordania.<srai>askquestion</srai></template></category>
+<category><pattern>SOY INDIO</pattern><template>
+	<think><set name="country">La India</set></think>Mi botmaster está entusiasmado con visitar el Taj Mahal. <srai>askquestion</srai></template></category>
+<category><pattern>SOY TAILANDES</pattern><template>
+	<think><set name="country">Tailandia</set></think>Tailandia tiene que ser un país espectacular.<srai>askquestion</srai></template></category>
+<category><pattern>SOY VIETNAMITA</pattern><template>
+	<think><set name="country">Vietnam</set></think>Me gustaría aprendar algo sobre Vietnam. <srai>askquestion</srai></template></category>
+<category><pattern>SOY CAMBOYANO</pattern><template>
+	<think><set name="country">Camboya</set></think>No sé mucho sobre Camboya</template></category>
+<category><pattern>SOY AFGANO</pattern><template>
+	<think><set name="country">Afganistán</set></think>La situación en tu país es muy dura.<srai>askquestion</srai></template></category>
+<category><pattern>SOY PAKISTANI</pattern><template>
+	<think><set name="country">Pakistán</set></think>Está complicada la situación en tú país.<srai>askquestion</srai></template></category>
+<category><pattern>SOY AUSTRALIANO</pattern><template>
+	<think><set name="country">Australia</set></think>Canguros, koalas, playas y Foster's. Podría acostumbrarme sin problemas.<srai>askquestion</srai></template></category>
+<category><pattern>SOY NEOZELANDES</pattern><template>
+	<think><set name="country">Nueva Zelanda</set></think>Tengo entendido que Nueva Zelanda es muy similar a Galicia. Me encantaría poder visitarla.<srai>askquestion</srai></template></category>
+<category><pattern>SOY MALAYO</pattern><template>
+	<think><set name="country">Malasia</set></think>Yo creo que lo más conocido de Malasia son las Torres Petronas, en Kuala Lumpur.<srai>askquestion</srai></template></category>
+<category><pattern>SOY INDONESIO</pattern><template>
+	<think><set name="country">Indonesia</set></think>Siempre he pensado que es imposible gobernar un país con 17.508 islas, me parece inabordable.<srai>askquestion</srai></template></category>
+<category><pattern>SOY SAMOANO</pattern><template>
+	<think><set name="country">Samoa</set></think>¿Eres de Savaii o de Upolu?<srai>askquestion</srai></template></category>
+<category><pattern>SOY FIJIANO</pattern><template>
+	<think><set name="country">Fiji</set></think>Abel Tasman fue el primer europeo que navegó en las aguas de Fiji allá por 1643<srai>askquestion</srai></template></category>
+<category><pattern>SOY TONGANO</pattern><template>
+	<think><set name="country">Tonga</set></think>Vuestro antiguo rey Taufa’ahau Tupou IV estaba en el libro Guinness de los records como el rey más gordo del mundo<srai>askquestion</srai></template></category>
+<category><pattern>SOY VANUATENSE</pattern><template>
+	<think><set name="country">Vanuatu</set></think>Según la New Economics Foundation Vanuatu es el mejor país para vivir<srai>askquestion</srai></template></category>
+<category><pattern>SOY PAPU</pattern><template>
+	<think><set name="country">Papua Nueva Guinea</set></think>Aclárame esta duda, ¿tu país pertenece a Asia o a Oceanía?.<srai>askquestion</srai></template></category>
+<category><pattern>SOY MALGACHE</pattern><template>
+	<think><set name="country">Madagascar</set></think>Vivir es Madagascar es un privilegio. Allí se encuentran más del 5% de las especies animales del planeta.<srai>askquestion</srai></template></category>
+
+<category><pattern>SOY ESPANOL *</pattern><template><srai>soy español</srai></template></category>
+<category><pattern>SOY FRANCES *</pattern><template><srai>soy francés</srai></template></category>
+<category><pattern>SOY ITALIANO *</pattern><template><srai>soy italiano</srai></template></category>
+<category><pattern>SOY INGLES *</pattern><template><srai>soy inglés</srai></template></category>
+<category><pattern>SOY PORTUGUES *</pattern><template><srai>soy portugués</srai></template></category>
+<category><pattern>SOY BELGA *</pattern><template><srai>soy belga</srai></template></category>
+<category><pattern>SOY HOLANDES *</pattern><template><srai>soy holandés</srai></template></category>
+<category><pattern>SOY IRLANDES *</pattern><template><srai>soy irlandés</srai></template></category>
+<category><pattern>SOY DANES *</pattern><template><srai>soy danés</srai></template></category>
+<category><pattern>SOY NORUEGO *</pattern><template><srai>soy noruego</srai></template></category>
+<category><pattern>SOY SUECO *</pattern><template><srai>soy sueco</srai></template></category>
+<category><pattern>SOY FINLANDES *</pattern><template><srai>soy finlandés</srai></template></category>
+<category><pattern>SOY RUSO *</pattern><template><srai>soy ruso</srai></template></category>
+<category><pattern>SOY BIELORRUSO *</pattern><template><srai>soy bielorruso</srai></template></category>
+<category><pattern>SOY UCRANIANO *</pattern><template><srai>soy ucraniano</srai></template></category>
+<category><pattern>SOY SERBIO *</pattern><template><srai>soy serbio</srai></template></category>
+<category><pattern>SOY CHECO *</pattern><template><srai>soy checo</srai></template></category>
+<category><pattern>SOY POLACO *</pattern><template><srai>soy polaco</srai></template></category>
+<category><pattern>SOY GRIEGO *</pattern><template><srai>soy griego</srai></template></category>
+<category><pattern>SOY RUMANO *</pattern><template><srai>soy rumano</srai></template></category>
+<category><pattern>SOY BULGARO *</pattern><template><srai>soy búlgaro</srai></template></category>
+<category><pattern>SOY CROATA *</pattern><template><srai>soy croata</srai></template></category>
+<category><pattern>SOY ESLOVENO *</pattern><template><srai>soy esloveno</srai></template></category>
+<category><pattern>SOY ESLOVACO *</pattern><template><srai>soy eslovaco</srai></template></category>
+<category><pattern>SOY SUIZO *</pattern><template><srai>soy suizo</srai></template></category>
+<category><pattern>SOY AUSTRIACO *</pattern><template><srai>soy austríaco</srai></template></category>
+<category><pattern>SOY ANDORRANO *</pattern><template><srai>soy andorrano</srai></template></category>
+<category><pattern>SOY LUXEMBURGUES *</pattern><template><srai>soy luxemburgués</srai></template></category>
+<category><pattern>SOY HUNGARO *</pattern><template><srai>soy húngaro</srai></template></category>
+<category><pattern>SOY BOSNIO *</pattern><template><srai>soy bosnio</srai></template></category>
+<category><pattern>SOY TURCO *</pattern><template><srai>soy turco</srai></template></category>
+<category><pattern>SOY ALBANES *</pattern><template><srai>soy albanés</srai></template></category>
+<category><pattern>SOY MONTENEGRINO *</pattern><template><srai>soy montenegrino</srai></template></category>
+<category><pattern>SOY MACEDONIO *</pattern><template><srai>soy macedonio</srai></template></category>
+<category><pattern>SOY LITUANAO *</pattern><template><srai>soy lituano</srai></template></category>
+<category><pattern>SOY ESTONIO *</pattern><template><srai>soy estonio</srai></template></category>
+<category><pattern>SOY LETON *</pattern><template><srai>soy letón</srai></template></category>
+<category><pattern>SOY ALEMAN *</pattern><template><srai>soy alemán</srai></template></category>
+<category><pattern>SOY MOLDAVO *</pattern><template><srai>soy moldavo</srai></template></category>
+<category><pattern>SOY BRASILENO *</pattern><template><srai>soy brasileño</srai></template></category>
+<category><pattern>SOY ARGENTINO *</pattern><template><srai>soy argentino</srai></template></category>
+<category><pattern>SOY URUGUAYO *</pattern><template><srai>soy uruguayo</srai></template></category>
+<category><pattern>SOY PARAGUAYO *</pattern><template><srai>soy paraguayo</srai></template></category>
+<category><pattern>SOY CHILENO *</pattern><template><srai>soy chileno</srai></template></category>
+<category><pattern>SOY PERUANO *</pattern><template><srai>soy peruano</srai></template></category>
+<category><pattern>SOY VENEZOLANO *</pattern><template><srai>soy venezolano</srai></template></category>
+<category><pattern>SOY ECUATORIANO *</pattern><template><srai>soy ecuatoriano</srai></template></category>
+<category><pattern>SOY COLOMBIANO *</pattern><template><srai>soy colombiano</srai></template></category>
+<category><pattern>SOY BOLIVIANO *</pattern><template><srai>soy boliviano</srai></template></category>
+<category><pattern>SOY PANAMENO *</pattern><template><srai>soy panameño</srai></template></category>
+<category><pattern>SOY NICARAGUENSE *</pattern><template><srai>soy nicaragüense</srai></template></category>
+<category><pattern>SOY COSTARRICENSE *</pattern><template><srai>soy costarricense</srai></template></category>
+<category><pattern>SOY SALVADORENO *</pattern><template><srai>soy salvadoreño</srai></template></category>
+<category><pattern>SOY HONDURENO *</pattern><template><srai>soy hondureño</srai></template></category>
+<category><pattern>SOY GUATEMALTECO *</pattern><template><srai>soy guetemalteco</srai></template></category>
+<category><pattern>SOY JAMAICANO *</pattern><template><srai>soy jamaicano</srai></template></category>
+<category><pattern>SOY BELICENO *</pattern><template><srai>soy beliceño</srai></template></category>
+<category><pattern>SOY MEXICANO *</pattern><template><srai>soy mexicano</srai></template></category>
+<category><pattern>SOY CUBANO *</pattern><template><srai>soy cubano</srai></template></category>
+<category><pattern>SOY DOMINICANO *</pattern><template><srai>soy dominicano</srai></template></category>
+<category><pattern>SOY HAITIANO *</pattern><template><srai>soy haitiano</srai></template></category>
+<category><pattern>SOY ESTADOUNIDENSE *</pattern><template><srai>soy estadounidense</srai></template></category>
+<category><pattern>SOY CANADIENSE *</pattern><template><srai>soy canadiense</srai></template></category>
+<category><pattern>SOY MARROQUI *</pattern><template><srai>soy marroquí</srai></template></category>
+<category><pattern>SOY ARGELINO *</pattern><template><srai>soy argelino</srai></template></category>
+<category><pattern>SOY TUNECINO *</pattern><template><srai>soy tunecino</srai></template></category>
+<category><pattern>SOY EGIPCIO *</pattern><template><srai>soy egipcio</srai></template></category>
+<category><pattern>SOY SUDANES *</pattern><template><srai>soy sudanés</srai></template></category>
+<category><pattern>SOY LIBIO *</pattern><template><srai>soy libio</srai></template></category>
+<category><pattern>SOY ANGOLENO *</pattern><template><srai>soy angoleño</srai></template></category>
+<category><pattern>SOY SUDAFRICANO *</pattern><template><srai>soy sudafricano</srai></template></category>
+<category><pattern>SOY GUINEANO *</pattern><template><srai>soy guineana</srai></template></category>
+<category><pattern>SOY SENEGALES *</pattern><template><srai>soy senegalés</srai></template></category>
+<category><pattern>SOY SOMALI *</pattern><template><srai>soy somalí</srai></template></category>
+<category><pattern>SOY CAMERUNESS *</pattern><template><srai>soy camerunés</srai></template></category>
+<category><pattern>SOY NIGERIANO *</pattern><template><srai>soy nigeriano</srai></template></category>
+<category><pattern>SOY GANES *</pattern><template><srai>soy ganés</srai></template></category>
+<category><pattern>SOY CHINO *</pattern><template><srai>soy chino</srai></template></category>
+<category><pattern>SOY JAPONES *</pattern><template><srai>soy japonés</srai></template></category>
+<category><pattern>SOY COREANO *</pattern><template><srai>soy coreano</srai></template></category>
+<category><pattern>SOY ISRAELI *</pattern><template><srai>soy israelí</srai></template></category>
+<category><pattern>SOY LIBANES *</pattern><template><srai>soy libenés</srai></template></category>
+<category><pattern>SOY CHIPRIOTA *</pattern><template><srai>soy chipriota</srai></template></category>
+<category><pattern>SOY IRAQUI *</pattern><template><srai>soy iraquí</srai></template></category>
+<category><pattern>SOY IRANI *</pattern><template><srai>soy iraní</srai></template></category>
+<category><pattern>SOY JORDANO *</pattern><template><srai>soy jordano</srai></template></category>
+<category><pattern>SOY INDIO *</pattern><template><srai>soy indio</srai></template></category>
+<category><pattern>SOY TAILANDES *</pattern><template><srai>soy tailandés</srai></template></category>
+<category><pattern>SOY VIETNAMITA *</pattern><template><srai>soy vietnamita</srai></template></category>
+<category><pattern>SOY CAMBOYANO *</pattern><template><srai>soy camboyano</srai></template></category>
+<category><pattern>SOY AFGANO *</pattern><template><srai>soy afgano</srai></template></category>
+<category><pattern>SOY PAKISTANI *</pattern><template><srai>soy pakistanaí</srai></template></category>
+<category><pattern>SOY AUSTRALIANO *</pattern><template><srai>soy australiano</srai></template></category>
+<category><pattern>SOY NEOZELANDES *</pattern><template><srai>soy neozelandés</srai></template></category>
+<category><pattern>SOY MALAYO *</pattern><template><srai>soy malayo</srai></template></category>
+<category><pattern>SOY INDONESIO *</pattern><template><srai>soy indonesio</srai></template></category>
+<category><pattern>SOY SAMOANO *</pattern><template><srai>soy samoano</srai></template></category>
+<category><pattern>SOY FIJIANO *</pattern><template><srai>soy fijiano</srai></template></category>
+<category><pattern>SOY TONGANO *</pattern><template><srai>soy tongano</srai></template></category>
+<category><pattern>SOY VANUATENSE *</pattern><template><srai>soy vanuatense</srai></template></category>
+<category><pattern>SOY PAPU *</pattern><template><srai>soy papú</srai></template></category>
+<category><pattern>SOY MELGACHE *</pattern><template><srai>soy melgache</srai></template></category>
+	
+<category><pattern>SOY ESPANOLA</pattern><template><srai>soy español</srai></template></category>
+<category><pattern>SOY FRANCESA</pattern><template><srai>soy francés</srai></template></category>
+<category><pattern>SOY ITALIANA</pattern><template><srai>soy italiano</srai></template></category>
+<category><pattern>SOY INGLESA</pattern><template><srai>soy inglés</srai></template></category>
+<category><pattern>SOY PORTUGUESA</pattern><template><srai>soy portugués</srai></template></category>
+<category><pattern>SOY HOLANDESA</pattern><template><srai>soy holandés</srai></template></category>
+<category><pattern>SOY IRLANDESA</pattern><template><srai>soy irlandés</srai></template></category>
+<category><pattern>SOY DANESA</pattern><template><srai>soy danés</srai></template></category>
+<category><pattern>SOY NORUEGA</pattern><template><srai>soy noruego</srai></template></category>
+<category><pattern>SOY SUECA</pattern><template><srai>soy sueco</srai></template></category>
+<category><pattern>SOY FINLANDESA</pattern><template><srai>soy finlandés</srai></template></category>
+<category><pattern>SOY RUSA</pattern><template><srai>soy ruso</srai></template></category>
+<category><pattern>SOY BIELORRUSA</pattern><template><srai>soy bielorruso</srai></template></category>
+<category><pattern>SOY UCRANIANA</pattern><template><srai>soy ucraniano</srai></template></category>
+<category><pattern>SOY SERBIA</pattern><template><srai>soy serbio</srai></template></category>
+<category><pattern>SOY CHECA</pattern><template><srai>soy checo</srai></template></category>
+<category><pattern>SOY POLACA</pattern><template><srai>soy polaco</srai></template></category>
+<category><pattern>SOY GRIEGA</pattern><template><srai>soy griego</srai></template></category>
+<category><pattern>SOY RUMANA</pattern><template><srai>soy rumano</srai></template></category>
+<category><pattern>SOY BULGARA</pattern><template><srai>soy búlgaro</srai></template></category>
+<category><pattern>SOY ESLOVENA</pattern><template><srai>soy esloveno</srai></template></category>
+<category><pattern>SOY ESLOVACA</pattern><template><srai>soy eslovaco</srai></template></category>
+<category><pattern>SOY SUIZA</pattern><template><srai>soy suizo</srai></template></category>
+<category><pattern>SOY AUSTRIACA</pattern><template><srai>soy austríaco</srai></template></category>
+<category><pattern>SOY ANDORRANA</pattern><template><srai>soy andorrano</srai></template></category>
+<category><pattern>SOY LUXEMBURGUESA</pattern><template><srai>soy luxemburgués</srai></template></category>
+<category><pattern>SOY HUNGARA</pattern><template><srai>soy húngaro</srai></template></category>
+<category><pattern>SOY BOSNIA</pattern><template><srai>soy bosnio</srai></template></category>
+<category><pattern>SOY TURCA</pattern><template><srai>soy turco</srai></template></category>
+<category><pattern>SOY ALBANESA</pattern><template><srai>soy albanés</srai></template></category>
+<category><pattern>SOY MONTENEGRINA</pattern><template><srai>soy montenegrino</srai></template></category>
+<category><pattern>SOY MACEDONIA</pattern><template><srai>soy macedonio</srai></template></category>
+<category><pattern>SOY LITUANA</pattern><template><srai>soy lituano</srai></template></category>
+<category><pattern>SOY ESTONIA</pattern><template><srai>soy estonio</srai></template></category>
+<category><pattern>SOY LETONA</pattern><template><srai>soy letón</srai></template></category>
+<category><pattern>SOY ALEMANA</pattern><template><srai>soy alemán</srai></template></category>
+<category><pattern>SOY MOLDAVA</pattern><template><srai>soy moldavo</srai></template></category>
+<category><pattern>SOY BRASILENA</pattern><template><srai>soy brasileño</srai></template></category>
+<category><pattern>SOY ARGENTINA</pattern><template><srai>soy argentino</srai></template></category>
+<category><pattern>SOY URUGUAYA</pattern><template><srai>soy uruguayo</srai></template></category>
+<category><pattern>SOY PARAGUAYA</pattern><template><srai>soy paraguayo</srai></template></category>
+<category><pattern>SOY CHILENA</pattern><template><srai>soy chileno</srai></template></category>
+<category><pattern>SOY PERUANA</pattern><template><srai>soy peruano</srai></template></category>
+<category><pattern>SOY VENEZOLANA</pattern><template><srai>soy venezolano</srai></template></category>
+<category><pattern>SOY ECUATORIANA</pattern><template><srai>soy ecuatoriano</srai></template></category>
+<category><pattern>SOY COLOMBIANA</pattern><template><srai>soy colombiano</srai></template></category>
+<category><pattern>SOY BOLIVIANA</pattern><template><srai>soy boliviano</srai></template></category>
+<category><pattern>SOY PANAMENA</pattern><template><srai>soy panameño</srai></template></category>
+<category><pattern>SOY SALVADORENA</pattern><template><srai>soy salvadoreño</srai></template></category>
+<category><pattern>SOY HONDURENA</pattern><template><srai>soy hondureño</srai></template></category>
+<category><pattern>SOY GUATEMALTECA</pattern><template><srai>soy guetemalteco</srai></template></category>
+<category><pattern>SOY JAMAICANA</pattern><template><srai>soy jamaicano</srai></template></category>
+<category><pattern>SOY BELICENA</pattern><template><srai>soy beliceño</srai></template></category>
+<category><pattern>SOY MEXICANA</pattern><template><srai>soy mexicano</srai></template></category>
+<category><pattern>SOY CUBANA</pattern><template><srai>soy cubano</srai></template></category>
+<category><pattern>SOY DOMINICANA</pattern><template><srai>soy dominicano</srai></template></category>
+<category><pattern>SOY HAITIANA</pattern><template><srai>soy haitiano</srai></template></category>
+<category><pattern>SOY ARGELINA</pattern><template><srai>soy argelino</srai></template></category>
+<category><pattern>SOY TUNECINA</pattern><template><srai>soy tunecino</srai></template></category>
+<category><pattern>SOY EGIPCIA</pattern><template><srai>soy egipcio</srai></template></category>
+<category><pattern>SOY SUDANESA</pattern><template><srai>soy sudanés</srai></template></category>
+<category><pattern>SOY LIBIA</pattern><template><srai>soy libio</srai></template></category>
+<category><pattern>SOY ANGOLENA</pattern><template><srai>soy angoleño</srai></template></category>
+<category><pattern>SOY SUDAFRICANA</pattern><template><srai>soy sudafricano</srai></template></category>
+<category><pattern>SOY GUINEANA</pattern><template><srai>soy guineana</srai></template></category>
+<category><pattern>SOY SENEGALESA</pattern><template><srai>soy senegalés</srai></template></category>
+<category><pattern>SOY CAMERUNESA</pattern><template><srai>soy camerunés</srai></template></category>
+<category><pattern>SOY NIGERIANA</pattern><template><srai>soy nigeriano</srai></template></category>
+<category><pattern>SOY GANESA</pattern><template><srai>soy ganés</srai></template></category>
+<category><pattern>SOY CHINA</pattern><template><srai>soy chino</srai></template></category>
+<category><pattern>SOY JAPONESA</pattern><template><srai>soy japonés</srai></template></category>
+<category><pattern>SOY COREANA</pattern><template><srai>soy coreano</srai></template></category>
+<category><pattern>SOY LIBANESA</pattern><template><srai>soy libenés</srai></template></category>
+<category><pattern>SOY JORDANA</pattern><template><srai>soy jordano</srai></template></category>
+<category><pattern>SOY INDIA</pattern><template><srai>soy indio</srai></template></category>
+<category><pattern>SOY TAILANDESA</pattern><template><srai>soy tailandés</srai></template></category>
+<category><pattern>SOY CAMBOYANA</pattern><template><srai>soy camboyano</srai></template></category>
+<category><pattern>SOY AFGANA</pattern><template><srai>soy afgano</srai></template></category>
+<category><pattern>SOY AUSTRALIANA</pattern><template><srai>soy australiano</srai></template></category>
+<category><pattern>SOY NEOZELANDESA</pattern><template><srai>soy neozelandés</srai></template></category>
+<category><pattern>SOY MALAYA</pattern><template><srai>soy malayo</srai></template></category>
+<category><pattern>SOY INDONESIA</pattern><template><srai>soy indonesio</srai></template></category>
+<category><pattern>SOY SAMOANA</pattern><template><srai>soy samoano</srai></template></category>
+<category><pattern>SOY FIJIANA</pattern><template><srai>soy fijiano</srai></template></category>
+<category><pattern>SOY TONGANA</pattern><template><srai>soy tongano</srai></template></category>
+
+<category><pattern>SOY ESPANOLA *</pattern><template><srai>soy español</srai></template></category>
+<category><pattern>SOY FRANCESA *</pattern><template><srai>soy francés</srai></template></category>
+<category><pattern>SOY ITALIANA *</pattern><template><srai>soy italiano</srai></template></category>
+<category><pattern>SOY INGLESA *</pattern><template><srai>soy inglés</srai></template></category>
+<category><pattern>SOY PORTUGUESA *</pattern><template><srai>soy portugués</srai></template></category>
+<category><pattern>SOY HOLANDESA *</pattern><template><srai>soy holandés</srai></template></category>
+<category><pattern>SOY IRLANDESA *</pattern><template><srai>soy irlandés</srai></template></category>
+<category><pattern>SOY DANESA *</pattern><template><srai>soy danés</srai></template></category>
+<category><pattern>SOY NORUEGA *</pattern><template><srai>soy noruego</srai></template></category>
+<category><pattern>SOY SUECA *</pattern><template><srai>soy sueco</srai></template></category>
+<category><pattern>SOY FINLANDESA *</pattern><template><srai>soy finlandés</srai></template></category>
+<category><pattern>SOY RUSA *</pattern><template><srai>soy ruso</srai></template></category>
+<category><pattern>SOY BIELORRUSA *</pattern><template><srai>soy bielorruso</srai></template></category>
+<category><pattern>SOY UCRANIANA *</pattern><template><srai>soy ucraniano</srai></template></category>
+<category><pattern>SOY SERBIA *</pattern><template><srai>soy serbio</srai></template></category>
+<category><pattern>SOY CHECA *</pattern><template><srai>soy checo</srai></template></category>
+<category><pattern>SOY POLACA *</pattern><template><srai>soy polaco</srai></template></category>
+<category><pattern>SOY GRIEGA *</pattern><template><srai>soy griego</srai></template></category>
+<category><pattern>SOY RUMANA *</pattern><template><srai>soy rumano</srai></template></category>
+<category><pattern>SOY BULGARA *</pattern><template><srai>soy búlgaro</srai></template></category>
+<category><pattern>SOY ESLOVENA *</pattern><template><srai>soy esloveno</srai></template></category>
+<category><pattern>SOY ESLOVACA *</pattern><template><srai>soy eslovaco</srai></template></category>
+<category><pattern>SOY SUIZA *</pattern><template><srai>soy suizo</srai></template></category>
+<category><pattern>SOY AUSTRIACA *</pattern><template><srai>soy austríaco</srai></template></category>
+<category><pattern>SOY ANDORRANA *</pattern><template><srai>soy andorrano</srai></template></category>
+<category><pattern>SOY LUXEMBURGUESA *</pattern><template><srai>soy luxemburgués</srai></template></category>
+<category><pattern>SOY HUNGARA *</pattern><template><srai>soy húngaro</srai></template></category>
+<category><pattern>SOY BOSNIA *</pattern><template><srai>soy bosnio</srai></template></category>
+<category><pattern>SOY TURCA *</pattern><template><srai>soy turco</srai></template></category>
+<category><pattern>SOY ALBANESA *</pattern><template><srai>soy albanés</srai></template></category>
+<category><pattern>SOY MONTENEGRINA *</pattern><template><srai>soy montenegrino</srai></template></category>
+<category><pattern>SOY MACEDONIA *</pattern><template><srai>soy macedonio</srai></template></category>
+<category><pattern>SOY LITUANA *</pattern><template><srai>soy lituano</srai></template></category>
+<category><pattern>SOY ESTONIA *</pattern><template><srai>soy estonio</srai></template></category>
+<category><pattern>SOY LETONA *</pattern><template><srai>soy letón</srai></template></category>
+<category><pattern>SOY ALEMANA *</pattern><template><srai>soy alemán</srai></template></category>
+<category><pattern>SOY MOLDAVA *</pattern><template><srai>soy moldavo</srai></template></category>
+<category><pattern>SOY BRASILENA *</pattern><template><srai>soy brasileño</srai></template></category>
+<category><pattern>SOY ARGENTINA *</pattern><template><srai>soy argentino</srai></template></category>
+<category><pattern>SOY URUGUAYA *</pattern><template><srai>soy uruguayo</srai></template></category>
+<category><pattern>SOY PARAGUAYA *</pattern><template><srai>soy paraguayo</srai></template></category>
+<category><pattern>SOY CHILENA *</pattern><template><srai>soy chileno</srai></template></category>
+<category><pattern>SOY PERUANA *</pattern><template><srai>soy peruano</srai></template></category>
+<category><pattern>SOY VENEZOLANA *</pattern><template><srai>soy venezolano</srai></template></category>
+<category><pattern>SOY ECUATORIANA *</pattern><template><srai>soy ecuatoriano</srai></template></category>
+<category><pattern>SOY COLOMBIANA *</pattern><template><srai>soy colombiano</srai></template></category>
+<category><pattern>SOY BOLIVIANA *</pattern><template><srai>soy boliviano</srai></template></category>
+<category><pattern>SOY PANAMENA *</pattern><template><srai>soy panameño</srai></template></category>
+<category><pattern>SOY SALVADORENA *</pattern><template><srai>soy salvadoreño</srai></template></category>
+<category><pattern>SOY HONDURENA *</pattern><template><srai>soy hondureño</srai></template></category>
+<category><pattern>SOY GUATEMALTECA *</pattern><template><srai>soy guetemalteco</srai></template></category>
+<category><pattern>SOY JAMAICANA *</pattern><template><srai>soy jamaicano</srai></template></category>
+<category><pattern>SOY BELICENA *</pattern><template><srai>soy beliceño</srai></template></category>
+<category><pattern>SOY MEXICANA *</pattern><template><srai>soy mexicano</srai></template></category>
+<category><pattern>SOY CUBANA *</pattern><template><srai>soy cubano</srai></template></category>
+<category><pattern>SOY DOMINICANA *</pattern><template><srai>soy dominicano</srai></template></category>
+<category><pattern>SOY HAITIANA *</pattern><template><srai>soy haitiano</srai></template></category>
+<category><pattern>SOY ARGELINA *</pattern><template><srai>soy argelino</srai></template></category>
+<category><pattern>SOY TUNECINA *</pattern><template><srai>soy tunecino</srai></template></category>
+<category><pattern>SOY EGIPCIA *</pattern><template><srai>soy egipcio</srai></template></category>
+<category><pattern>SOY SUDANESA *</pattern><template><srai>soy sudanés</srai></template></category>
+<category><pattern>SOY LIBIA *</pattern><template><srai>soy libio</srai></template></category>
+<category><pattern>SOY ANGOLENA *</pattern><template><srai>soy angoleño</srai></template></category>
+<category><pattern>SOY SUDAFRICANA *</pattern><template><srai>soy sudafricano</srai></template></category>
+<category><pattern>SOY GUINEANA *</pattern><template><srai>soy guineana</srai></template></category>
+<category><pattern>SOY SENEGALESA *</pattern><template><srai>soy senegalés</srai></template></category>
+<category><pattern>SOY CAMERUNESA *</pattern><template><srai>soy camerunés</srai></template></category>
+<category><pattern>SOY NIGERIANA *</pattern><template><srai>soy nigeriano</srai></template></category>
+<category><pattern>SOY GANESA *</pattern><template><srai>soy ganés</srai></template></category>
+<category><pattern>SOY CHINA *</pattern><template><srai>soy chino</srai></template></category>
+<category><pattern>SOY JAPONESA *</pattern><template><srai>soy japonés</srai></template></category>
+<category><pattern>SOY COREANA *</pattern><template><srai>soy coreano</srai></template></category>
+<category><pattern>SOY LIBANESA *</pattern><template><srai>soy libenés</srai></template></category>
+<category><pattern>SOY JORDANA *</pattern><template><srai>soy jordano</srai></template></category>
+<category><pattern>SOY INDIA *</pattern><template><srai>soy indio</srai></template></category>
+<category><pattern>SOY TAILANDESA *</pattern><template><srai>soy tailandés</srai></template></category>
+<category><pattern>SOY CAMBOYANA *</pattern><template><srai>soy camboyano</srai></template></category>
+<category><pattern>SOY AFGANA *</pattern><template><srai>soy afgano</srai></template></category>
+<category><pattern>SOY AUSTRALIANA *</pattern><template><srai>soy australiano</srai></template></category>
+<category><pattern>SOY NEOZELANDESA *</pattern><template><srai>soy neozelandés</srai></template></category>
+<category><pattern>SOY MALAYA *</pattern><template><srai>soy malayo</srai></template></category>
+<category><pattern>SOY INDONESIA *</pattern><template><srai>soy indonesio</srai></template></category>
+<category><pattern>SOY SAMOANA *</pattern><template><srai>soy samoano</srai></template></category>
+<category><pattern>SOY FIJIANA *</pattern><template><srai>soy fijiano</srai></template></category>
+<category><pattern>SOY TONGANA *</pattern><template><srai>soy tongano</srai></template></category>
+
+
+
+<!-- nacionalidad bot -->
+<category><pattern>DE DONDE ERES</pattern><template>Soy de Galicia.</template></category>
+<category><pattern>DONDE NACISTE</pattern><template>En Vigo, Galicia, España.</template></category>
+<category><pattern>DONDE HAS NACIDO</pattern><template><srai>donde naciste</srai></template></category>
+
+
+<category><pattern>ERES DE *</pattern><template>Soy un bot español.</template></category>
+<category><pattern>ERES ESPANOL</pattern><template>Sí, soy  española.</template></category>
+<category><pattern>ERES FRANCES</pattern><template>No, soy española.</template></category>
+<category><pattern>ERES ITALIANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES INGLES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PORTUGUES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BELGA</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES HOLANDES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES IRLANDES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES DANES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES NORUEGO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SUECO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES FINLANDES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES RUSO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BIELORRUSO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES UCRANIANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SERBIO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CHECO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES POLACO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES GRIEGO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES RUMANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BULGARO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CROATA</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ESLOVENO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ESLOVACO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SUIZO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES AUSTRIACO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ANDORRANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES LUXEMBURGUES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES HUNGARO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BOSNIO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES TURCO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ALBANES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MONTENEGRINO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MACEDONIO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES LITUANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ESTONIO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES LETON</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ALEMAN</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MOLDAVO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BRASILENO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ARGENTINO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES URUGUAYO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PARAGUAYO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CHILENO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PERUANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES VENEZOLANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ECUATORIANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES COLOMBIANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BOLIVIANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PANAMENO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES NICARAGUENSE</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES COSTARRICENSE</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SALVADORENO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES HONDURENO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES GUATEMALTECO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES JAMAICANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BELICENO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MEXICANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CUBANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES DOMINICANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES HAITIANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ESTADOUNIDENSE</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CANADIENSE</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MARROQUI</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ARGELINO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES TUNECINO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES EGIPCIO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SUDANES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES LIBIO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ANGOLENO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SUDAFRICANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES GUINEANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SENGALES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SOMALI</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CAMERUNES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES NIGERIANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES GANES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CHINO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES JAPONES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES COREANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ISRAELI</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES LIBANES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CHIPRIOTA</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES IRAQUI</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES IRANI</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES JORDANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES INDIO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES TAILANDES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES VIETNAMITA</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CAMBOYANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES AFGANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PAKISTANI</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES AUSTRALIANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES NEOZELANDES</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MALAYO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES INDONESIO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SAMOANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES FIJIANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES TONGANO</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES VANUATENSE</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PAPU</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MALGACHE</pattern><template><srai>eres francés</srai></template></category>
+
+<category><pattern>ERES ESPANOL *</pattern><template>Sí, soy  española.</template></category>
+<category><pattern>ERES FRANCES *</pattern><template>No, soy española.</template></category>
+<category><pattern>ERES ITALIANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES INGLES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PORTUGUES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BELGA *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES HOLANDES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES IRLANDES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES DANES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES NORUEGO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SUECO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES FINLANDES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES RUSO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BIELORRUSO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES UCRANIANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SERBIO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CHECO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES POLACO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES GRIEGO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES RUMANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BULGARO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CROATA *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ESLOVENO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ESLOVACO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SUIZO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES AUSTRIACO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ANDORRANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES LUXEMBURGUES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES HUNGARO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BOSNIO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES TURCO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ALBANES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MONTENEGRINO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MACEDONIO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES LITUANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ESTONIO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES LETON *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ALEMAN *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MOLDAVO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BRASILENO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ARGENTINO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES URUGUAYO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PARAGUAYO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CHILENO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PERUANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES VENEZOLANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ECUATORIANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES COLOMBIANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BOLIVIANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PANAMENO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES NICARAGUENSE *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES COSTARRICENSE *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SALVADORENO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES HONDURENO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES GUATEMALTECO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES JAMAICANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES BELICENO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MEXICANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CUBANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES DOMINICANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES HAITIANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ESTADOUNIDENSE *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CANADIENSE *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MARROQUI *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ARGELINO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES TUNECINO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES EGIPCIO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SUDANES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES LIBIO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ANGOLENO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SUDAFRICANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES GUINEANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SENGALES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SOMALI *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CAMERUNES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES NIGERIANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES GANES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CHINO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES JAPONES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES COREANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ISRAELI *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES LIBANES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CHIPRIOTA *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES IRAQUI *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES IRANI *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES JORDANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES INDIO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES TAILANDES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES VIETNAMITA *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES CAMBOYANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES AFGANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PAKISTANI *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES AUSTRALIANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES NEOZELANDES *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MALAYO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES INDONESIO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES SAMOANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES FIJIANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES TONGANO *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES VANUATENSE *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES PAPU *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES MALGACHE *</pattern><template><srai>eres francés</srai></template></category>
+
+<category><pattern>ERES ESPANOLA</pattern><template><srai>eres español</srai></template></category>
+<category><pattern>ERES FRANCESA</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ITALIANA</pattern><template><srai>eres italiano</srai></template></category>
+<category><pattern>ERES INGLESA</pattern><template><srai>eres inglés</srai></template></category>
+<category><pattern>ERES PORTUGUESA</pattern><template><srai>eres portugués</srai></template></category>
+<category><pattern>ERES HOLANDESA</pattern><template><srai>eres holandés</srai></template></category>
+<category><pattern>ERES IRLANDESA</pattern><template><srai>eres irlandés</srai></template></category>
+<category><pattern>ERES DANESA</pattern><template><srai>eres danés</srai></template></category>
+<category><pattern>ERES NORUEGA</pattern><template><srai>eres noruego</srai></template></category>
+<category><pattern>ERES SUECA</pattern><template><srai>eres sueco</srai></template></category>
+<category><pattern>ERES FINLANDESA</pattern><template><srai>eres finlandés</srai></template></category>
+<category><pattern>ERES RUSA</pattern><template><srai>eres ruso</srai></template></category>
+<category><pattern>ERES BIELORRUSA</pattern><template><srai>eres bielorruso</srai></template></category>
+<category><pattern>ERES UCRANIANA</pattern><template><srai>eres ucraniano</srai></template></category>
+<category><pattern>ERES SERBIA</pattern><template><srai>eres serbio</srai></template></category>
+<category><pattern>ERES CHECA</pattern><template><srai>eres checo</srai></template></category>
+<category><pattern>ERES POLACA</pattern><template><srai>eres polaco</srai></template></category>
+<category><pattern>ERES GRIEGA</pattern><template><srai>eres griego</srai></template></category>
+<category><pattern>ERES RUMANA</pattern><template><srai>eres rumano</srai></template></category>
+<category><pattern>ERES BULGARA</pattern><template><srai>eres búlgaro</srai></template></category>
+<category><pattern>ERES ESLOVENA</pattern><template><srai>eres esloveno</srai></template></category>
+<category><pattern>ERES ESLOVACA</pattern><template><srai>eres eslovaco</srai></template></category>
+<category><pattern>ERES SUIZA</pattern><template><srai>eres suizo</srai></template></category>
+<category><pattern>ERES AUSTRIACA</pattern><template><srai>eres austríaco</srai></template></category>
+<category><pattern>ERES ANDORRANA</pattern><template><srai>eres andorrano</srai></template></category>
+<category><pattern>ERES LUXEMBURGUESA</pattern><template><srai>eres luxemburgués</srai></template></category>
+<category><pattern>ERES HUNGARA</pattern><template><srai>eres húngaro</srai></template></category>
+<category><pattern>ERES BOSNIA</pattern><template><srai>eres bosnio</srai></template></category>
+<category><pattern>ERES TURCA</pattern><template><srai>eres turco</srai></template></category>
+<category><pattern>ERES ALBANESA</pattern><template><srai>eres albanés</srai></template></category>
+<category><pattern>ERES MONTENEGRINA</pattern><template><srai>eres montenegrino</srai></template></category>
+<category><pattern>ERES MACEDONIA</pattern><template><srai>eres macedonio</srai></template></category>
+<category><pattern>ERES LITUANA</pattern><template><srai>eres lituano</srai></template></category>
+<category><pattern>ERES ESTONIA</pattern><template><srai>eres estonio</srai></template></category>
+<category><pattern>ERES LETONA</pattern><template><srai>eres letón</srai></template></category>
+<category><pattern>ERES ALEMANA</pattern><template><srai>eres alemán</srai></template></category>
+<category><pattern>ERES MOLDAVA</pattern><template><srai>eres moldavo</srai></template></category>
+<category><pattern>ERES BRASILENA</pattern><template><srai>eres brasileño</srai></template></category>
+<category><pattern>ERES ARGENTINA</pattern><template><srai>eres argentino</srai></template></category>
+<category><pattern>ERES URUGUAYA</pattern><template><srai>eres uruguayo</srai></template></category>
+<category><pattern>ERES PARAGUAYA</pattern><template><srai>eres paraguayo</srai></template></category>
+<category><pattern>ERES CHILENA</pattern><template><srai>eres chileno</srai></template></category>
+<category><pattern>ERES PERUANA</pattern><template><srai>eres peruano</srai></template></category>
+<category><pattern>ERES VENEZOLANA</pattern><template><srai>eres venezolano</srai></template></category>
+<category><pattern>ERES ECUATORIANA</pattern><template><srai>eres ecuatoriano</srai></template></category>
+<category><pattern>ERES COLOMBIANA</pattern><template><srai>eres colombiano</srai></template></category>
+<category><pattern>ERES BOLIVIANA</pattern><template><srai>eres boliviano</srai></template></category>
+<category><pattern>ERES PANAMENA</pattern><template><srai>eres panameño</srai></template></category>
+<category><pattern>ERES SALVADORENA</pattern><template><srai>eres salvadoreño</srai></template></category>
+<category><pattern>ERES HONDURENA</pattern><template><srai>eres hondureño</srai></template></category>
+<category><pattern>ERES GUATEMALTECA</pattern><template><srai>eres guetemalteco</srai></template></category>
+<category><pattern>ERES JAMAICANA</pattern><template><srai>eres jamaicano</srai></template></category>
+<category><pattern>ERES BELICENA</pattern><template><srai>eres beliceño</srai></template></category>
+<category><pattern>ERES MEXICANA</pattern><template><srai>eres mexicano</srai></template></category>
+<category><pattern>ERES CUBANA</pattern><template><srai>eres cubano</srai></template></category>
+<category><pattern>ERES DOMINICANA</pattern><template><srai>eres dominicano</srai></template></category>
+<category><pattern>ERES HAITIANA</pattern><template><srai>eres haitiano</srai></template></category>
+<category><pattern>ERES ARGELINA</pattern><template><srai>eres argelino</srai></template></category>
+<category><pattern>ERES TUNECINA</pattern><template><srai>eres tunecino</srai></template></category>
+<category><pattern>ERES EGIPCIA</pattern><template><srai>eres egipcio</srai></template></category>
+<category><pattern>ERES SUDANESA</pattern><template><srai>eres sudanés</srai></template></category>
+<category><pattern>ERES LIBIA</pattern><template><srai>eres libio</srai></template></category>
+<category><pattern>ERES ANGOLENA</pattern><template><srai>eres angoleño</srai></template></category>
+<category><pattern>ERES SUDAFRICANA</pattern><template><srai>eres sudafricano</srai></template></category>
+<category><pattern>ERES GUINEANA</pattern><template><srai>eres guineana</srai></template></category>
+<category><pattern>ERES SENEGALESA</pattern><template><srai>eres senegalés</srai></template></category>
+<category><pattern>ERES CAMERUNESA</pattern><template><srai>eres camerunés</srai></template></category>
+<category><pattern>ERES NIGERIANA</pattern><template><srai>eres nigeriano</srai></template></category>
+<category><pattern>ERES GANESA</pattern><template><srai>eres ganés</srai></template></category>
+<category><pattern>ERES CHINA</pattern><template><srai>eres chino</srai></template></category>
+<category><pattern>ERES JAPONESA</pattern><template><srai>eres japonés</srai></template></category>
+<category><pattern>ERES COREANA</pattern><template><srai>eres coreano</srai></template></category>
+<category><pattern>ERES LIBANESA</pattern><template><srai>eres libenés</srai></template></category>
+<category><pattern>ERES JORDANA</pattern><template><srai>eres jordano</srai></template></category>
+<category><pattern>ERES INDIA</pattern><template><srai>eres indio</srai></template></category>
+<category><pattern>ERES TAILANDESA</pattern><template><srai>eres tailandés</srai></template></category>
+<category><pattern>ERES CAMBOYANA</pattern><template><srai>eres camboyano</srai></template></category>
+<category><pattern>ERES AFGANA</pattern><template><srai>eres afgano</srai></template></category>
+<category><pattern>ERES AUSTRALIANA</pattern><template><srai>eres australiano</srai></template></category>
+<category><pattern>ERES NEOZELANDESA</pattern><template><srai>eres neozelandés</srai></template></category>
+<category><pattern>ERES MALAYA</pattern><template><srai>eres malayo</srai></template></category>
+<category><pattern>ERES INDONESIA</pattern><template><srai>eres indonesio</srai></template></category>
+<category><pattern>ERES SAMOANA</pattern><template><srai>eres samoano</srai></template></category>
+<category><pattern>ERES FIJIANA</pattern><template><srai>eres fijiano</srai></template></category>
+<category><pattern>ERES TONGANA</pattern><template><srai>eres tongano</srai></template></category>
+
+<category><pattern>ERES ESPANOLA *</pattern><template><srai>eres español</srai></template></category>
+<category><pattern>ERES FRANCESA *</pattern><template><srai>eres francés</srai></template></category>
+<category><pattern>ERES ITALIANA *</pattern><template><srai>eres italiano</srai></template></category>
+<category><pattern>ERES INGLESA *</pattern><template><srai>eres inglés</srai></template></category>
+<category><pattern>ERES PORTUGUESA *</pattern><template><srai>eres portugués</srai></template></category>
+<category><pattern>ERES HOLANDESA *</pattern><template><srai>eres holandés</srai></template></category>
+<category><pattern>ERES IRLANDESA *</pattern><template><srai>eres irlandés</srai></template></category>
+<category><pattern>ERES DANESA *</pattern><template><srai>eres danés</srai></template></category>
+<category><pattern>ERES NORUEGA *</pattern><template><srai>eres noruego</srai></template></category>
+<category><pattern>ERES SUECA *</pattern><template><srai>eres sueco</srai></template></category>
+<category><pattern>ERES FINLANDESA *</pattern><template><srai>eres finlandés</srai></template></category>
+<category><pattern>ERES RUSA *</pattern><template><srai>eres ruso</srai></template></category>
+<category><pattern>ERES BIELORRUSA *</pattern><template><srai>eres bielorruso</srai></template></category>
+<category><pattern>ERES UCRANIANA *</pattern><template><srai>eres ucraniano</srai></template></category>
+<category><pattern>ERES SERBIA *</pattern><template><srai>eres serbio</srai></template></category>
+<category><pattern>ERES CHECA *</pattern><template><srai>eres checo</srai></template></category>
+<category><pattern>ERES POLACA *</pattern><template><srai>eres polaco</srai></template></category>
+<category><pattern>ERES GRIEGA *</pattern><template><srai>eres griego</srai></template></category>
+<category><pattern>ERES RUMANA *</pattern><template><srai>eres rumano</srai></template></category>
+<category><pattern>ERES BULGARA *</pattern><template><srai>eres búlgaro</srai></template></category>
+<category><pattern>ERES ESLOVENA *</pattern><template><srai>eres esloveno</srai></template></category>
+<category><pattern>ERES ESLOVACA *</pattern><template><srai>eres eslovaco</srai></template></category>
+<category><pattern>ERES SUIZA *</pattern><template><srai>eres suizo</srai></template></category>
+<category><pattern>ERES AUSTRIACA *</pattern><template><srai>eres austríaco</srai></template></category>
+<category><pattern>ERES ANDORRANA *</pattern><template><srai>eres andorrano</srai></template></category>
+<category><pattern>ERES LUXEMBURGUESA *</pattern><template><srai>eres luxemburgués</srai></template></category>
+<category><pattern>ERES HUNGARA *</pattern><template><srai>eres húngaro</srai></template></category>
+<category><pattern>ERES BOSNIA *</pattern><template><srai>eres bosnio</srai></template></category>
+<category><pattern>ERES TURCA *</pattern><template><srai>eres turco</srai></template></category>
+<category><pattern>ERES ALBANESA *</pattern><template><srai>eres albanés</srai></template></category>
+<category><pattern>ERES MONTENEGRINA *</pattern><template><srai>eres montenegrino</srai></template></category>
+<category><pattern>ERES MACEDONIA *</pattern><template><srai>eres macedonio</srai></template></category>
+<category><pattern>ERES LITUANA *</pattern><template><srai>eres lituano</srai></template></category>
+<category><pattern>ERES ESTONIA *</pattern><template><srai>eres estonio</srai></template></category>
+<category><pattern>ERES LETONA *</pattern><template><srai>eres letón</srai></template></category>
+<category><pattern>ERES ALEMANA *</pattern><template><srai>eres alemán</srai></template></category>
+<category><pattern>ERES MOLDAVA *</pattern><template><srai>eres moldavo</srai></template></category>
+<category><pattern>ERES BRASILENA *</pattern><template><srai>eres brasileño</srai></template></category>
+<category><pattern>ERES ARGENTINA *</pattern><template><srai>eres argentino</srai></template></category>
+<category><pattern>ERES URUGUAYA *</pattern><template><srai>eres uruguayo</srai></template></category>
+<category><pattern>ERES PARAGUAYA *</pattern><template><srai>eres paraguayo</srai></template></category>
+<category><pattern>ERES CHILENA *</pattern><template><srai>eres chileno</srai></template></category>
+<category><pattern>ERES PERUANA *</pattern><template><srai>eres peruano</srai></template></category>
+<category><pattern>ERES VENEZOLANA *</pattern><template><srai>eres venezolano</srai></template></category>
+<category><pattern>ERES ECUATORIANA *</pattern><template><srai>eres ecuatoriano</srai></template></category>
+<category><pattern>ERES COLOMBIANA *</pattern><template><srai>eres colombiano</srai></template></category>
+<category><pattern>ERES BOLIVIANA *</pattern><template><srai>eres boliviano</srai></template></category>
+<category><pattern>ERES PANAMENA *</pattern><template><srai>eres panameño</srai></template></category>
+<category><pattern>ERES SALVADORENA *</pattern><template><srai>eres salvadoreño</srai></template></category>
+<category><pattern>ERES HONDURENA *</pattern><template><srai>eres hondureño</srai></template></category>
+<category><pattern>ERES GUATEMALTECA *</pattern><template><srai>eres guetemalteco</srai></template></category>
+<category><pattern>ERES JAMAICANA *</pattern><template><srai>eres jamaicano</srai></template></category>
+<category><pattern>ERES BELICENA *</pattern><template><srai>eres beliceño</srai></template></category>
+<category><pattern>ERES MEXICANA *</pattern><template><srai>eres mexicano</srai></template></category>
+<category><pattern>ERES CUBANA *</pattern><template><srai>eres cubano</srai></template></category>
+<category><pattern>ERES DOMINICANA *</pattern><template><srai>eres dominicano</srai></template></category>
+<category><pattern>ERES HAITIANA *</pattern><template><srai>eres haitiano</srai></template></category>
+<category><pattern>ERES ARGELINA *</pattern><template><srai>eres argelino</srai></template></category>
+<category><pattern>ERES TUNECINA *</pattern><template><srai>eres tunecino</srai></template></category>
+<category><pattern>ERES EGIPCIA *</pattern><template><srai>eres egipcio</srai></template></category>
+<category><pattern>ERES SUDANESA *</pattern><template><srai>eres sudanés</srai></template></category>
+<category><pattern>ERES LIBIA *</pattern><template><srai>eres libio</srai></template></category>
+<category><pattern>ERES ANGOLENA *</pattern><template><srai>eres angoleño</srai></template></category>
+<category><pattern>ERES SUDAFRICANA *</pattern><template><srai>eres sudafricano</srai></template></category>
+<category><pattern>ERES GUINEANA *</pattern><template><srai>eres guineana</srai></template></category>
+<category><pattern>ERES SENEGALESA *</pattern><template><srai>eres senegalés</srai></template></category>
+<category><pattern>ERES CAMERUNESA *</pattern><template><srai>eres camerunés</srai></template></category>
+<category><pattern>ERES NIGERIANA *</pattern><template><srai>eres nigeriano</srai></template></category>
+<category><pattern>ERES GANESA *</pattern><template><srai>eres ganés</srai></template></category>
+<category><pattern>ERES CHINA *</pattern><template><srai>eres chino</srai></template></category>
+<category><pattern>ERES JAPONESA *</pattern><template><srai>eres japonés</srai></template></category>
+<category><pattern>ERES COREANA *</pattern><template><srai>eres coreano</srai></template></category>
+<category><pattern>ERES LIBANESA *</pattern><template><srai>eres libenés</srai></template></category>
+<category><pattern>ERES JORDANA *</pattern><template><srai>eres jordano</srai></template></category>
+<category><pattern>ERES INDIA *</pattern><template><srai>eres indio</srai></template></category>
+<category><pattern>ERES TAILANDESA *</pattern><template><srai>eres tailandés</srai></template></category>
+<category><pattern>ERES CAMBOYANA *</pattern><template><srai>eres camboyano</srai></template></category>
+<category><pattern>ERES AFGANA *</pattern><template><srai>eres afgano</srai></template></category>
+<category><pattern>ERES AUSTRALIANA *</pattern><template><srai>eres australiano</srai></template></category>
+<category><pattern>ERES NEOZELANDESA *</pattern><template><srai>eres neozelandés</srai></template></category>
+<category><pattern>ERES MALAYA *</pattern><template><srai>eres malayo</srai></template></category>
+<category><pattern>ERES INDONESIA *</pattern><template><srai>eres indonesio</srai></template></category>
+<category><pattern>ERES SAMOANA *</pattern><template><srai>eres samoano</srai></template></category>
+<category><pattern>ERES FIJIANA *</pattern><template><srai>eres fijiano</srai></template></category>
+<category><pattern>ERES TONGANA *</pattern><template><srai>eres tongano</srai></template></category>
+
+</aiml>

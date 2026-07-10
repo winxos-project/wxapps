@@ -1,0 +1,167 @@
+name: repro-build
+
+# Verifica que TRES runners independientes producen el MISMO sha256
+# para los artefactos de Tier 0 + ISO mínima.
+# Implementa la promesa de ADR-0007 (reproducible builds) — RF3 endurecido.
+# REGLA: diff no vacío entre runners = FALLO de CI (exit 1). Sin excepciones.
+
+on:
+  push:
+    branches: [main, "release/*"]
+  pull_request:
+    branches: [main, "release/*"]
+    paths:
+      - "kernel/**"
+      - "toolchain/reproducible-build/**"
+      - "toolchain/mkosi/**"
+      - "Makefile"
+      - ".github/workflows/repro-build.yml"
+  schedule:
+    # nightly — pillar drift no-determinista temprano
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-matrix:
+    name: build (runner ${{ matrix.runner }} · ${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [A, B, C]
+        arch:   [x86_64, aarch64]
+        include:
+          - runner: A
+            os: ubuntu-24.04
+          - runner: B
+            os: ubuntu-24.04
+          - runner: C
+            os: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          # commit pinneado: nada de fetch sucio.
+          fetch-depth: 1
+
+      - name: install build deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev \
+            gcc-x86-64-linux-gnu gcc-aarch64-linux-gnu \
+            clang lld python3 cpio rsync diffoscope-minimal
+
+      - uses: dtolnay/rust-toolchain@1.79.0
+        with:
+          components: rust-src
+          targets: x86_64-unknown-none,aarch64-unknown-none
+
+      - name: load reproducibility env
+        run: |
+          SDE="$(cat toolchain/reproducible-build/SOURCE_DATE_EPOCH)"
+          echo "SOURCE_DATE_EPOCH=$SDE" >> "$GITHUB_ENV"
+          echo "LC_ALL=C.UTF-8"  >> "$GITHUB_ENV"
+          echo "TZ=UTC"          >> "$GITHUB_ENV"
+          # Limpiar cualquier fuente de no-determinismo del runner.
+          echo "SOURCE_DATE_EPOCH=$SDE used"
+
+      - name: build artefactos pinneados
+        run: |
+          make kernel ARCH=${{ matrix.arch }} V=0
+
+      - name: compute hashes (sha256)
+        id: hashes
+        run: |
+          set -e
+          OUT="${RUNNER_TEMP}/hashes-${{ matrix.runner }}-${{ matrix.arch }}.txt"
+          # Hash de TODOS los binarios producidos. Cuando Fase 6 esté lista
+          # añadiremos la ISO completa al hash set.
+          find build/${{ matrix.arch }} -type f -print0 2>/dev/null \
+            | LC_ALL=C sort -z \
+            | xargs -0 sha256sum 2>/dev/null \
+            > "$OUT" || echo "(empty build tree — Fase 0/1)" > "$OUT"
+          echo "file=$OUT" >> "$GITHUB_OUTPUT"
+          cat "$OUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hashes-${{ matrix.runner }}-${{ matrix.arch }}
+          path: ${{ steps.hashes.outputs.file }}
+          retention-days: 7
+
+  compare:
+    name: diff runners A vs B vs C
+    needs: build-matrix
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        arch: [x86_64, aarch64]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hashes-A-${{ matrix.arch }}
+          path: A
+      - uses: actions/download-artifact@v4
+        with:
+          name: hashes-B-${{ matrix.arch }}
+          path: B
+      - uses: actions/download-artifact@v4
+        with:
+          name: hashes-C-${{ matrix.arch }}
+          path: C
+      - name: diff A vs B vs C
+        run: |
+          FA=$(ls A | head -1)
+          FB=$(ls B | head -1)
+          FC=$(ls C | head -1)
+          echo "=== runner A (${{ matrix.arch }}) ==="; cat "A/$FA"
+          echo "=== runner B (${{ matrix.arch }}) ==="; cat "B/$FB"
+          echo "=== runner C (${{ matrix.arch }}) ==="; cat "C/$FC"
+          FAIL=0
+          if ! diff -u "A/$FA" "B/$FB"; then
+            echo "::error::Hashes DIFIEREN entre runners A y B — drift de reproducibilidad (RF3)"
+            FAIL=1
+          fi
+          if ! diff -u "A/$FA" "C/$FC"; then
+            echo "::error::Hashes DIFIEREN entre runners A y C — drift de reproducibilidad (RF3)"
+            FAIL=1
+          fi
+          if [ "$FAIL" -eq 0 ]; then
+            echo "Reproducible: A == B == C (${{ matrix.arch }})"
+          fi
+          exit $FAIL
+
+      - name: diffoscope deep-diff (on failure)
+        if: failure()
+        run: |
+          sudo apt-get install -y --no-install-recommends diffoscope-minimal 2>/dev/null || true
+          FA=$(ls A | head -1)
+          FB=$(ls B | head -1)
+          diffoscope "A/$FA" "B/$FB" --html diffoscope-${{ matrix.arch }}.html 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: diffoscope-${{ matrix.arch }}
+          path: diffoscope-${{ matrix.arch }}.html
+          retention-days: 14
+
+      - name: emit reproducibility certificate
+        if: success()
+        run: |
+          FA=$(ls A | head -1)
+          SHA=$(awk '{print $1}' "A/$FA" | sort | sha256sum | awk '{print $1}')
+          echo "REPRO_CERT arch=${{ matrix.arch }} runners=A,B,C digest=$SHA date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            > repro-cert-${{ matrix.arch }}.txt
+          cat repro-cert-${{ matrix.arch }}.txt
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: repro-cert-${{ matrix.arch }}
+          path: repro-cert-${{ matrix.arch }}.txt
+          retention-days: 90

@@ -1,0 +1,46 @@
+[app]
+id              = "org.winxos.mesh-dashboard"
+display_name    = "WinX Mesh Dashboard"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "network"
+summary         = "Panel de la red P2P JarWinX Mesh (peers, tools compartidas, PQC)"
+description     = """
+Panel de gestión de JarWinX Mesh: peers descubiertos por mDNS, catálogo de tools AKI
+compartidas entre equipos y estado del handshake post-cuántico X25519+ML-KEM (ADR-0041).
+Habla con jarwinx-meshd. UI React + MUI.
+"""
+source_url      = "https://github.com/winxos-os/winx-mesh-dashboard"
+
+[app.permissions]
+filesystem    = ["read:home"]
+network       = []
+aki           = ["net.connections"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "mesh.peers"
+level   = "L1"
+summary = "Peers descubiertos en la malla"
+params  = []
+
+[[app.tools]]
+id      = "mesh.status"
+level   = "L1"
+summary = "Estado del nodo y handshake PQC"
+params  = []
+
+[app.web]
+jarwinx_server_eligible = true
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 900
+min_height              = 600

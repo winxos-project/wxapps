@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+#
+# winx-speech — daemon de voz Tier 3 (STT/TTS local). NO bloquea el arranque
+# (ADR-0001): servicio opcional que se activa tras el target grafico/usuario.
+[Unit]
+Description=WinX Speech Daemon (STT/TTS local, Tier 3)
+Documentation=file:///usr/share/doc/winx-speech/README.md
+# Sonido por PipeWire (usuario). No es dependencia dura: si falta, el daemon
+# arranca igual y reporta TTS/STT no disponibles (degradacion, no fallo de boot).
+Wants=pipewire.service
+After=pipewire.service
+# Explicitamente NO usar Before= de targets de arranque: nunca debe bloquear boot.
+
+[Service]
+Type=simple
+# Motor TTS nativo (W1/W2) + modelos. Ajustar rutas al layout del SO.
+Environment=SPEECH_SOCKET=/run/winx/speech.sock
+# Modelo STT (whisper.cpp): ruta ABSOLUTA al dir canónico donde los deja
+# winx-speech-models. Antes usaba la ruta relativa "models/…" (CWD=/ → nunca
+# encontraba el modelo). TTS: motor nativo winx-tts + fallback espeak-ng (no
+# requiere modelo), así que la voz funciona out-of-box aunque STT espere modelo.
+Environment=SPEECH_STT_MODEL=/var/lib/winx/speech/models/ggml-base.en.bin
+Environment=SPEECH_TTS_MODEL_DIR=/usr/share/winx/voices/es_ES
+Environment=WINX_TTS_LIB=/usr/lib/winx/libwinx_tts.so
+Environment=WINX_TELEMETRY=OFF
+ExecStart=/usr/bin/winx-speechd
+Restart=on-failure
+RestartSec=2
+RuntimeDirectory=winx
+# /run/winx es COMPARTIDO (session-user, sockets de otros daemons, boot-stage):
+# nunca borrarlo al parar/reiniciar este servicio.
+RuntimeDirectoryPreserve=yes
+RuntimeDirectoryMode=0755
+# Hardening (privacidad/seguridad, ADR-0003/0025): sin red.
+IPAddressDeny=any
+RestrictAddressFamilies=AF_UNIX
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/run/winx
+
+[Install]
+WantedBy=default.target

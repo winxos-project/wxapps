@@ -1,0 +1,23 @@
+[package]
+name = "tts-capi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "ABI C (cdylib) del motor winx-tts para integracion nativa (winx-speech, ADR-0004/W6)"
+
+[lib]
+name = "winx_tts"
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+tts-core = { workspace = true }
+tts-text = { workspace = true }
+tts-models = { workspace = true }
+serde_json = { workspace = true }
+candle-core = { workspace = true }
+candle-nn = { workspace = true }
+
+[features]
+default = []
+cuda = ["tts-models/cuda"]
+metal = ["tts-models/metal"]

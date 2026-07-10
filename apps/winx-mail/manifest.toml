@@ -1,0 +1,17 @@
+[package]
+id          = "winx-mail"
+name        = "Mail"
+version     = "0.1.0"
+tier        = 4
+license     = "MIT"
+description = "Cliente de correo (Thunderbird, largo plazo)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://office/envelope"
+exec       = "/usr/bin/winx-mail"
+categories = ["Office", "Network"]

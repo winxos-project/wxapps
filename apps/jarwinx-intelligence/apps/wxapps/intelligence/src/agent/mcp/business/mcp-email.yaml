@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# MCP empresarial — email (M6.9). Validado contra mcp_unified_schema.
+name: email
+transport: stdio
+command: mcp-email
+args:
+  - --imap
+cLevel: C2
+enabled: false

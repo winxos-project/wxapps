@@ -1,0 +1,17 @@
+[package]
+id          = "winx-vault"
+name        = "Vault"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Gestor de contraseñas nativo (KDBX, convierte KeePassXC)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://security/key"
+exec       = "/usr/bin/winx-vault"
+categories = ["System", "Security", "Utility"]

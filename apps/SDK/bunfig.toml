@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+#
+# Force the hoisted node_modules linker for the apps/SDK workspace. Bun's
+# default isolated linker only materialises a `.bun` store and relies on
+# per-package symlinks that fail to resolve on Windows dev hosts (the package
+# top-level links are not created), so `bun build` cannot find @winx/* or @mui.
+# Hoisted produces a real node_modules tree that bundling resolves everywhere.
+[install]
+linker = "hoisted"

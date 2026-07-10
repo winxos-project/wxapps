@@ -1,0 +1,9 @@
+{
+  "name": "@winxos/registry",
+  "version": "0.1.0-stub",
+  "description": "Typed wrapper around registry.* MCP tools",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}

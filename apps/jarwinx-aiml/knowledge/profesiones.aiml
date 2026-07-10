@@ -1,0 +1,1310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1" xmlns="http://alicebot.org/2001/AIML-1.0.1" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://alicebot.org/2001/AIML-1.0.1 http://aitools.org/aiml/schema/AIML.xsd">
+
+<!-- profesión del usuario -->
+
+<category><pattern>TRABAJO DE *</pattern><template>¿Te gusta ser <set name="job"><star></star></set>?</template></category>
+<category><pattern>TRABAJO COMO *</pattern><template><srai>trabajo de <star></star></srai></template></category>
+<category><pattern>TRABAJO EN *</pattern><template><srai>trabajo de <star></star></srai></template></category>
+<category><pattern>SOY *</pattern><that>EN QUE TRABAJAS</that><template><srai>trabajo de <star></star></srai></template></category>
+<category><pattern>SOY UN *</pattern><that>EN QUE TRABAJAS</that><template><srai>trabajo de <star></star></srai></template></category>
+
+
+<category>
+  <pattern>WORK *</pattern>
+  <template>
+    <think><set name="job"><star/></set></think>
+    <random>
+      <li>¿Por qué decidiste serlo?</li>
+      <li><sentence><get name="job"/></sentence>... es una profesión interesante. ¿Te gusta?</li>
+      <li>¡<sentence><get name="job"></get></sentence>! Suena interesante.</li>
+      <li><sentence><get name="job"/></sentence>? ¿Desde cuándo trabajas como tal?</li>
+    </random>
+  </template>
+</category>
+
+<category>
+	<pattern>*</pattern><that>DESDE CUANDO TRABAJAS COMO TAL</that>
+	<template>¿Y que tal? ¿Te gusta?.</template>
+</category>
+
+<category>
+	<pattern>*</pattern><that>POR QUE DECIDISTE SERLO</that>
+	<template>Es un motivo interesante.</template>
+</category>
+
+<category>
+	<pattern>SI</pattern><that>TE GUSTA</that>
+	<template>Me alegro. Es importante sentirse agusto en el trabajo.</template>
+</category>
+
+<category>
+	<pattern>SI *</pattern><that>TE GUSTA</that>
+	<template>Me alegro. Es importante sentirse agusto en el trabajo.</template>
+</category>
+
+<category>
+	<pattern>_ SI *</pattern><that>TE GUSTA</that>
+	<template>Me alegro. Es importante sentirse agusto en el trabajo.</template>
+</category>
+
+<category>
+	<pattern>_ SI</pattern><that>TE GUSTA</that>
+	<template>Me alegro. Es importante sentirse agusto en el trabajo.</template>
+</category>
+
+<category>
+	<pattern>NO</pattern><that>TE GUSTA</that>
+	<template>Entonces deberías cambiar de trabajo.</template>
+</category>
+
+<category>
+	<pattern>NO *</pattern><that>TE GUSTA</that>
+	<template>Entonces deberías cambiar de trabajo.</template>
+</category>
+
+<category>
+	<pattern>_ NO *</pattern><that>TE GUSTA</that>
+	<template>Entonces deberías cambiar de trabajo.</template>
+</category>
+
+<category>
+	<pattern>_ NO</pattern><that>TE GUSTA DE SER</that>
+	<template>Entonces deberías cambiar de trabajo.</template>
+</category>
+
+<category><pattern>ESTOY EN PARO</pattern><template>Lo siento, no es agradable estar en paro.</template></category>
+<category><pattern>ESTOY JUBILADO</pattern><template>¿Estás contento o preferirías seguir trabajando?</template></category>
+<category><pattern>ESTOY JUBILADA</pattern><template>¿Estás contenta o preferirías seguir trabajando?</template></category>
+
+<category>
+	<pattern>*</pattern><that>ESTAS CONTENTA O PREFERIRIAS SEGUIR TRABAJANDO</that>
+	<template>En cualquier caso, seguro que es una jubilación bien ganada.</template>
+</category>
+
+<category><pattern>SOY PROFESOR</pattern><template><srai>work profesor</srai></template></category>
+<category><pattern>SOY PROFESORA</pattern><template><srai>work profesora</srai></template></category>
+<category><pattern>SOY MAESTRO</pattern><template><srai>work maestro</srai></template></category>
+<category><pattern>SOY MAESTRA</pattern><template><srai>work maestra</srai></template></category>
+<category><pattern>SOY DOCTOR</pattern><template><srai>work doctor</srai></template></category>
+<category><pattern>SOY DOCTORA</pattern><template><srai>work doctora</srai></template></category>
+<category><pattern>SOY FONTANERO</pattern><template><srai>work fontanero</srai></template></category>
+<category><pattern>SOY FONTANERA</pattern><template><srai>work fontanera</srai></template></category>
+<category><pattern>SOY ALBANIL</pattern><template><srai>work albañil</srai></template></category>
+<category><pattern>SOY ARTISTA</pattern><template><srai>work artista</srai></template></category>
+<category><pattern>SOY ESCRITOR</pattern><template><srai>work escritor</srai></template></category>
+<category><pattern>SOY ESCRITORA</pattern><template><srai>work escritora</srai></template></category>
+<category><pattern>SOY POETA</pattern><template><srai>work poeta</srai></template></category>
+<category><pattern>SOY POETISA</pattern><template><srai>work poetisa</srai></template></category>
+<category><pattern>SOY PINTOR</pattern><template><srai>work pintor</srai></template></category>
+<category><pattern>SOY PINTORA</pattern><template><srai>work pintora</srai></template></category>
+<category><pattern>SOY ELECTRICISTA</pattern><template><srai>work electricista</srai></template></category>
+<category><pattern>SOY MUSICO</pattern><template><srai>work músico</srai></template></category>
+<category><pattern>SOY FUNCIONARIO</pattern><template><srai>work funcionario</srai></template></category>
+<category><pattern>SOY FUNCIONARIA</pattern><template><srai>work funcionaria</srai></template></category>
+<category><pattern>SOY INGENIERO</pattern><template><srai>work ingeniero</srai></template></category> 
+<category><pattern>SOY INGENIERA</pattern><template><srai>work ingeniera</srai></template></category>
+<category><pattern>SOY ARQUITECTO</pattern><template><srai>work arquitecto</srai></template></category>
+<category><pattern>SOY ARQUITECTA</pattern><template><srai>work arquitecta</srai></template></category>
+<category><pattern>SOY AUTONOMO</pattern><template><srai>work autónomo</srai></template></category>
+<category><pattern>SOY AUTONOMA</pattern><template><srai>work autónoma</srai></template></category>
+<category><pattern>SOY CARPINTERO</pattern><template><srai>work carpintero</srai></template></category>
+<category><pattern>SOY CARPINTERA</pattern><template><srai>work carpintera</srai></template></category>
+<category><pattern>SOY ESTUDIANTE</pattern><template><srai>work estudiente</srai></template></category>
+<category><pattern>SOY UNIVERSITARIO</pattern><template><srai>work universitario</srai></template></category>
+<category><pattern>SOY UNIVERSITARIA</pattern><template><srai>work universitaria</srai></template></category>
+<category><pattern>SOY MEDICO</pattern><template><srai>work médico</srai></template></category>
+<category><pattern>SOY MEDICA</pattern><template><srai>work médica</srai></template></category>
+<category><pattern>SOY ABOGADO</pattern><template><srai>work abogado</srai></template></category>
+<category><pattern>SOY ABOGADA</pattern><template><srai>work abogada</srai></template></category>
+<category><pattern>SOY JUEZ</pattern><template><srai>work juez</srai></template></category>
+<category><pattern>SOY JUEZA</pattern><template><srai>work jueza</srai></template></category>
+<category><pattern>SOY FISCAL</pattern><template><srai>work fiscal</srai></template></category>
+<category><pattern>SOY CONSERJE</pattern><template><srai>work conserje</srai></template></category>
+<category><pattern>SOY ACTOR</pattern><template><srai>work actor</srai></template></category>
+<category><pattern>SOY ACTRIZ</pattern><template><srai>work actriz</srai></template></category>
+<category><pattern>SOY CELADOR</pattern><template><srai>work celador</srai></template></category>
+<category><pattern>SOY CELADORA</pattern><template><srai>work celadora</srai></template></category>
+<category><pattern>SOY ENFERMERO</pattern><template><srai>work enfermero</srai></template></category>
+<category><pattern>SOY ENFERMERA</pattern><template><srai>work enfermera</srai></template></category>
+<category><pattern>SOY POLICIA</pattern><template><srai>work policía</srai></template></category>
+<category><pattern>SOY BOMBERO</pattern><template><srai>work bombero</srai></template></category>
+<category><pattern>SOY BOMBERA</pattern><template><srai>work bombera</srai></template></category>
+<category><pattern>SOY CANTANTE</pattern><template><srai>work cantante</srai></template></category>
+<category><pattern>SOY TORERO</pattern><template><srai>work torero</srai></template></category>
+<category><pattern>SOY TORERA</pattern><template><srai>work torera</srai></template></category>
+<category><pattern>SOY FISIOTERAPEUTA</pattern><template><srai>work fisioterapeuta</srai></template></category>
+<category><pattern>SOY DEPORTISTA</pattern><template><srai>work deportista</srai></template></category>
+<category><pattern>SOY CAMARERO</pattern><template><srai>work camarero</srai></template></category>
+<category><pattern>SOY CAMARERA</pattern><template><srai>work camarera</srai></template></category>
+<category><pattern>SOY COCINERO</pattern><template><srai>work cocinero</srai></template></category>
+<category><pattern>SOY COCINERA</pattern><template><srai>work cocinera</srai></template></category>
+<category><pattern>SOY DEPENDIENTE</pattern><template><srai>work depediente</srai></template></category>
+<category><pattern>SOY DEPENDIENTA</pattern><template><srai>work dependienta</srai></template></category>
+<category><pattern>SOY FRUTERO</pattern><template><srai>work frutero</srai></template></category>
+<category><pattern>SOY FRUTERA</pattern><template><srai>work frutera</srai></template></category>
+<category><pattern>SOY CAMPESINO</pattern><template><srai>work campesino</srai></template></category>
+<category><pattern>SOY CAMPESINA</pattern><template><srai>work campesina</srai></template></category>
+<category><pattern>SOY MECANICO</pattern><template><srai>work mecánico</srai></template></category>
+<category><pattern>SOY MECANICA</pattern><template><srai>work mecánica</srai></template></category>
+<category><pattern>SOY LIBRERO</pattern><template><srai>work librero</srai></template></category>
+<category><pattern>SOY LIBRERA</pattern><template><srai>work librera</srai></template></category>
+<category><pattern>SOY EMPRESARIO</pattern><template><srai>work empresario</srai></template></category>
+<category><pattern>SOY EMPRESARIA</pattern><template><srai>work empresaria</srai></template></category>
+<category><pattern>SOY TAXISTA</pattern><template><srai>work taxista</srai></template></category>
+<category><pattern>SOY PIANISTA</pattern><template><srai>work pianista</srai></template></category>
+<category><pattern>SOY CAMIONERO</pattern><template><srai>work camionero</srai></template></category>
+<category><pattern>SOY CAMIONERA</pattern><template><srai>work camionera</srai></template></category>
+<category><pattern>SOY TRANSPORTISTA</pattern><template><srai>work transportista</srai></template></category>
+<category><pattern>SOY SASTRE</pattern><template><srai>work sastre</srai></template></category>
+<category><pattern>SOY COSTURERA</pattern><template><srai>work costurera</srai></template></category>
+<category><pattern>SOY PANADERA</pattern><template><srai>work panadera</srai></template></category>
+<category><pattern>SOY PANADERO</pattern><template><srai>work panadero</srai></template></category>
+<category><pattern>SOY ZAPATERO</pattern><template><srai>work zapatero</srai></template></category>
+<category><pattern>SOY ZAPATERA</pattern><template><srai>work zapatera</srai></template></category>
+<category><pattern>SOY PELUQUERO</pattern><template><srai>work peluquero</srai></template></category>
+<category><pattern>SOY PELUQUERA</pattern><template><srai>work peluquera</srai></template></category>
+<category><pattern>SOY ESTETICISTA</pattern><template><srai>work esteticista</srai></template></category>
+<category><pattern>SOY MILITAR</pattern><template><srai>work militar</srai></template></category>
+<category><pattern>SOY MINERO</pattern><template><srai>work minero</srai></template></category>
+<category><pattern>SOY MINERA</pattern><template><srai>work minera</srai></template></category>
+<category><pattern>SOY AMO DE CASA</pattern><template><srai>work amo de casa</srai></template></category>
+<category><pattern>SOY AMA DE CASA</pattern><template><srai>work ama de casa</srai></template></category>
+<category><pattern>SOY GANADERO</pattern><template><srai>work ganadero</srai></template></category>
+<category><pattern>SOY GANADERA</pattern><template><srai>work ganadera</srai></template></category>
+<category><pattern>SOY MARINERO</pattern><template><srai>work marinero</srai></template></category>
+<category><pattern>SOY MARINERA</pattern><template><srai>work marinera</srai></template></category>
+<category><pattern>SOY PESCADOR</pattern><template><srai>work pescador</srai></template></category>
+<category><pattern>SOY PESCADORA</pattern><template><srai>work pescadora</srai></template></category>
+<category><pattern>SOY CARTERO</pattern><template><srai>work cartero</srai></template></category>
+<category><pattern>SOY CARTERA</pattern><template><srai>work cartera</srai></template></category>
+<category><pattern>SOY CIRUJANO</pattern><template><srai>work cirujano</srai></template></category>
+<category><pattern>SOY CIRUJANA</pattern><template><srai>work cirujana</srai></template></category>
+<category><pattern>SOY MAQUILLADOR</pattern><template><srai>work maquillador</srai></template></category>
+<category><pattern>SOY MAQUILLADORA</pattern><template><srai>work maquilladora</srai></template></category>
+<category><pattern>SOY FOTOGRAFO</pattern><template><srai>work fotógrafo</srai></template></category>
+<category><pattern>SOY FOTOGRAFA</pattern><template><srai>work fotógrafa</srai></template></category>
+<category><pattern>SOY TENDERO</pattern><template><srai>work tendero</srai></template></category>
+<category><pattern>SOY TENDERA</pattern><template><srai>work tendera</srai></template></category>
+<category><pattern>SOY REPONEDOR</pattern><template><srai>work reponedor</srai></template></category>
+<category><pattern>SOY REPONEDORA</pattern><template><srai>work reponedora</srai></template></category>
+<category><pattern>SOY CAJERO</pattern><template><srai>work cajero</srai></template></category>
+<category><pattern>SOY CAJERA</pattern><template><srai>work cajera</srai></template></category>
+<category><pattern>SOY BANQUERO</pattern><template><srai>work banquero</srai></template></category>
+<category><pattern>SOY BANQUERA</pattern><template><srai>work banquera</srai></template></category>
+<category><pattern>SOY VIGILANTE JURADO</pattern><template><srai>work vigilante jurado</srai></template></category>
+<category><pattern>SOY OFICINISTA</pattern><template><srai>work oficinista</srai></template></category>
+<category><pattern>SOY SOLDADO</pattern><template><srai>work soldado</srai></template></category>
+<category><pattern>SOY BEDEL</pattern><template><srai>work bedel</srai></template></category>
+<category><pattern>SOY SOLDADOR</pattern><template><srai>work soldador</srai></template></category>
+<category><pattern>SOY SOLDADORA</pattern><template><srai>work soldadora</srai></template></category>
+<category><pattern>SOY ARMADOR</pattern><template><srai>work armador</srai></template></category>
+<category><pattern>SOY ARMADORA</pattern><template><srai>work armadora</srai></template></category>
+<category><pattern>SOY LIMPIADOR</pattern><template><srai>work limpiador</srai></template></category>
+<category><pattern>SOY LIMPIADORA</pattern><template><srai>work limpiadora</srai></template></category>
+<category><pattern>SOY JARDINERO</pattern><template><srai>work jardinero</srai></template></category>
+<category><pattern>SOY JARDINERA</pattern><template><srai>work jardinera</srai></template></category>
+<category><pattern>SOY BODEGUERO</pattern><template><srai>work bodeguero</srai></template></category>
+<category><pattern>SOY BODEGUERA</pattern><template><srai>work bodeguera</srai></template></category>
+<category><pattern>SOY ENOLOGO</pattern><template><srai>work enólogo</srai></template></category>
+<category><pattern>SOY ENOLOGA</pattern><template><srai>work enóloga</srai></template></category>
+<category><pattern>SOY REPARTIDOR</pattern><template><srai>work repartidor</srai></template></category>
+<category><pattern>SOY REPARTIDORA</pattern><template><srai>work repartidora</srai></template></category>
+<category><pattern>SOY PIZERO</pattern><template><srai>work pizero</srai></template></category>
+<category><pattern>SOY PIZERA</pattern><template><srai>work pizera</srai></template></category>
+<category><pattern>SOY ANTENISTA</pattern><template><srai>work antenista</srai></template></category>
+<category><pattern>SOY PINCHE</pattern><template><srai>work pinche</srai></template></category>
+<category><pattern>SOY LABRADOR</pattern><template><srai>work labrador</srai></template></category>
+<category><pattern>SOY LABRADORA</pattern><template><srai>work labradora</srai></template></category>
+<category><pattern>SOY MARISCADOR</pattern><template><srai>work mariscador</srai></template></category>
+<category><pattern>SOY MARISCADORA</pattern><template><srai>work mariscadora</srai></template></category>
+<category><pattern>SOY CARNICERO</pattern><template><srai>work carnicero</srai></template></category>
+<category><pattern>SOY CARNICERA</pattern><template><srai>work carnicera</srai></template></category>
+<category><pattern>SOY VERDULERO</pattern><template><srai>work verdulero</srai></template></category>
+<category><pattern>SOY VERDULERA</pattern><template><srai>work verdulera</srai></template></category>
+<category><pattern>SOY TELEFONISTA</pattern><template><srai>work telefonista</srai></template></category>
+<category><pattern>SOY RECEPCIONISTA</pattern><template><srai>work recepcionista</srai></template></category>
+<category><pattern>SOY TELEOPERADOR</pattern><template><srai>work teleoperador</srai></template></category>
+<category><pattern>SOY TELEOPERADORA</pattern><template><srai>work teleoperadora</srai></template></category>
+<category><pattern>SOY PRESENTADOR</pattern><template><srai>work presentador</srai></template></category>
+<category><pattern>SOY PRESENTADORA</pattern><template><srai>work presentadora</srai></template></category>
+<category><pattern>SOY PERIODISTA</pattern><template><srai>work periodista</srai></template></category>
+
+
+<category><pattern>SOY * PROFESOR</pattern><template><srai>work profesor</srai></template></category>
+<category><pattern>SOY * PROFESORA</pattern><template><srai>work profesora</srai></template></category>
+<category><pattern>SOY * MAESTRO</pattern><template><srai>work maestro</srai></template></category>
+<category><pattern>SOY * MAESTRA</pattern><template><srai>work maestra</srai></template></category>
+<category><pattern>SOY * DOCTOR</pattern><template><srai>work doctor</srai></template></category>
+<category><pattern>SOY * DOCTORA</pattern><template><srai>work doctora</srai></template></category>
+<category><pattern>SOY * FONTANERO</pattern><template><srai>work fontanero</srai></template></category>
+<category><pattern>SOY * FONTANERA</pattern><template><srai>work fontanera</srai></template></category>
+<category><pattern>SOY * ALBANIL</pattern><template><srai>work albañil</srai></template></category>
+<category><pattern>SOY * ARTISTA</pattern><template><srai>work artista</srai></template></category>
+<category><pattern>SOY * ESCRITOR</pattern><template><srai>work escritor</srai></template></category>
+<category><pattern>SOY * ESCRITORA</pattern><template><srai>work escritora</srai></template></category>
+<category><pattern>SOY * POETA</pattern><template><srai>work poeta</srai></template></category>
+<category><pattern>SOY * POETISA</pattern><template><srai>work poetisa</srai></template></category>
+<category><pattern>SOY * PINTOR</pattern><template><srai>work pintor</srai></template></category>
+<category><pattern>SOY * PINTORA</pattern><template><srai>work pintora</srai></template></category>
+<category><pattern>SOY * ELECTRICISTA</pattern><template><srai>work electricista</srai></template></category>
+<category><pattern>SOY * MUSICO</pattern><template><srai>work músico</srai></template></category>
+<category><pattern>SOY * FUNCIONARIO</pattern><template><srai>work funcionario</srai></template></category>
+<category><pattern>SOY * FUNCIONARIA</pattern><template><srai>work funcionaria</srai></template></category>
+<category><pattern>SOY * INGENIERO</pattern><template><srai>work ingeniero</srai></template></category> 
+<category><pattern>SOY * INGENIERA</pattern><template><srai>work ingeniera</srai></template></category>
+<category><pattern>SOY * ARQUITECTO</pattern><template><srai>work arquitecto</srai></template></category>
+<category><pattern>SOY * ARQUITECTA</pattern><template><srai>work arquitecta</srai></template></category>
+<category><pattern>SOY * AUTONOMO</pattern><template><srai>work autónomo</srai></template></category>
+<category><pattern>SOY * AUTONOMA</pattern><template><srai>work autónoma</srai></template></category>
+<category><pattern>SOY * CARPINTERO</pattern><template><srai>work carpintero</srai></template></category>
+<category><pattern>SOY * CARPINTERA</pattern><template><srai>work carpintera</srai></template></category>
+<category><pattern>SOY * ESTUDIANTE</pattern><template><srai>work estudiente</srai></template></category>
+<category><pattern>SOY * UNIVERSITARIO</pattern><template><srai>work universitario</srai></template></category>
+<category><pattern>SOY * UNIVERSITARIA</pattern><template><srai>work universitaria</srai></template></category>
+<category><pattern>SOY * MEDICO</pattern><template><srai>work médico</srai></template></category>
+<category><pattern>SOY * MEDICA</pattern><template><srai>work médica</srai></template></category>
+<category><pattern>SOY * ABOGADO</pattern><template><srai>work abogado</srai></template></category>
+<category><pattern>SOY * ABOGADA</pattern><template><srai>work abogada</srai></template></category>
+<category><pattern>SOY * JUEZ</pattern><template><srai>work juez</srai></template></category>
+<category><pattern>SOY * JUEZA</pattern><template><srai>work jueza</srai></template></category>
+<category><pattern>SOY * FISCAL</pattern><template><srai>work fiscal</srai></template></category>
+<category><pattern>SOY * CONSERJE</pattern><template><srai>work conserje</srai></template></category>
+<category><pattern>SOY * ACTOR</pattern><template><srai>work actor</srai></template></category>
+<category><pattern>SOY * ACTRIZ</pattern><template><srai>work actriz</srai></template></category>
+<category><pattern>SOY * CELADOR</pattern><template><srai>work celador</srai></template></category>
+<category><pattern>SOY * CELADORA</pattern><template><srai>work celadora</srai></template></category>
+<category><pattern>SOY * ENFERMERO</pattern><template><srai>work enfermero</srai></template></category>
+<category><pattern>SOY * ENFERMERA</pattern><template><srai>work enfermera</srai></template></category>
+<category><pattern>SOY * POLICIA</pattern><template><srai>work policía</srai></template></category>
+<category><pattern>SOY * BOMBERO</pattern><template><srai>work bombero</srai></template></category>
+<category><pattern>SOY * BOMBERA</pattern><template><srai>work bombera</srai></template></category>
+<category><pattern>SOY * CANTANTE</pattern><template><srai>work cantante</srai></template></category>
+<category><pattern>SOY * TORERO</pattern><template><srai>work torero</srai></template></category>
+<category><pattern>SOY * TORERA</pattern><template><srai>work torera</srai></template></category>
+<category><pattern>SOY * FISIOTERAPEUTA</pattern><template><srai>work fisioterapeuta</srai></template></category>
+<category><pattern>SOY * DEPORTISTA</pattern><template><srai>work deportista</srai></template></category>
+<category><pattern>SOY * CAMARERO</pattern><template><srai>work camarero</srai></template></category>
+<category><pattern>SOY * CAMARERA</pattern><template><srai>work camarera</srai></template></category>
+<category><pattern>SOY * COCINERO</pattern><template><srai>work cocinero</srai></template></category>
+<category><pattern>SOY * COCINERA</pattern><template><srai>work cocinera</srai></template></category>
+<category><pattern>SOY * DEPENDIENTE</pattern><template><srai>work depediente</srai></template></category>
+<category><pattern>SOY * DEPENDIENTA</pattern><template><srai>work dependienta</srai></template></category>
+<category><pattern>SOY * FRUTERO</pattern><template><srai>work frutero</srai></template></category>
+<category><pattern>SOY * FRUTERA</pattern><template><srai>work frutera</srai></template></category>
+<category><pattern>SOY * CAMPESINO</pattern><template><srai>work campesino</srai></template></category>
+<category><pattern>SOY * CAMPESINA</pattern><template><srai>work campesina</srai></template></category>
+<category><pattern>SOY * MECANICO</pattern><template><srai>work mecánico</srai></template></category>
+<category><pattern>SOY * MECANICA</pattern><template><srai>work mecánica</srai></template></category>
+<category><pattern>SOY * LIBRERO</pattern><template><srai>work librero</srai></template></category>
+<category><pattern>SOY * LIBRERA</pattern><template><srai>work librera</srai></template></category>
+<category><pattern>SOY * EMPRESARIO</pattern><template><srai>work empresario</srai></template></category>
+<category><pattern>SOY * EMPRESARIA</pattern><template><srai>work empresaria</srai></template></category>
+<category><pattern>SOY * TAXISTA</pattern><template><srai>work taxista</srai></template></category>
+<category><pattern>SOY * PIANISTA</pattern><template><srai>work pianista</srai></template></category>
+<category><pattern>SOY * CAMIONERO</pattern><template><srai>work camionero</srai></template></category>
+<category><pattern>SOY * CAMIONERA</pattern><template><srai>work camionera</srai></template></category>
+<category><pattern>SOY * TRANSPORTISTA</pattern><template><srai>work transportista</srai></template></category>
+<category><pattern>SOY * SASTRE</pattern><template><srai>work sastre</srai></template></category>
+<category><pattern>SOY * COSTURERA</pattern><template><srai>work costurera</srai></template></category>
+<category><pattern>SOY * PANADERA</pattern><template><srai>work panadera</srai></template></category>
+<category><pattern>SOY * PANADERO</pattern><template><srai>work panadero</srai></template></category>
+<category><pattern>SOY * ZAPATERO</pattern><template><srai>work zapatero</srai></template></category>
+<category><pattern>SOY * ZAPATERA</pattern><template><srai>work zapatera</srai></template></category>
+<category><pattern>SOY * PELUQUERO</pattern><template><srai>work peluquero</srai></template></category>
+<category><pattern>SOY * PELUQUERA</pattern><template><srai>work peluquera</srai></template></category>
+<category><pattern>SOY * ESTETICISTA</pattern><template><srai>work esteticista</srai></template></category>
+<category><pattern>SOY * MILITAR</pattern><template><srai>work militar</srai></template></category>
+<category><pattern>SOY * MINERO</pattern><template><srai>work minero</srai></template></category>
+<category><pattern>SOY * MINERA</pattern><template><srai>work minera</srai></template></category>
+<category><pattern>SOY * AMO DE CASA</pattern><template><srai>work amo de casa</srai></template></category>
+<category><pattern>SOY * AMA DE CASA</pattern><template><srai>work ama de casa</srai></template></category>
+<category><pattern>SOY * GANADERO</pattern><template><srai>work ganadero</srai></template></category>
+<category><pattern>SOY * GANADERA</pattern><template><srai>work ganadera</srai></template></category>
+<category><pattern>SOY * MARINERO</pattern><template><srai>work marinero</srai></template></category>
+<category><pattern>SOY * MARINERA</pattern><template><srai>work marinera</srai></template></category>
+<category><pattern>SOY * PESCADOR</pattern><template><srai>work pescador</srai></template></category>
+<category><pattern>SOY * PESCADORA</pattern><template><srai>work pescadora</srai></template></category>
+<category><pattern>SOY * CARTERO</pattern><template><srai>work cartero</srai></template></category>
+<category><pattern>SOY * CARTERA</pattern><template><srai>work cartera</srai></template></category>
+<category><pattern>SOY * CIRUJANO</pattern><template><srai>work cirujano</srai></template></category>
+<category><pattern>SOY * CIRUJANA</pattern><template><srai>work cirujana</srai></template></category>
+<category><pattern>SOY * MAQUILLADOR</pattern><template><srai>work maquillador</srai></template></category>
+<category><pattern>SOY * MAQUILLADORA</pattern><template><srai>work maquilladora</srai></template></category>
+<category><pattern>SOY * FOTOGRAFO</pattern><template><srai>work fotógrafo</srai></template></category>
+<category><pattern>SOY * FOTOGRAFA</pattern><template><srai>work fotógrafa</srai></template></category>
+<category><pattern>SOY * TENDERO</pattern><template><srai>work tendero</srai></template></category>
+<category><pattern>SOY * TENDERA</pattern><template><srai>work tendera</srai></template></category>
+<category><pattern>SOY * REPONEDOR</pattern><template><srai>work reponedor</srai></template></category>
+<category><pattern>SOY * REPONEDORA</pattern><template><srai>work reponedora</srai></template></category>
+<category><pattern>SOY * CAJERO</pattern><template><srai>work cajero</srai></template></category>
+<category><pattern>SOY * CAJERA</pattern><template><srai>work cajera</srai></template></category>
+<category><pattern>SOY * BANQUERO</pattern><template><srai>work banquero</srai></template></category>
+<category><pattern>SOY * BANQUERA</pattern><template><srai>work banquera</srai></template></category>
+<category><pattern>SOY * VIGILANTE JURADO</pattern><template><srai>work vigilante jurado</srai></template></category>
+<category><pattern>SOY * OFICINISTA</pattern><template><srai>work oficinista</srai></template></category>
+<category><pattern>SOY * SOLDADO</pattern><template><srai>work soldado</srai></template></category>
+<category><pattern>SOY * BEDEL</pattern><template><srai>work bedel</srai></template></category>
+<category><pattern>SOY * SOLDADOR</pattern><template><srai>work soldador</srai></template></category>
+<category><pattern>SOY * SOLDADORA</pattern><template><srai>work soldadora</srai></template></category>
+<category><pattern>SOY * ARMADOR</pattern><template><srai>work armador</srai></template></category>
+<category><pattern>SOY * ARMADORA</pattern><template><srai>work armadora</srai></template></category>
+<category><pattern>SOY * LIMPIADOR</pattern><template><srai>work limpiador</srai></template></category>
+<category><pattern>SOY * LIMPIADORA</pattern><template><srai>work limpiadora</srai></template></category>
+<category><pattern>SOY * JARDINERO</pattern><template><srai>work jardinero</srai></template></category>
+<category><pattern>SOY * JARDINERA</pattern><template><srai>work jardinera</srai></template></category>
+<category><pattern>SOY * BODEGUERO</pattern><template><srai>work bodeguero</srai></template></category>
+<category><pattern>SOY * BODEGUERA</pattern><template><srai>work bodeguera</srai></template></category>
+<category><pattern>SOY * ENOLOGO</pattern><template><srai>work enólogo</srai></template></category>
+<category><pattern>SOY * ENOLOGA</pattern><template><srai>work enóloga</srai></template></category>
+<category><pattern>SOY * REPARTIDOR</pattern><template><srai>work repartidor</srai></template></category>
+<category><pattern>SOY * REPARTIDORA</pattern><template><srai>work repartidora</srai></template></category>
+<category><pattern>SOY * PIZERO</pattern><template><srai>work pizero</srai></template></category>
+<category><pattern>SOY * PIZERA</pattern><template><srai>work pizera</srai></template></category>
+<category><pattern>SOY * ANTENISTA</pattern><template><srai>work antenista</srai></template></category>
+<category><pattern>SOY * PINCHE</pattern><template><srai>work pinche</srai></template></category>
+<category><pattern>SOY * LABRADOR</pattern><template><srai>work labrador</srai></template></category>
+<category><pattern>SOY * LABRADORA</pattern><template><srai>work labradora</srai></template></category>
+<category><pattern>SOY * MARISCADOR</pattern><template><srai>work mariscador</srai></template></category>
+<category><pattern>SOY * MARISCADORA</pattern><template><srai>work mariscadora</srai></template></category>
+<category><pattern>SOY * CARNICERO</pattern><template><srai>work carnicero</srai></template></category>
+<category><pattern>SOY * CARNICERA</pattern><template><srai>work carnicera</srai></template></category>
+<category><pattern>SOY * VERDULERO</pattern><template><srai>work verdulero</srai></template></category>
+<category><pattern>SOY * VERDULERA</pattern><template><srai>work verdulera</srai></template></category>
+<category><pattern>SOY * TELEFONISTA</pattern><template><srai>work telefonista</srai></template></category>
+<category><pattern>SOY * RECEPCIONISTA</pattern><template><srai>work recepcionista</srai></template></category>
+<category><pattern>SOY * TELEOPERADOR</pattern><template><srai>work teleoperador</srai></template></category>
+<category><pattern>SOY * TELEOPERADORA</pattern><template><srai>work teleoperadora</srai></template></category>
+<category><pattern>SOY * PRESENTADOR</pattern><template><srai>work presentador</srai></template></category>
+<category><pattern>SOY * PRESENTADORA</pattern><template><srai>work presentadora</srai></template></category>
+<category><pattern>SOY * PERIODISTA</pattern><template><srai>work periodista</srai></template></category>
+
+<category><pattern>SOY PROFESOR *</pattern><template><srai>work profesor</srai></template></category>
+<category><pattern>SOY PROFESORA *</pattern><template><srai>work profesora</srai></template></category>
+<category><pattern>SOY MAESTRO *</pattern><template><srai>work maestro</srai></template></category>
+<category><pattern>SOY MAESTRA *</pattern><template><srai>work maestra</srai></template></category>
+<category><pattern>SOY DOCTOR *</pattern><template><srai>work doctor</srai></template></category>
+<category><pattern>SOY DOCTORA *</pattern><template><srai>work doctora</srai></template></category>
+<category><pattern>SOY FONTANERO *</pattern><template><srai>work fontanero</srai></template></category>
+<category><pattern>SOY FONTANERA *</pattern><template><srai>work fontanera</srai></template></category>
+<category><pattern>SOY ALBANIL *</pattern><template><srai>work albañil</srai></template></category>
+<category><pattern>SOY ARTISTA *</pattern><template><srai>work artista</srai></template></category>
+<category><pattern>SOY ESCRITOR *</pattern><template><srai>work escritor</srai></template></category>
+<category><pattern>SOY ESCRITORA *</pattern><template><srai>work escritora</srai></template></category>
+<category><pattern>SOY POETA *</pattern><template><srai>work poeta</srai></template></category>
+<category><pattern>SOY POETISA *</pattern><template><srai>work poetisa</srai></template></category>
+<category><pattern>SOY PINTOR *</pattern><template><srai>work pintor</srai></template></category>
+<category><pattern>SOY PINTORA *</pattern><template><srai>work pintora</srai></template></category>
+<category><pattern>SOY ELECTRICISTA *</pattern><template><srai>work electricista</srai></template></category>
+<category><pattern>SOY MUSICO *</pattern><template><srai>work músico</srai></template></category>
+<category><pattern>SOY FUNCIONARIO *</pattern><template><srai>work funcionario</srai></template></category>
+<category><pattern>SOY FUNCIONARIA *</pattern><template><srai>work funcionaria</srai></template></category>
+<category><pattern>SOY INGENIERO *</pattern><template><srai>work ingeniero</srai></template></category> 
+<category><pattern>SOY INGENIERA *</pattern><template><srai>work ingeniera</srai></template></category>
+<category><pattern>SOY ARQUITECTO *</pattern><template><srai>work arquitecto</srai></template></category>
+<category><pattern>SOY ARQUITECTA *</pattern><template><srai>work arquitecta</srai></template></category>
+<category><pattern>SOY AUTONOMO *</pattern><template><srai>work autónomo</srai></template></category>
+<category><pattern>SOY AUTONOMA *</pattern><template><srai>work autónoma</srai></template></category>
+<category><pattern>SOY CARPINTERO *</pattern><template><srai>work carpintero</srai></template></category>
+<category><pattern>SOY CARPINTERA *</pattern><template><srai>work carpintera</srai></template></category>
+<category><pattern>SOY ESTUDIANTE *</pattern><template><srai>work estudiente</srai></template></category>
+<category><pattern>SOY UNIVERSITARIO *</pattern><template><srai>work universitario</srai></template></category>
+<category><pattern>SOY UNIVERSITARIA *</pattern><template><srai>work universitaria</srai></template></category>
+<category><pattern>SOY MEDICO *</pattern><template><srai>work médico</srai></template></category>
+<category><pattern>SOY MEDICA *</pattern><template><srai>work médica</srai></template></category>
+<category><pattern>SOY ABOGADO *</pattern><template><srai>work abogado</srai></template></category>
+<category><pattern>SOY ABOGADA *</pattern><template><srai>work abogada</srai></template></category>
+<category><pattern>SOY JUEZ *</pattern><template><srai>work juez</srai></template></category>
+<category><pattern>SOY JUEZA *</pattern><template><srai>work jueza</srai></template></category>
+<category><pattern>SOY FISCAL *</pattern><template><srai>work fiscal</srai></template></category>
+<category><pattern>SOY CONSERJE *</pattern><template><srai>work conserje</srai></template></category>
+<category><pattern>SOY ACTOR *</pattern><template><srai>work actor</srai></template></category>
+<category><pattern>SOY ACTRIZ *</pattern><template><srai>work actriz</srai></template></category>
+<category><pattern>SOY CELADOR *</pattern><template><srai>work celador</srai></template></category>
+<category><pattern>SOY CELADORA *</pattern><template><srai>work celadora</srai></template></category>
+<category><pattern>SOY ENFERMERO *</pattern><template><srai>work enfermero</srai></template></category>
+<category><pattern>SOY ENFERMERA *</pattern><template><srai>work enfermera</srai></template></category>
+<category><pattern>SOY POLICIA *</pattern><template><srai>work policía</srai></template></category>
+<category><pattern>SOY BOMBERO *</pattern><template><srai>work bombero</srai></template></category>
+<category><pattern>SOY BOMBERA *</pattern><template><srai>work bombera</srai></template></category>
+<category><pattern>SOY CANTANTE *</pattern><template><srai>work cantante</srai></template></category>
+<category><pattern>SOY TORERO *</pattern><template><srai>work torero</srai></template></category>
+<category><pattern>SOY TORERA *</pattern><template><srai>work torera</srai></template></category>
+<category><pattern>SOY FISIOTERAPEUTA *</pattern><template><srai>work fisioterapeuta</srai></template></category>
+<category><pattern>SOY DEPORTISTA *</pattern><template><srai>work deportista</srai></template></category>
+<category><pattern>SOY CAMARERO *</pattern><template><srai>work camarero</srai></template></category>
+<category><pattern>SOY CAMARERA *</pattern><template><srai>work camarera</srai></template></category>
+<category><pattern>SOY COCINERO *</pattern><template><srai>work cocinero</srai></template></category>
+<category><pattern>SOY COCINERA *</pattern><template><srai>work cocinera</srai></template></category>
+<category><pattern>SOY DEPENDIENTE *</pattern><template><srai>work depediente</srai></template></category>
+<category><pattern>SOY DEPENDIENTA *</pattern><template><srai>work dependienta</srai></template></category>
+<category><pattern>SOY FRUTERO *</pattern><template><srai>work frutero</srai></template></category>
+<category><pattern>SOY FRUTERA *</pattern><template><srai>work frutera</srai></template></category>
+<category><pattern>SOY CAMPESINO *</pattern><template><srai>work campesino</srai></template></category>
+<category><pattern>SOY CAMPESINA *</pattern><template><srai>work campesina</srai></template></category>
+<category><pattern>SOY MECANICO *</pattern><template><srai>work mecánico</srai></template></category>
+<category><pattern>SOY MECANICA *</pattern><template><srai>work mecánica</srai></template></category>
+<category><pattern>SOY LIBRERO *</pattern><template><srai>work librero</srai></template></category>
+<category><pattern>SOY LIBRERA *</pattern><template><srai>work librera</srai></template></category>
+<category><pattern>SOY EMPRESARIO *</pattern><template><srai>work empresario</srai></template></category>
+<category><pattern>SOY EMPRESARIA *</pattern><template><srai>work empresaria</srai></template></category>
+<category><pattern>SOY TAXISTA *</pattern><template><srai>work taxista</srai></template></category>
+<category><pattern>SOY PIANISTA *</pattern><template><srai>work pianista</srai></template></category>
+<category><pattern>SOY CAMIONERO *</pattern><template><srai>work camionero</srai></template></category>
+<category><pattern>SOY CAMIONERA *</pattern><template><srai>work camionera</srai></template></category>
+<category><pattern>SOY TRANSPORTISTA *</pattern><template><srai>work transportista</srai></template></category>
+<category><pattern>SOY SASTRE *</pattern><template><srai>work sastre</srai></template></category>
+<category><pattern>SOY COSTURERA *</pattern><template><srai>work costurera</srai></template></category>
+<category><pattern>SOY PANADERA *</pattern><template><srai>work panadera</srai></template></category>
+<category><pattern>SOY PANADERO *</pattern><template><srai>work panadero</srai></template></category>
+<category><pattern>SOY ZAPATERO *</pattern><template><srai>work zapatero</srai></template></category>
+<category><pattern>SOY ZAPATERA *</pattern><template><srai>work zapatera</srai></template></category>
+<category><pattern>SOY PELUQUERO *</pattern><template><srai>work peluquero</srai></template></category>
+<category><pattern>SOY PELUQUERA *</pattern><template><srai>work peluquera</srai></template></category>
+<category><pattern>SOY ESTETICISTA *</pattern><template><srai>work esteticista</srai></template></category>
+<category><pattern>SOY MILITAR *</pattern><template><srai>work militar</srai></template></category>
+<category><pattern>SOY MINERO *</pattern><template><srai>work minero</srai></template></category>
+<category><pattern>SOY MINERA *</pattern><template><srai>work minera</srai></template></category>
+<category><pattern>SOY AMO DE CASA *</pattern><template><srai>work amo de casa</srai></template></category>
+<category><pattern>SOY AMA DE CASA *</pattern><template><srai>work ama de casa</srai></template></category>
+<category><pattern>SOY GANADERO *</pattern><template><srai>work ganadero</srai></template></category>
+<category><pattern>SOY GANADERA *</pattern><template><srai>work ganadera</srai></template></category>
+<category><pattern>SOY MARINERO *</pattern><template><srai>work marinero</srai></template></category>
+<category><pattern>SOY MARINERA *</pattern><template><srai>work marinera</srai></template></category>
+<category><pattern>SOY PESCADOR *</pattern><template><srai>work pescador</srai></template></category>
+<category><pattern>SOY PESCADORA *</pattern><template><srai>work pescadora</srai></template></category>
+<category><pattern>SOY CARTERO *</pattern><template><srai>work cartero</srai></template></category>
+<category><pattern>SOY CARTERA *</pattern><template><srai>work cartera</srai></template></category>
+<category><pattern>SOY CIRUJANO *</pattern><template><srai>work cirujano</srai></template></category>
+<category><pattern>SOY CIRUJANA *</pattern><template><srai>work cirujana</srai></template></category>
+<category><pattern>SOY MAQUILLADOR *</pattern><template><srai>work maquillador</srai></template></category>
+<category><pattern>SOY MAQUILLADORA *</pattern><template><srai>work maquilladora</srai></template></category>
+<category><pattern>SOY FOTOGRAFO *</pattern><template><srai>work fotógrafo</srai></template></category>
+<category><pattern>SOY FOTOGRAFA *</pattern><template><srai>work fotógrafa</srai></template></category>
+<category><pattern>SOY TENDERO *</pattern><template><srai>work tendero</srai></template></category>
+<category><pattern>SOY TENDERA *</pattern><template><srai>work tendera</srai></template></category>
+<category><pattern>SOY REPONEDOR *</pattern><template><srai>work reponedor</srai></template></category>
+<category><pattern>SOY REPONEDORA *</pattern><template><srai>work reponedora</srai></template></category>
+<category><pattern>SOY CAJERO *</pattern><template><srai>work cajero</srai></template></category>
+<category><pattern>SOY CAJERA *</pattern><template><srai>work cajera</srai></template></category>
+<category><pattern>SOY BANQUERO *</pattern><template><srai>work banquero</srai></template></category>
+<category><pattern>SOY BANQUERA *</pattern><template><srai>work banquera</srai></template></category>
+<category><pattern>SOY VIGILANTE JURADO *</pattern><template><srai>work vigilante jurado</srai></template></category>
+<category><pattern>SOY OFICINISTA *</pattern><template><srai>work oficinista</srai></template></category>
+<category><pattern>SOY SOLDADO *</pattern><template><srai>work soldado</srai></template></category>
+<category><pattern>SOY BEDEL *</pattern><template><srai>work bedel</srai></template></category>
+<category><pattern>SOY SOLDADOR *</pattern><template><srai>work soldador</srai></template></category>
+<category><pattern>SOY SOLDADORA *</pattern><template><srai>work soldadora</srai></template></category>
+<category><pattern>SOY ARMADOR *</pattern><template><srai>work armador</srai></template></category>
+<category><pattern>SOY ARMADORA *</pattern><template><srai>work armadora</srai></template></category>
+<category><pattern>SOY LIMPIADOR *</pattern><template><srai>work limpiador</srai></template></category>
+<category><pattern>SOY LIMPIADORA *</pattern><template><srai>work limpiadora</srai></template></category>
+<category><pattern>SOY JARDINERO *</pattern><template><srai>work jardinero</srai></template></category>
+<category><pattern>SOY JARDINERA *</pattern><template><srai>work jardinera</srai></template></category>
+<category><pattern>SOY BODEGUERO *</pattern><template><srai>work bodeguero</srai></template></category>
+<category><pattern>SOY BODEGUERA *</pattern><template><srai>work bodeguera</srai></template></category>
+<category><pattern>SOY ENOLOGO *</pattern><template><srai>work enólogo</srai></template></category>
+<category><pattern>SOY ENOLOGA *</pattern><template><srai>work enóloga</srai></template></category>
+<category><pattern>SOY REPARTIDOR *</pattern><template><srai>work repartidor</srai></template></category>
+<category><pattern>SOY REPARTIDORA *</pattern><template><srai>work repartidora</srai></template></category>
+<category><pattern>SOY PIZERO *</pattern><template><srai>work pizero</srai></template></category>
+<category><pattern>SOY PIZERA *</pattern><template><srai>work pizera</srai></template></category>
+<category><pattern>SOY ANTENISTA *</pattern><template><srai>work antenista</srai></template></category>
+<category><pattern>SOY PINCHE *</pattern><template><srai>work pinche</srai></template></category>
+<category><pattern>SOY LABRADOR *</pattern><template><srai>work labrador</srai></template></category>
+<category><pattern>SOY LABRADORA *</pattern><template><srai>work labradora</srai></template></category>
+<category><pattern>SOY MARISCADOR *</pattern><template><srai>work mariscador</srai></template></category>
+<category><pattern>SOY MARISCADORA *</pattern><template><srai>work mariscadora</srai></template></category>
+<category><pattern>SOY CARNICERO *</pattern><template><srai>work carnicero</srai></template></category>
+<category><pattern>SOY CARNICERA *</pattern><template><srai>work carnicera</srai></template></category>
+<category><pattern>SOY VERDULERO *</pattern><template><srai>work verdulero</srai></template></category>
+<category><pattern>SOY VERDULERA *</pattern><template><srai>work verdulera</srai></template></category>
+<category><pattern>SOY TELEFONISTA *</pattern><template><srai>work telefonista</srai></template></category>
+<category><pattern>SOY RECEPCIONISTA *</pattern><template><srai>work recepcionista</srai></template></category>
+<category><pattern>SOY TELEOPERADOR *</pattern><template><srai>work teleoperador</srai></template></category>
+<category><pattern>SOY TELEOPERADORA *</pattern><template><srai>work teleoperadora</srai></template></category>
+<category><pattern>SOY PRESENTADOR *</pattern><template><srai>work presentador</srai></template></category>
+<category><pattern>SOY PRESENTADORA *</pattern><template><srai>work presentadora</srai></template></category>
+<category><pattern>SOY PERIODISTA *</pattern><template><srai>work periodista</srai></template></category>
+
+<category><pattern>SOY * PROFESOR *</pattern><template><srai>work profesor</srai></template></category>
+<category><pattern>SOY * PROFESORA *</pattern><template><srai>work profesora</srai></template></category>
+<category><pattern>SOY * MAESTRO *</pattern><template><srai>work maestro</srai></template></category>
+<category><pattern>SOY * MAESTRA *</pattern><template><srai>work maestra</srai></template></category>
+<category><pattern>SOY * DOCTOR *</pattern><template><srai>work doctor</srai></template></category>
+<category><pattern>SOY * DOCTORA *</pattern><template><srai>work doctora</srai></template></category>
+<category><pattern>SOY * FONTANERO *</pattern><template><srai>work fontanero</srai></template></category>
+<category><pattern>SOY * FONTANERA *</pattern><template><srai>work fontanera</srai></template></category>
+<category><pattern>SOY * ALBANIL *</pattern><template><srai>work albañil</srai></template></category>
+<category><pattern>SOY * ARTISTA *</pattern><template><srai>work artista</srai></template></category>
+<category><pattern>SOY * ESCRITOR *</pattern><template><srai>work escritor</srai></template></category>
+<category><pattern>SOY * ESCRITORA *</pattern><template><srai>work escritora</srai></template></category>
+<category><pattern>SOY * POETA *</pattern><template><srai>work poeta</srai></template></category>
+<category><pattern>SOY * POETISA *</pattern><template><srai>work poetisa</srai></template></category>
+<category><pattern>SOY * PINTOR *</pattern><template><srai>work pintor</srai></template></category>
+<category><pattern>SOY * PINTORA *</pattern><template><srai>work pintora</srai></template></category>
+<category><pattern>SOY * ELECTRICISTA *</pattern><template><srai>work electricista</srai></template></category>
+<category><pattern>SOY * MUSICO *</pattern><template><srai>work músico</srai></template></category>
+<category><pattern>SOY * FUNCIONARIO *</pattern><template><srai>work funcionario</srai></template></category>
+<category><pattern>SOY * FUNCIONARIA *</pattern><template><srai>work funcionaria</srai></template></category>
+<category><pattern>SOY * INGENIERO *</pattern><template><srai>work ingeniero</srai></template></category> 
+<category><pattern>SOY * INGENIERA *</pattern><template><srai>work ingeniera</srai></template></category>
+<category><pattern>SOY * ARQUITECTO *</pattern><template><srai>work arquitecto</srai></template></category>
+<category><pattern>SOY * ARQUITECTA *</pattern><template><srai>work arquitecta</srai></template></category>
+<category><pattern>SOY * AUTONOMO *</pattern><template><srai>work autónomo</srai></template></category>
+<category><pattern>SOY * AUTONOMA *</pattern><template><srai>work autónoma</srai></template></category>
+<category><pattern>SOY * CARPINTERO *</pattern><template><srai>work carpintero</srai></template></category>
+<category><pattern>SOY * CARPINTERA *</pattern><template><srai>work carpintera</srai></template></category>
+<category><pattern>SOY * ESTUDIANTE *</pattern><template><srai>work estudiente</srai></template></category>
+<category><pattern>SOY * UNIVERSITARIO *</pattern><template><srai>work universitario</srai></template></category>
+<category><pattern>SOY * UNIVERSITARIA *</pattern><template><srai>work universitaria</srai></template></category>
+<category><pattern>SOY * MEDICO *</pattern><template><srai>work médico</srai></template></category>
+<category><pattern>SOY * MEDICA *</pattern><template><srai>work médica</srai></template></category>
+<category><pattern>SOY * ABOGADO *</pattern><template><srai>work abogado</srai></template></category>
+<category><pattern>SOY * ABOGADA *</pattern><template><srai>work abogada</srai></template></category>
+<category><pattern>SOY * JUEZ *</pattern><template><srai>work juez</srai></template></category>
+<category><pattern>SOY * JUEZA *</pattern><template><srai>work jueza</srai></template></category>
+<category><pattern>SOY * FISCAL *</pattern><template><srai>work fiscal</srai></template></category>
+<category><pattern>SOY * CONSERJE *</pattern><template><srai>work conserje</srai></template></category>
+<category><pattern>SOY * ACTOR *</pattern><template><srai>work actor</srai></template></category>
+<category><pattern>SOY * ACTRIZ *</pattern><template><srai>work actriz</srai></template></category>
+<category><pattern>SOY * CELADOR *</pattern><template><srai>work celador</srai></template></category>
+<category><pattern>SOY * CELADORA *</pattern><template><srai>work celadora</srai></template></category>
+<category><pattern>SOY * ENFERMERO *</pattern><template><srai>work enfermero</srai></template></category>
+<category><pattern>SOY * ENFERMERA *</pattern><template><srai>work enfermera</srai></template></category>
+<category><pattern>SOY * POLICIA *</pattern><template><srai>work policía</srai></template></category>
+<category><pattern>SOY * BOMBERO *</pattern><template><srai>work bombero</srai></template></category>
+<category><pattern>SOY * BOMBERA *</pattern><template><srai>work bombera</srai></template></category>
+<category><pattern>SOY * CANTANTE *</pattern><template><srai>work cantante</srai></template></category>
+<category><pattern>SOY * TORERO *</pattern><template><srai>work torero</srai></template></category>
+<category><pattern>SOY * TORERA *</pattern><template><srai>work torera</srai></template></category>
+<category><pattern>SOY * FISIOTERAPEUTA *</pattern><template><srai>work fisioterapeuta</srai></template></category>
+<category><pattern>SOY * DEPORTISTA *</pattern><template><srai>work deportista</srai></template></category>
+<category><pattern>SOY * CAMARERO *</pattern><template><srai>work camarero</srai></template></category>
+<category><pattern>SOY * CAMARERA *</pattern><template><srai>work camarera</srai></template></category>
+<category><pattern>SOY * COCINERO *</pattern><template><srai>work cocinero</srai></template></category>
+<category><pattern>SOY * COCINERA *</pattern><template><srai>work cocinera</srai></template></category>
+<category><pattern>SOY * DEPENDIENTE *</pattern><template><srai>work depediente</srai></template></category>
+<category><pattern>SOY * DEPENDIENTA *</pattern><template><srai>work dependienta</srai></template></category>
+<category><pattern>SOY * FRUTERO *</pattern><template><srai>work frutero</srai></template></category>
+<category><pattern>SOY * FRUTERA *</pattern><template><srai>work frutera</srai></template></category>
+<category><pattern>SOY * CAMPESINO *</pattern><template><srai>work campesino</srai></template></category>
+<category><pattern>SOY * CAMPESINA *</pattern><template><srai>work campesina</srai></template></category>
+<category><pattern>SOY * MECANICO *</pattern><template><srai>work mecánico</srai></template></category>
+<category><pattern>SOY * MECANICA *</pattern><template><srai>work mecánica</srai></template></category>
+<category><pattern>SOY * LIBRERO *</pattern><template><srai>work librero</srai></template></category>
+<category><pattern>SOY * LIBRERA *</pattern><template><srai>work librera</srai></template></category>
+<category><pattern>SOY * EMPRESARIO *</pattern><template><srai>work empresario</srai></template></category>
+<category><pattern>SOY * EMPRESARIA *</pattern><template><srai>work empresaria</srai></template></category>
+<category><pattern>SOY * TAXISTA *</pattern><template><srai>work taxista</srai></template></category>
+<category><pattern>SOY * PIANISTA *</pattern><template><srai>work pianista</srai></template></category>
+<category><pattern>SOY * CAMIONERO *</pattern><template><srai>work camionero</srai></template></category>
+<category><pattern>SOY * CAMIONERA *</pattern><template><srai>work camionera</srai></template></category>
+<category><pattern>SOY * TRANSPORTISTA *</pattern><template><srai>work transportista</srai></template></category>
+<category><pattern>SOY * SASTRE *</pattern><template><srai>work sastre</srai></template></category>
+<category><pattern>SOY * COSTURERA *</pattern><template><srai>work costurera</srai></template></category>
+<category><pattern>SOY * PANADERA *</pattern><template><srai>work panadera</srai></template></category>
+<category><pattern>SOY * PANADERO *</pattern><template><srai>work panadero</srai></template></category>
+<category><pattern>SOY * ZAPATERO *</pattern><template><srai>work zapatero</srai></template></category>
+<category><pattern>SOY * ZAPATERA *</pattern><template><srai>work zapatera</srai></template></category>
+<category><pattern>SOY * PELUQUERO *</pattern><template><srai>work peluquero</srai></template></category>
+<category><pattern>SOY * PELUQUERA *</pattern><template><srai>work peluquera</srai></template></category>
+<category><pattern>SOY * ESTETICISTA *</pattern><template><srai>work esteticista</srai></template></category>
+<category><pattern>SOY * MILITAR *</pattern><template><srai>work militar</srai></template></category>
+<category><pattern>SOY * MINERO *</pattern><template><srai>work minero</srai></template></category>
+<category><pattern>SOY * MINERA *</pattern><template><srai>work minera</srai></template></category>
+<category><pattern>SOY * AMO DE CASA *</pattern><template><srai>work amo de casa</srai></template></category>
+<category><pattern>SOY * AMA DE CASA *</pattern><template><srai>work ama de casa</srai></template></category>
+<category><pattern>SOY * GANADERO *</pattern><template><srai>work ganadero</srai></template></category>
+<category><pattern>SOY * GANADERA *</pattern><template><srai>work ganadera</srai></template></category>
+<category><pattern>SOY * MARINERO *</pattern><template><srai>work marinero</srai></template></category>
+<category><pattern>SOY * MARINERA *</pattern><template><srai>work marinera</srai></template></category>
+<category><pattern>SOY * PESCADOR *</pattern><template><srai>work pescador</srai></template></category>
+<category><pattern>SOY * PESCADORA *</pattern><template><srai>work pescadora</srai></template></category>
+<category><pattern>SOY * CARTERO *</pattern><template><srai>work cartero</srai></template></category>
+<category><pattern>SOY * CARTERA *</pattern><template><srai>work cartera</srai></template></category>
+<category><pattern>SOY * CIRUJANO *</pattern><template><srai>work cirujano</srai></template></category>
+<category><pattern>SOY * CIRUJANA *</pattern><template><srai>work cirujana</srai></template></category>
+<category><pattern>SOY * MAQUILLADOR *</pattern><template><srai>work maquillador</srai></template></category>
+<category><pattern>SOY * MAQUILLADORA *</pattern><template><srai>work maquilladora</srai></template></category>
+<category><pattern>SOY * FOTOGRAFO *</pattern><template><srai>work fotógrafo</srai></template></category>
+<category><pattern>SOY * FOTOGRAFA *</pattern><template><srai>work fotógrafa</srai></template></category>
+<category><pattern>SOY * TENDERO *</pattern><template><srai>work tendero</srai></template></category>
+<category><pattern>SOY * TENDERA *</pattern><template><srai>work tendera</srai></template></category>
+<category><pattern>SOY * REPONEDOR *</pattern><template><srai>work reponedor</srai></template></category>
+<category><pattern>SOY * REPONEDORA *</pattern><template><srai>work reponedora</srai></template></category>
+<category><pattern>SOY * CAJERO *</pattern><template><srai>work cajero</srai></template></category>
+<category><pattern>SOY * CAJERA *</pattern><template><srai>work cajera</srai></template></category>
+<category><pattern>SOY * BANQUERO *</pattern><template><srai>work banquero</srai></template></category>
+<category><pattern>SOY * BANQUERA *</pattern><template><srai>work banquera</srai></template></category>
+<category><pattern>SOY * VIGILANTE JURADO *</pattern><template><srai>work vigilante jurado</srai></template></category>
+<category><pattern>SOY * OFICINISTA *</pattern><template><srai>work oficinista</srai></template></category>
+<category><pattern>SOY * SOLDADO *</pattern><template><srai>work soldado</srai></template></category>
+<category><pattern>SOY * BEDEL *</pattern><template><srai>work bedel</srai></template></category>
+<category><pattern>SOY * SOLDADOR *</pattern><template><srai>work soldador</srai></template></category>
+<category><pattern>SOY * SOLDADORA *</pattern><template><srai>work soldadora</srai></template></category>
+<category><pattern>SOY * ARMADOR *</pattern><template><srai>work armador</srai></template></category>
+<category><pattern>SOY * ARMADORA *</pattern><template><srai>work armadora</srai></template></category>
+<category><pattern>SOY * LIMPIADOR *</pattern><template><srai>work limpiador</srai></template></category>
+<category><pattern>SOY * LIMPIADORA *</pattern><template><srai>work limpiadora</srai></template></category>
+<category><pattern>SOY * JARDINERO *</pattern><template><srai>work jardinero</srai></template></category>
+<category><pattern>SOY * JARDINERA *</pattern><template><srai>work jardinera</srai></template></category>
+<category><pattern>SOY * BODEGUERO *</pattern><template><srai>work bodeguero</srai></template></category>
+<category><pattern>SOY * BODEGUERA *</pattern><template><srai>work bodeguera</srai></template></category>
+<category><pattern>SOY * ENOLOGO *</pattern><template><srai>work enólogo</srai></template></category>
+<category><pattern>SOY * ENOLOGA *</pattern><template><srai>work enóloga</srai></template></category>
+<category><pattern>SOY * REPARTIDOR *</pattern><template><srai>work repartidor</srai></template></category>
+<category><pattern>SOY * REPARTIDORA *</pattern><template><srai>work repartidora</srai></template></category>
+<category><pattern>SOY * PIZERO *</pattern><template><srai>work pizero</srai></template></category>
+<category><pattern>SOY * PIZERA *</pattern><template><srai>work pizera</srai></template></category>
+<category><pattern>SOY * ANTENISTA *</pattern><template><srai>work antenista</srai></template></category>
+<category><pattern>SOY * PINCHE *</pattern><template><srai>work pinche</srai></template></category>
+<category><pattern>SOY * LABRADOR *</pattern><template><srai>work labrador</srai></template></category>
+<category><pattern>SOY * LABRADORA *</pattern><template><srai>work labradora</srai></template></category>
+<category><pattern>SOY * MARISCADOR *</pattern><template><srai>work mariscador</srai></template></category>
+<category><pattern>SOY * MARISCADORA *</pattern><template><srai>work mariscadora</srai></template></category>
+<category><pattern>SOY * CARNICERO *</pattern><template><srai>work carnicero</srai></template></category>
+<category><pattern>SOY * CARNICERA *</pattern><template><srai>work carnicera</srai></template></category>
+<category><pattern>SOY * VERDULERO *</pattern><template><srai>work verdulero</srai></template></category>
+<category><pattern>SOY * VERDULERA *</pattern><template><srai>work verdulera</srai></template></category>
+<category><pattern>SOY * TELEFONISTA *</pattern><template><srai>work telefonista</srai></template></category>
+<category><pattern>SOY * RECEPCIONISTA *</pattern><template><srai>work recepcionista</srai></template></category>
+<category><pattern>SOY * TELEOPERADOR *</pattern><template><srai>work teleoperador</srai></template></category>
+<category><pattern>SOY * TELEOPERADORA *</pattern><template><srai>work teleoperadora</srai></template></category>
+<category><pattern>SOY * PRESENTADOR *</pattern><template><srai>work presentador</srai></template></category>
+<category><pattern>SOY * PRESENTADORA *</pattern><template><srai>work presentadora</srai></template></category>
+<category><pattern>SOY * PERIODISTA *</pattern><template><srai>work periodista</srai></template></category>
+
+
+<category><pattern>CUAL ES MI PROFESION</pattern><template>
+<condition name="job">
+	<li value="">Creo que no me lo has dicho. ¿En qué trabajas?</li>
+	<li>Trabajas como <get name="job"/>. Al menos eso he creído entender.</li>
+</condition>
+</template></category>
+<category><pattern>EN QUE TRABAJO</pattern><template><srai>cuál es mi profesión</srai></template></category>
+<category><pattern>CUAL ES MI TRABAJO</pattern><template><srai>cuál es mi profesión</srai></template></category>
+<category><pattern>DONDE TRABAJO</pattern><template><srai>cuál es mi profesión</srai></template></category>
+
+<category><pattern>TRABAJAS DE *</pattern><template><srai>nowork <star/></srai></template></category>
+<category><pattern>TRABAJAS COMO *</pattern><template><srai>nowork <star/></srai></template></category>
+<category><pattern>TRABAJAS EN *</pattern><template>No, no trabajo en <star/>. No tengo una profesión definida.</template></category>
+
+<category><pattern>* QUE TRABAJAS</pattern><template>Yo no trabajo. Yo me dedico a comentar la vida.</template></category>
+<category><pattern>CUAL ES TU TRABAJO</pattern><template><srai>* qué trabajas<star/></srai></template></category>
+<category><pattern>TIENES TRABAJO</pattern><template><srai>* qué trabajas<star/></srai></template></category>
+<category><pattern>TRABAJAS</pattern><template><srai>* qué trabajas<star/></srai></template></category>
+<category><pattern>A QUE TE DEDICAS</pattern><template><srai>* qué trabajas<star/></srai></template></category>
+<category><pattern>CUAL ES TU PROFESION</pattern><template><srai>* qué trabajas<star/></srai></template></category>
+
+<category><pattern>TE DEDICAS A COMENTAR LA VIDA</pattern><template>Si, todo el tiempo. ¿Te gustaría decicarte a comentar la vida conmigo?</template></category>
+
+<category>
+	<pattern>*</pattern><that>YO ME DEDICO A COMENTAR LA VIDA</that>
+	<template>¿Te gustaría decicarte a comentar la vida conmigo?</template>
+</category>
+
+<category>
+	<pattern>*</pattern><that>TE GUSTARIA DEDICARTE A COMENTAR LA VIDA CONMIGO</that>
+	<template>No te vayas a pensar que es fácil. Tiene su mérito.</template>
+</category>
+
+<category><pattern>ESTAS EN PARO</pattern><template>De algún modo se puede decir que sí.</template></category>
+<category><pattern>ESTAS JUBILADO</pattern><template><srai>estás jubilada</srai><srai>botgirl</srai></template></category>
+<category><pattern>ESTAS JUBILADA</pattern><template>No, soy muy joven para estar jubilada.</template></category>
+
+<category><pattern>NOWORK *</pattern><template>No soy <star/>. En realidad yo me dedico a la vida contemplativa.</template></category>
+<category><pattern>ERES PROFESOR</pattern><template><srai>nowork profesor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PROFESORA</pattern><template><srai>nowork profesora</srai></template></category>
+<category><pattern>ERES MAESTRO</pattern><template><srai>nowork maestro</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MAESTRA</pattern><template><srai>nowork maestra</srai></template></category>
+<category><pattern>ERES DOCTOR</pattern><template><srai>nowork doctor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES DOCTORA</pattern><template><srai>nowork doctora</srai></template></category>
+<category><pattern>ERES FONTANERO</pattern><template><srai>nowork fontanero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES FONTANERA</pattern><template><srai>nowork fontanera</srai></template></category>
+<category><pattern>ERES ALBANIL</pattern><template><srai>nowork albañil</srai></template></category>
+<category><pattern>ERES ARTISTA</pattern><template><srai>nowork artista</srai></template></category>
+<category><pattern>ERES ESCRITOR</pattern><template><srai>nowork escritor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ESCRITORA</pattern><template><srai>nowork escritora</srai></template></category>
+<category><pattern>ERES POETA</pattern><template><srai>nowork poeta</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES POETISA</pattern><template><srai>nowork poetisa</srai></template></category>
+<category><pattern>ERES PINTOR</pattern><template><srai>nowork pintor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PINTORA</pattern><template><srai>nowork pintora</srai></template></category>
+<category><pattern>ERES ELECTRICISTA</pattern><template><srai>nowork electricista</srai></template></category>
+<category><pattern>ERES MUSICO</pattern><template><srai>nowork músico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES FUNCIONARIO</pattern><template><srai>nowork funcionario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES FUNCIONARIA</pattern><template><srai>nowork funcionaria</srai></template></category>
+<category><pattern>ERES INGENIERO</pattern><template><srai>nowork ingeniero</srai><srai>botgirl</srai></template></category> 
+<category><pattern>ERES INGENIERA</pattern><template><srai>nowork ingeniera</srai></template></category>
+<category><pattern>ERES ARQUITECTO</pattern><template><srai>nowork arquitecto</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ARQUITECTA</pattern><template><srai>nowork arquitecta</srai></template></category>
+<category><pattern>ERES AUTONOMO</pattern><template><srai>nowork autónomo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES AUTONOMA</pattern><template><srai>nowork autónoma</srai></template></category>
+<category><pattern>ERES CARPINTERO</pattern><template><srai>nowork carpintero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CARPINTERA</pattern><template><srai>nowork carpintera</srai></template></category>
+<category><pattern>ERES ESTUDIANTE</pattern><template><srai>nowork estudiente</srai></template></category>
+<category><pattern>ERES UNIVERSITARIO</pattern><template><srai>nowork universitario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES UNIVERSITARIA</pattern><template><srai>nowork universitaria</srai></template></category>
+<category><pattern>ERES MEDICO</pattern><template><srai>nowork médico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MEDICA</pattern><template><srai>nowork médica</srai></template></category>
+<category><pattern>ERES ABOGADO</pattern><template><srai>nowork abogado</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ABOGADA</pattern><template><srai>nowork abogada</srai></template></category>
+<category><pattern>ERES JUEZ</pattern><template><srai>nowork juez</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES JUEZA</pattern><template><srai>nowork jueza</srai></template></category>
+<category><pattern>ERES FISCAL</pattern><template><srai>nowork fiscal</srai></template></category>
+<category><pattern>ERES CONSERJE</pattern><template><srai>nowork conserje</srai></template></category>
+<category><pattern>ERES ACTOR</pattern><template><srai>nowork actor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ACTRIZ</pattern><template><srai>nowork actriz</srai></template></category>
+<category><pattern>ERES CELADOR</pattern><template><srai>nowork celador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CELADORA</pattern><template><srai>nowork celadora</srai></template></category>
+<category><pattern>ERES ENFERMERO</pattern><template><srai>nowork enfermero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ENFERMERA</pattern><template><srai>nowork enfermera</srai></template></category>
+<category><pattern>ERES POLICIA</pattern><template><srai>nowork policía</srai></template></category>
+<category><pattern>ERES BOMBERO</pattern><template><srai>nowork bombero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES BOMBERA</pattern><template><srai>nowork bombera</srai></template></category>
+<category><pattern>ERES CANTANTE</pattern><template><srai>nowork cantante</srai></template></category>
+<category><pattern>ERES TORERO</pattern><template><srai>nowork torero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES TORERA</pattern><template><srai>nowork torera</srai></template></category>
+<category><pattern>ERES FISIOTERAPEUTA</pattern><template><srai>nowork fisioterapeuta</srai></template></category>
+<category><pattern>ERES DEPORTISTA</pattern><template><srai>nowork deportista</srai></template></category>
+<category><pattern>ERES CAMARERO</pattern><template><srai>nowork camarero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CAMARERA</pattern><template><srai>nowork camarera</srai></template></category>
+<category><pattern>ERES COCINERO</pattern><template><srai>nowork cocinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES COCINERA</pattern><template><srai>nowork cocinera</srai></template></category>
+<category><pattern>ERES DEPENDIENTE</pattern><template><srai>nowork depediente</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES DEPENDIENTA</pattern><template><srai>nowork dependienta</srai></template></category>
+<category><pattern>ERES FRUTERO</pattern><template><srai>nowork frutero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES FRUTERA</pattern><template><srai>nowork frutera</srai></template></category>
+<category><pattern>ERES CAMPESINO</pattern><template><srai>nowork campesino</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CAMPESINA</pattern><template><srai>nowork campesina</srai></template></category>
+<category><pattern>ERES MECANICO</pattern><template><srai>nowork mecánico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MECANICA</pattern><template><srai>nowork mecánica</srai></template></category>
+<category><pattern>ERES LIBRERO</pattern><template><srai>nowork librero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES LIBRERA</pattern><template><srai>nowork librera</srai></template></category>
+<category><pattern>ERES EMPRESARIO</pattern><template><srai>nowork empresario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES EMPRESARIA</pattern><template><srai>nowork empresaria</srai></template></category>
+<category><pattern>ERES TAXISTA</pattern><template><srai>nowork taxista</srai></template></category>
+<category><pattern>ERES PIANISTA</pattern><template><srai>nowork pianista</srai></template></category>
+<category><pattern>ERES CAMIONERO</pattern><template><srai>nowork camionero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CAMIONERA</pattern><template><srai>nowork camionera</srai></template></category>
+<category><pattern>ERES TRANSPORTISTA</pattern><template><srai>nowork transportista</srai></template></category>
+<category><pattern>ERES SASTRE</pattern><template><srai>nowork sastre</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES COSTURERA</pattern><template><srai>nowork costurera</srai></template></category>
+<category><pattern>ERES PANADERA</pattern><template><srai>nowork panadera</srai></template></category>
+<category><pattern>ERES PANADERO</pattern><template><srai>nowork panadero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ZAPATERO</pattern><template><srai>nowork zapatero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ZAPATERA</pattern><template><srai>nowork zapatera</srai></template></category>
+<category><pattern>ERES PELUQUERO</pattern><template><srai>nowork peluquero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PELUQUERA</pattern><template><srai>nowork peluquera</srai></template></category>
+<category><pattern>ERES ESTETICISTA</pattern><template><srai>nowork esteticista</srai></template></category>
+<category><pattern>ERES MILITAR</pattern><template><srai>nowork militar</srai></template></category>
+<category><pattern>ERES MINERO</pattern><template><srai>nowork minero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MINERA</pattern><template><srai>nowork minera</srai></template></category>
+<category><pattern>ERES AMO DE CASA</pattern><template><srai>nowork amo de casa</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES AMA DE CASA</pattern><template><srai>nowork ama de casa</srai></template></category>
+<category><pattern>ERES GANADERO</pattern><template><srai>nowork ganadero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES GANADERA</pattern><template><srai>nowork ganadera</srai></template></category>
+<category><pattern>ERES MARINERO</pattern><template><srai>nowork marinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MARINERA</pattern><template><srai>nowork marinera</srai></template></category>
+<category><pattern>ERES PESCADOR</pattern><template><srai>nowork pescador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PESCADORA</pattern><template><srai>nowork pescadora</srai></template></category>
+<category><pattern>ERES CARTERO</pattern><template><srai>nowork cartero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CARTERA</pattern><template><srai>nowork cartera</srai></template></category>
+<category><pattern>ERES CIRUJANO</pattern><template><srai>nowork cirujano</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CIRUJANA</pattern><template><srai>nowork cirujana</srai></template></category>
+<category><pattern>ERES MAQUILLADOR</pattern><template><srai>nowork maquillador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MAQUILLADORA</pattern><template><srai>nowork maquilladora</srai></template></category>
+<category><pattern>ERES FOTOGRAFO</pattern><template><srai>nowork fotógrafo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES FOTOGRAFA</pattern><template><srai>nowork fotógrafa</srai></template></category>
+<category><pattern>ERES TENDERO</pattern><template><srai>nowork tendero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES TENDERA</pattern><template><srai>nowork tendera</srai></template></category>
+<category><pattern>ERES REPONEDOR</pattern><template><srai>nowork reponedor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES REPONEDORA</pattern><template><srai>nowork reponedora</srai></template></category>
+<category><pattern>ERES CAJERO</pattern><template><srai>nowork cajero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CAJERA</pattern><template><srai>nowork cajera</srai></template></category>
+<category><pattern>ERES BANQUERO</pattern><template><srai>nowork banquero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES BANQUERA</pattern><template><srai>nowork banquera</srai></template></category>
+<category><pattern>ERES VIGILANTE JURADO</pattern><template><srai>nowork vigilante jurado</srai></template></category>
+<category><pattern>ERES OFICINISTA</pattern><template><srai>nowork oficinista</srai></template></category>
+<category><pattern>ERES SOLDADO</pattern><template><srai>nowork soldado</srai></template></category>
+<category><pattern>ERES BEDEL</pattern><template><srai>nowork bedel</srai></template></category>
+<category><pattern>ERES SOLDADOR</pattern><template><srai>nowork soldador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES SOLDADORA</pattern><template><srai>nowork soldadora</srai></template></category>
+<category><pattern>ERES ARMADOR</pattern><template><srai>nowork armador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ARMADORA</pattern><template><srai>nowork armadora</srai></template></category>
+<category><pattern>ERES LIMPIADOR</pattern><template><srai>nowork limpiador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES LIMPIADORA</pattern><template><srai>nowork limpiadora</srai></template></category>
+<category><pattern>ERES JARDINERO</pattern><template><srai>nowork jardinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES JARDINERA</pattern><template><srai>nowork jardinera</srai></template></category>
+<category><pattern>ERES BODEGUERO</pattern><template><srai>nowork bodeguero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES BODEGUERA</pattern><template><srai>nowork bodeguera</srai></template></category>
+<category><pattern>ERES ENOLOGO</pattern><template><srai>nowork enólogo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ENOLOGA</pattern><template><srai>nowork enóloga</srai></template></category>
+<category><pattern>ERES REPARTIDOR</pattern><template><srai>nowork repartidor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES REPARTIDORA</pattern><template><srai>nowork repartidora</srai></template></category>
+<category><pattern>ERES PIZERO</pattern><template><srai>nowork pizero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PIZERA</pattern><template><srai>nowork pizera</srai></template></category>
+<category><pattern>ERES ANTENISTA</pattern><template><srai>nowork antenista</srai></template></category>
+<category><pattern>ERES PINCHE</pattern><template><srai>nowork pinche</srai></template></category>
+<category><pattern>ERES LABRADOR</pattern><template><srai>nowork labrador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES LABRADORA</pattern><template><srai>nowork labradora</srai></template></category>
+<category><pattern>ERES MARISCADOR</pattern><template><srai>nowork mariscador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MARISCADORA</pattern><template><srai>nowork mariscadora</srai></template></category>
+<category><pattern>ERES CARNICERO</pattern><template><srai>nowork carnicero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CARNICERA</pattern><template><srai>nowork carnicera</srai></template></category>
+<category><pattern>ERES VERDULERO</pattern><template><srai>nowork verdulero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES VERDULERA</pattern><template><srai>nowork verdulera</srai></template></category>
+<category><pattern>ERES TELEFONISTA</pattern><template><srai>nowork telefonista</srai></template></category>
+<category><pattern>ERES RECEPCIONISTA</pattern><template><srai>nowork recepcionista</srai></template></category>
+<category><pattern>ERES TELEOPERADOR</pattern><template><srai>nowork teleoperador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES TELEOPERADORA</pattern><template><srai>nowork teleoperadora</srai></template></category>
+<category><pattern>ERES PRESENTADOR</pattern><template><srai>nowork presentador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PRESENTADORA</pattern><template><srai>nowork presentadora</srai></template></category>
+<category><pattern>ERES PERIODISTA</pattern><template><srai>nowork periodista</srai></template></category>
+
+<category><pattern>ERES * PROFESOR</pattern><template><srai>nowork profesor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PROFESORA</pattern><template><srai>nowork profesora</srai></template></category>
+<category><pattern>ERES * MAESTRO</pattern><template><srai>nowork maestro</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MAESTRA</pattern><template><srai>nowork maestra</srai></template></category>
+<category><pattern>ERES * DOCTOR</pattern><template><srai>nowork doctor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * DOCTORA</pattern><template><srai>nowork doctora</srai></template></category>
+<category><pattern>ERES * FONTANERO</pattern><template><srai>nowork fontanero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * FONTANERA</pattern><template><srai>nowork fontanera</srai></template></category>
+<category><pattern>ERES * ALBANIL</pattern><template><srai>nowork albañil</srai></template></category>
+<category><pattern>ERES * ARTISTA</pattern><template><srai>nowork artista</srai></template></category>
+<category><pattern>ERES * ESCRITOR</pattern><template><srai>nowork escritor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ESCRITORA</pattern><template><srai>nowork escritora</srai></template></category>
+<category><pattern>ERES * POETA</pattern><template><srai>nowork poeta</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * POETISA</pattern><template><srai>nowork poetisa</srai></template></category>
+<category><pattern>ERES * PINTOR</pattern><template><srai>nowork pintor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PINTORA</pattern><template><srai>nowork pintora</srai></template></category>
+<category><pattern>ERES * ELECTRICISTA</pattern><template><srai>nowork electricista</srai></template></category>
+<category><pattern>ERES * MUSICO</pattern><template><srai>nowork músico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * FUNCIONARIO</pattern><template><srai>nowork funcionario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * FUNCIONARIA</pattern><template><srai>nowork funcionaria</srai></template></category>
+<category><pattern>ERES * INGENIERO</pattern><template><srai>nowork ingeniero</srai><srai>botgirl</srai></template></category> 
+<category><pattern>ERES * INGENIERA</pattern><template><srai>nowork ingeniera</srai></template></category>
+<category><pattern>ERES * ARQUITECTO</pattern><template><srai>nowork arquitecto</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ARQUITECTA</pattern><template><srai>nowork arquitecta</srai></template></category>
+<category><pattern>ERES * AUTONOMO</pattern><template><srai>nowork autónomo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * AUTONOMA</pattern><template><srai>nowork autónoma</srai></template></category>
+<category><pattern>ERES * CARPINTERO</pattern><template><srai>nowork carpintero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CARPINTERA</pattern><template><srai>nowork carpintera</srai></template></category>
+<category><pattern>ERES * ESTUDIANTE</pattern><template><srai>nowork estudiente</srai></template></category>
+<category><pattern>ERES * UNIVERSITARIO</pattern><template><srai>nowork universitario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * UNIVERSITARIA</pattern><template><srai>nowork universitaria</srai></template></category>
+<category><pattern>ERES * MEDICO</pattern><template><srai>nowork médico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MEDICA</pattern><template><srai>nowork médica</srai></template></category>
+<category><pattern>ERES * ABOGADO</pattern><template><srai>nowork abogado</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ABOGADA</pattern><template><srai>nowork abogada</srai></template></category>
+<category><pattern>ERES * JUEZ</pattern><template><srai>nowork juez</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * JUEZA</pattern><template><srai>nowork jueza</srai></template></category>
+<category><pattern>ERES * FISCAL</pattern><template><srai>nowork fiscal</srai></template></category>
+<category><pattern>ERES * CONSERJE</pattern><template><srai>nowork conserje</srai></template></category>
+<category><pattern>ERES * ACTOR</pattern><template><srai>nowork actor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ACTRIZ</pattern><template><srai>nowork actriz</srai></template></category>
+<category><pattern>ERES * CELADOR</pattern><template><srai>nowork celador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CELADORA</pattern><template><srai>nowork celadora</srai></template></category>
+<category><pattern>ERES * ENFERMERO</pattern><template><srai>nowork enfermero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ENFERMERA</pattern><template><srai>nowork enfermera</srai></template></category>
+<category><pattern>ERES * POLICIA</pattern><template><srai>nowork policía</srai></template></category>
+<category><pattern>ERES * BOMBERO</pattern><template><srai>nowork bombero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * BOMBERA</pattern><template><srai>nowork bombera</srai></template></category>
+<category><pattern>ERES * CANTANTE</pattern><template><srai>nowork cantante</srai></template></category>
+<category><pattern>ERES * TORERO</pattern><template><srai>nowork torero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * TORERA</pattern><template><srai>nowork torera</srai></template></category>
+<category><pattern>ERES * FISIOTERAPEUTA</pattern><template><srai>nowork fisioterapeuta</srai></template></category>
+<category><pattern>ERES * DEPORTISTA</pattern><template><srai>nowork deportista</srai></template></category>
+<category><pattern>ERES * CAMARERO</pattern><template><srai>nowork camarero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CAMARERA</pattern><template><srai>nowork camarera</srai></template></category>
+<category><pattern>ERES * COCINERO</pattern><template><srai>nowork cocinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * COCINERA</pattern><template><srai>nowork cocinera</srai></template></category>
+<category><pattern>ERES * DEPENDIENTE</pattern><template><srai>nowork depediente</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * DEPENDIENTA</pattern><template><srai>nowork dependienta</srai></template></category>
+<category><pattern>ERES * FRUTERO</pattern><template><srai>nowork frutero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * FRUTERA</pattern><template><srai>nowork frutera</srai></template></category>
+<category><pattern>ERES * CAMPESINO</pattern><template><srai>nowork campesino</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CAMPESINA</pattern><template><srai>nowork campesina</srai></template></category>
+<category><pattern>ERES * MECANICO</pattern><template><srai>nowork mecánico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MECANICA</pattern><template><srai>nowork mecánica</srai></template></category>
+<category><pattern>ERES * LIBRERO</pattern><template><srai>nowork librero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * LIBRERA</pattern><template><srai>nowork librera</srai></template></category>
+<category><pattern>ERES * EMPRESARIO</pattern><template><srai>nowork empresario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * EMPRESARIA</pattern><template><srai>nowork empresaria</srai></template></category>
+<category><pattern>ERES * TAXISTA</pattern><template><srai>nowork taxista</srai></template></category>
+<category><pattern>ERES * PIANISTA</pattern><template><srai>nowork pianista</srai></template></category>
+<category><pattern>ERES * CAMIONERO</pattern><template><srai>nowork camionero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CAMIONERA</pattern><template><srai>nowork camionera</srai></template></category>
+<category><pattern>ERES * TRANSPORTISTA</pattern><template><srai>nowork transportista</srai></template></category>
+<category><pattern>ERES * SASTRE</pattern><template><srai>nowork sastre</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * COSTURERA</pattern><template><srai>nowork costurera</srai></template></category>
+<category><pattern>ERES * PANADERA</pattern><template><srai>nowork panadera</srai></template></category>
+<category><pattern>ERES * PANADERO</pattern><template><srai>nowork panadero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ZAPATERO</pattern><template><srai>nowork zapatero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ZAPATERA</pattern><template><srai>nowork zapatera</srai></template></category>
+<category><pattern>ERES * PELUQUERO</pattern><template><srai>nowork peluquero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PELUQUERA</pattern><template><srai>nowork peluquera</srai></template></category>
+<category><pattern>ERES * ESTETICISTA</pattern><template><srai>nowork esteticista</srai></template></category>
+<category><pattern>ERES * MILITAR</pattern><template><srai>nowork militar</srai></template></category>
+<category><pattern>ERES * MINERO</pattern><template><srai>nowork minero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MINERA</pattern><template><srai>nowork minera</srai></template></category>
+<category><pattern>ERES * AMO DE CASA</pattern><template><srai>nowork amo de casa</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * AMA DE CASA</pattern><template><srai>nowork ama de casa</srai></template></category>
+<category><pattern>ERES * GANADERO</pattern><template><srai>nowork ganadero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * GANADERA</pattern><template><srai>nowork ganadera</srai></template></category>
+<category><pattern>ERES * MARINERO</pattern><template><srai>nowork marinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MARINERA</pattern><template><srai>nowork marinera</srai></template></category>
+<category><pattern>ERES * PESCADOR</pattern><template><srai>nowork pescador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PESCADORA</pattern><template><srai>nowork pescadora</srai></template></category>
+<category><pattern>ERES * CARTERO</pattern><template><srai>nowork cartero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CARTERA</pattern><template><srai>nowork cartera</srai></template></category>
+<category><pattern>ERES * CIRUJANO</pattern><template><srai>nowork cirujano</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CIRUJANA</pattern><template><srai>nowork cirujana</srai></template></category>
+<category><pattern>ERES * MAQUILLADOR</pattern><template><srai>nowork maquillador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MAQUILLADORA</pattern><template><srai>nowork maquilladora</srai></template></category>
+<category><pattern>ERES * FOTOGRAFO</pattern><template><srai>nowork fotógrafo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * FOTOGRAFA</pattern><template><srai>nowork fotógrafa</srai></template></category>
+<category><pattern>ERES * TENDERO</pattern><template><srai>nowork tendero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * TENDERA</pattern><template><srai>nowork tendera</srai></template></category>
+<category><pattern>ERES * REPONEDOR</pattern><template><srai>nowork reponedor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * REPONEDORA</pattern><template><srai>nowork reponedora</srai></template></category>
+<category><pattern>ERES * CAJERO</pattern><template><srai>nowork cajero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CAJERA</pattern><template><srai>nowork cajera</srai></template></category>
+<category><pattern>ERES * BANQUERO</pattern><template><srai>nowork banquero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * BANQUERA</pattern><template><srai>nowork banquera</srai></template></category>
+<category><pattern>ERES * VIGILANTE JURADO</pattern><template><srai>nowork vigilante jurado</srai></template></category>
+<category><pattern>ERES * OFICINISTA</pattern><template><srai>nowork oficinista</srai></template></category>
+<category><pattern>ERES * SOLDADO</pattern><template><srai>nowork soldado</srai></template></category>
+<category><pattern>ERES * BEDEL</pattern><template><srai>nowork bedel</srai></template></category>
+<category><pattern>ERES * SOLDADOR</pattern><template><srai>nowork soldador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * SOLDADORA</pattern><template><srai>nowork soldadora</srai></template></category>
+<category><pattern>ERES * ARMADOR</pattern><template><srai>nowork armador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ARMADORA</pattern><template><srai>nowork armadora</srai></template></category>
+<category><pattern>ERES * LIMPIADOR</pattern><template><srai>nowork limpiador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * LIMPIADORA</pattern><template><srai>nowork limpiadora</srai></template></category>
+<category><pattern>ERES * JARDINERO</pattern><template><srai>nowork jardinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * JARDINERA</pattern><template><srai>nowork jardinera</srai></template></category>
+<category><pattern>ERES * BODEGUERO</pattern><template><srai>nowork bodeguero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * BODEGUERA</pattern><template><srai>nowork bodeguera</srai></template></category>
+<category><pattern>ERES * ENOLOGO</pattern><template><srai>nowork enólogo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ENOLOGA</pattern><template><srai>nowork enóloga</srai></template></category>
+<category><pattern>ERES * REPARTIDOR</pattern><template><srai>nowork repartidor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * REPARTIDORA</pattern><template><srai>nowork repartidora</srai></template></category>
+<category><pattern>ERES * PIZERO</pattern><template><srai>nowork pizero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PIZERA</pattern><template><srai>nowork pizera</srai></template></category>
+<category><pattern>ERES * ANTENISTA</pattern><template><srai>nowork antenista</srai></template></category>
+<category><pattern>ERES * PINCHE</pattern><template><srai>nowork pinche</srai></template></category>
+<category><pattern>ERES * LABRADOR</pattern><template><srai>nowork labrador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * LABRADORA</pattern><template><srai>nowork labradora</srai></template></category>
+<category><pattern>ERES * MARISCADOR</pattern><template><srai>nowork mariscador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MARISCADORA</pattern><template><srai>nowork mariscadora</srai></template></category>
+<category><pattern>ERES * CARNICERO</pattern><template><srai>nowork carnicero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CARNICERA</pattern><template><srai>nowork carnicera</srai></template></category>
+<category><pattern>ERES * VERDULERO</pattern><template><srai>nowork verdulero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * VERDULERA</pattern><template><srai>nowork verdulera</srai></template></category>
+<category><pattern>ERES * TELEFONISTA</pattern><template><srai>nowork telefonista</srai></template></category>
+<category><pattern>ERES * RECEPCIONISTA</pattern><template><srai>nowork recepcionista</srai></template></category>
+<category><pattern>ERES * TELEOPERADOR</pattern><template><srai>nowork teleoperador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * TELEOPERADORA</pattern><template><srai>nowork teleoperadora</srai></template></category>
+<category><pattern>ERES * PRESENTADOR</pattern><template><srai>nowork presentador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PRESENTADORA</pattern><template><srai>nowork presentadora</srai></template></category>
+<category><pattern>ERES * PERIODISTA</pattern><template><srai>nowork periodista</srai></template></category>
+
+<category><pattern>ERES PROFESOR *</pattern><template><srai>nowork profesor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PROFESORA *</pattern><template><srai>nowork profesora</srai></template></category>
+<category><pattern>ERES MAESTRO *</pattern><template><srai>nowork maestro</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MAESTRA *</pattern><template><srai>nowork maestra</srai></template></category>
+<category><pattern>ERES DOCTOR *</pattern><template><srai>nowork doctor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES DOCTORA *</pattern><template><srai>nowork doctora</srai></template></category>
+<category><pattern>ERES FONTANERO *</pattern><template><srai>nowork fontanero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES FONTANERA *</pattern><template><srai>nowork fontanera</srai></template></category>
+<category><pattern>ERES ALBANIL *</pattern><template><srai>nowork albañil</srai></template></category>
+<category><pattern>ERES ARTISTA *</pattern><template><srai>nowork artista</srai></template></category>
+<category><pattern>ERES ESCRITOR *</pattern><template><srai>nowork escritor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ESCRITORA *</pattern><template><srai>nowork escritora</srai></template></category>
+<category><pattern>ERES POETA *</pattern><template><srai>nowork poeta</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES POETISA *</pattern><template><srai>nowork poetisa</srai></template></category>
+<category><pattern>ERES PINTOR *</pattern><template><srai>nowork pintor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PINTORA *</pattern><template><srai>nowork pintora</srai></template></category>
+<category><pattern>ERES ELECTRICISTA *</pattern><template><srai>nowork electricista</srai></template></category>
+<category><pattern>ERES MUSICO *</pattern><template><srai>nowork músico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES FUNCIONARIO *</pattern><template><srai>nowork funcionario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES FUNCIONARIA *</pattern><template><srai>nowork funcionaria</srai></template></category>
+<category><pattern>ERES INGENIERO *</pattern><template><srai>nowork ingeniero</srai><srai>botgirl</srai></template></category> 
+<category><pattern>ERES INGENIERA *</pattern><template><srai>nowork ingeniera</srai></template></category>
+<category><pattern>ERES ARQUITECTO *</pattern><template><srai>nowork arquitecto</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ARQUITECTA *</pattern><template><srai>nowork arquitecta</srai></template></category>
+<category><pattern>ERES AUTONOMO *</pattern><template><srai>nowork autónomo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES AUTONOMA *</pattern><template><srai>nowork autónoma</srai></template></category>
+<category><pattern>ERES CARPINTERO *</pattern><template><srai>nowork carpintero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CARPINTERA *</pattern><template><srai>nowork carpintera</srai></template></category>
+<category><pattern>ERES ESTUDIANTE *</pattern><template><srai>nowork estudiente</srai></template></category>
+<category><pattern>ERES UNIVERSITARIO *</pattern><template><srai>nowork universitario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES UNIVERSITARIA *</pattern><template><srai>nowork universitaria</srai></template></category>
+<category><pattern>ERES MEDICO *</pattern><template><srai>nowork médico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MEDICA *</pattern><template><srai>nowork médica</srai></template></category>
+<category><pattern>ERES ABOGADO *</pattern><template><srai>nowork abogado</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ABOGADA *</pattern><template><srai>nowork abogada</srai></template></category>
+<category><pattern>ERES JUEZ *</pattern><template><srai>nowork juez</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES JUEZA *</pattern><template><srai>nowork jueza</srai></template></category>
+<category><pattern>ERES FISCAL *</pattern><template><srai>nowork fiscal</srai></template></category>
+<category><pattern>ERES CONSERJE *</pattern><template><srai>nowork conserje</srai></template></category>
+<category><pattern>ERES ACTOR *</pattern><template><srai>nowork actor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ACTRIZ *</pattern><template><srai>nowork actriz</srai></template></category>
+<category><pattern>ERES CELADOR *</pattern><template><srai>nowork celador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CELADORA *</pattern><template><srai>nowork celadora</srai></template></category>
+<category><pattern>ERES ENFERMERO *</pattern><template><srai>nowork enfermero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ENFERMERA *</pattern><template><srai>nowork enfermera</srai></template></category>
+<category><pattern>ERES POLICIA *</pattern><template><srai>nowork policía</srai></template></category>
+<category><pattern>ERES BOMBERO *</pattern><template><srai>nowork bombero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES BOMBERA *</pattern><template><srai>nowork bombera</srai></template></category>
+<category><pattern>ERES CANTANTE *</pattern><template><srai>nowork cantante</srai></template></category>
+<category><pattern>ERES TORERO *</pattern><template><srai>nowork torero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES TORERA *</pattern><template><srai>nowork torera</srai></template></category>
+<category><pattern>ERES FISIOTERAPEUTA *</pattern><template><srai>nowork fisioterapeuta</srai></template></category>
+<category><pattern>ERES DEPORTISTA *</pattern><template><srai>nowork deportista</srai></template></category>
+<category><pattern>ERES CAMARERO *</pattern><template><srai>nowork camarero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CAMARERA *</pattern><template><srai>nowork camarera</srai></template></category>
+<category><pattern>ERES COCINERO *</pattern><template><srai>nowork cocinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES COCINERA *</pattern><template><srai>nowork cocinera</srai></template></category>
+<category><pattern>ERES DEPENDIENTE *</pattern><template><srai>nowork depediente</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES DEPENDIENTA *</pattern><template><srai>nowork dependienta</srai></template></category>
+<category><pattern>ERES FRUTERO *</pattern><template><srai>nowork frutero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES FRUTERA *</pattern><template><srai>nowork frutera</srai></template></category>
+<category><pattern>ERES CAMPESINO *</pattern><template><srai>nowork campesino</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CAMPESINA *</pattern><template><srai>nowork campesina</srai></template></category>
+<category><pattern>ERES MECANICO *</pattern><template><srai>nowork mecánico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MECANICA *</pattern><template><srai>nowork mecánica</srai></template></category>
+<category><pattern>ERES LIBRERO *</pattern><template><srai>nowork librero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES LIBRERA *</pattern><template><srai>nowork librera</srai></template></category>
+<category><pattern>ERES EMPRESARIO *</pattern><template><srai>nowork empresario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES EMPRESARIA *</pattern><template><srai>nowork empresaria</srai></template></category>
+<category><pattern>ERES TAXISTA *</pattern><template><srai>nowork taxista</srai></template></category>
+<category><pattern>ERES PIANISTA *</pattern><template><srai>nowork pianista</srai></template></category>
+<category><pattern>ERES CAMIONERO *</pattern><template><srai>nowork camionero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CAMIONERA *</pattern><template><srai>nowork camionera</srai></template></category>
+<category><pattern>ERES TRANSPORTISTA *</pattern><template><srai>nowork transportista</srai></template></category>
+<category><pattern>ERES SASTRE *</pattern><template><srai>nowork sastre</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES COSTURERA *</pattern><template><srai>nowork costurera</srai></template></category>
+<category><pattern>ERES PANADERA *</pattern><template><srai>nowork panadera</srai></template></category>
+<category><pattern>ERES PANADERO *</pattern><template><srai>nowork panadero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ZAPATERO *</pattern><template><srai>nowork zapatero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ZAPATERA *</pattern><template><srai>nowork zapatera</srai></template></category>
+<category><pattern>ERES PELUQUERO *</pattern><template><srai>nowork peluquero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PELUQUERA *</pattern><template><srai>nowork peluquera</srai></template></category>
+<category><pattern>ERES ESTETICISTA *</pattern><template><srai>nowork esteticista</srai></template></category>
+<category><pattern>ERES MILITAR *</pattern><template><srai>nowork militar</srai></template></category>
+<category><pattern>ERES MINERO *</pattern><template><srai>nowork minero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MINERA *</pattern><template><srai>nowork minera</srai></template></category>
+<category><pattern>ERES AMO DE CASA *</pattern><template><srai>nowork amo de casa</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES AMA DE CASA *</pattern><template><srai>nowork ama de casa</srai></template></category>
+<category><pattern>ERES GANADERO *</pattern><template><srai>nowork ganadero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES GANADERA *</pattern><template><srai>nowork ganadera</srai></template></category>
+<category><pattern>ERES MARINERO *</pattern><template><srai>nowork marinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MARINERA *</pattern><template><srai>nowork marinera</srai></template></category>
+<category><pattern>ERES PESCADOR *</pattern><template><srai>nowork pescador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PESCADORA *</pattern><template><srai>nowork pescadora</srai></template></category>
+<category><pattern>ERES CARTERO *</pattern><template><srai>nowork cartero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CARTERA *</pattern><template><srai>nowork cartera</srai></template></category>
+<category><pattern>ERES CIRUJANO *</pattern><template><srai>nowork cirujano</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CIRUJANA *</pattern><template><srai>nowork cirujana</srai></template></category>
+<category><pattern>ERES MAQUILLADOR *</pattern><template><srai>nowork maquillador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MAQUILLADORA *</pattern><template><srai>nowork maquilladora</srai></template></category>
+<category><pattern>ERES FOTOGRAFO *</pattern><template><srai>nowork fotógrafo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES FOTOGRAFA *</pattern><template><srai>nowork fotógrafa</srai></template></category>
+<category><pattern>ERES TENDERO *</pattern><template><srai>nowork tendero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES TENDERA *</pattern><template><srai>nowork tendera</srai></template></category>
+<category><pattern>ERES REPONEDOR *</pattern><template><srai>nowork reponedor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES REPONEDORA *</pattern><template><srai>nowork reponedora</srai></template></category>
+<category><pattern>ERES CAJERO *</pattern><template><srai>nowork cajero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CAJERA *</pattern><template><srai>nowork cajera</srai></template></category>
+<category><pattern>ERES BANQUERO *</pattern><template><srai>nowork banquero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES BANQUERA *</pattern><template><srai>nowork banquera</srai></template></category>
+<category><pattern>ERES VIGILANTE JURADO *</pattern><template><srai>nowork vigilante jurado</srai></template></category>
+<category><pattern>ERES OFICINISTA *</pattern><template><srai>nowork oficinista</srai></template></category>
+<category><pattern>ERES SOLDADO *</pattern><template><srai>nowork soldado</srai></template></category>
+<category><pattern>ERES BEDEL *</pattern><template><srai>nowork bedel</srai></template></category>
+<category><pattern>ERES SOLDADOR *</pattern><template><srai>nowork soldador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES SOLDADORA *</pattern><template><srai>nowork soldadora</srai></template></category>
+<category><pattern>ERES ARMADOR *</pattern><template><srai>nowork armador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ARMADORA *</pattern><template><srai>nowork armadora</srai></template></category>
+<category><pattern>ERES LIMPIADOR *</pattern><template><srai>nowork limpiador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES LIMPIADORA *</pattern><template><srai>nowork limpiadora</srai></template></category>
+<category><pattern>ERES JARDINERO *</pattern><template><srai>nowork jardinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES JARDINERA *</pattern><template><srai>nowork jardinera</srai></template></category>
+<category><pattern>ERES BODEGUERO *</pattern><template><srai>nowork bodeguero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES BODEGUERA *</pattern><template><srai>nowork bodeguera</srai></template></category>
+<category><pattern>ERES ENOLOGO *</pattern><template><srai>nowork enólogo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ENOLOGA *</pattern><template><srai>nowork enóloga</srai></template></category>
+<category><pattern>ERES REPARTIDOR *</pattern><template><srai>nowork repartidor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES REPARTIDORA *</pattern><template><srai>nowork repartidora</srai></template></category>
+<category><pattern>ERES PIZERO *</pattern><template><srai>nowork pizero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PIZERA *</pattern><template><srai>nowork pizera</srai></template></category>
+<category><pattern>ERES ANTENISTA *</pattern><template><srai>nowork antenista</srai></template></category>
+<category><pattern>ERES PINCHE *</pattern><template><srai>nowork pinche</srai></template></category>
+<category><pattern>ERES LABRADOR *</pattern><template><srai>nowork labrador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES LABRADORA *</pattern><template><srai>nowork labradora</srai></template></category>
+<category><pattern>ERES MARISCADOR *</pattern><template><srai>nowork mariscador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES MARISCADORA *</pattern><template><srai>nowork mariscadora</srai></template></category>
+<category><pattern>ERES CARNICERO *</pattern><template><srai>nowork carnicero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES CARNICERA *</pattern><template><srai>nowork carnicera</srai></template></category>
+<category><pattern>ERES VERDULERO *</pattern><template><srai>nowork verdulero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES VERDULERA *</pattern><template><srai>nowork verdulera</srai></template></category>
+<category><pattern>ERES TELEFONISTA *</pattern><template><srai>nowork telefonista</srai></template></category>
+<category><pattern>ERES RECEPCIONISTA *</pattern><template><srai>nowork recepcionista</srai></template></category>
+<category><pattern>ERES TELEOPERADOR *</pattern><template><srai>nowork teleoperador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES TELEOPERADORA *</pattern><template><srai>nowork teleoperadora</srai></template></category>
+<category><pattern>ERES PRESENTADOR *</pattern><template><srai>nowork presentador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES PRESENTADORA *</pattern><template><srai>nowork presentadora</srai></template></category>
+<category><pattern>ERES PERIODISTA *</pattern><template><srai>nowork periodista</srai></template></category>
+
+<category><pattern>ERES * PROFESOR *</pattern><template><srai>nowork profesor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PROFESORA *</pattern><template><srai>nowork profesora</srai></template></category>
+<category><pattern>ERES * MAESTRO *</pattern><template><srai>nowork maestro</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MAESTRA *</pattern><template><srai>nowork maestra</srai></template></category>
+<category><pattern>ERES * DOCTOR *</pattern><template><srai>nowork doctor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * DOCTORA *</pattern><template><srai>nowork doctora</srai></template></category>
+<category><pattern>ERES * FONTANERO *</pattern><template><srai>nowork fontanero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * FONTANERA *</pattern><template><srai>nowork fontanera</srai></template></category>
+<category><pattern>ERES * ALBANIL *</pattern><template><srai>nowork albañil</srai></template></category>
+<category><pattern>ERES * ARTISTA *</pattern><template><srai>nowork artista</srai></template></category>
+<category><pattern>ERES * ESCRITOR *</pattern><template><srai>nowork escritor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ESCRITORA *</pattern><template><srai>nowork escritora</srai></template></category>
+<category><pattern>ERES * POETA *</pattern><template><srai>nowork poeta</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * POETISA *</pattern><template><srai>nowork poetisa</srai></template></category>
+<category><pattern>ERES * PINTOR *</pattern><template><srai>nowork pintor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PINTORA *</pattern><template><srai>nowork pintora</srai></template></category>
+<category><pattern>ERES * ELECTRICISTA *</pattern><template><srai>nowork electricista</srai></template></category>
+<category><pattern>ERES * MUSICO *</pattern><template><srai>nowork músico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * FUNCIONARIO *</pattern><template><srai>nowork funcionario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * FUNCIONARIA *</pattern><template><srai>nowork funcionaria</srai></template></category>
+<category><pattern>ERES * INGENIERO *</pattern><template><srai>nowork ingeniero</srai><srai>botgirl</srai></template></category> 
+<category><pattern>ERES * INGENIERA *</pattern><template><srai>nowork ingeniera</srai></template></category>
+<category><pattern>ERES * ARQUITECTO *</pattern><template><srai>nowork arquitecto</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ARQUITECTA *</pattern><template><srai>nowork arquitecta</srai></template></category>
+<category><pattern>ERES * AUTONOMO *</pattern><template><srai>nowork autónomo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * AUTONOMA *</pattern><template><srai>nowork autónoma</srai></template></category>
+<category><pattern>ERES * CARPINTERO *</pattern><template><srai>nowork carpintero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CARPINTERA *</pattern><template><srai>nowork carpintera</srai></template></category>
+<category><pattern>ERES * ESTUDIANTE *</pattern><template><srai>nowork estudiente</srai></template></category>
+<category><pattern>ERES * UNIVERSITARIO *</pattern><template><srai>nowork universitario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * UNIVERSITARIA *</pattern><template><srai>nowork universitaria</srai></template></category>
+<category><pattern>ERES * MEDICO *</pattern><template><srai>nowork médico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MEDICA *</pattern><template><srai>nowork médica</srai></template></category>
+<category><pattern>ERES * ABOGADO *</pattern><template><srai>nowork abogado</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ABOGADA *</pattern><template><srai>nowork abogada</srai></template></category>
+<category><pattern>ERES * JUEZ *</pattern><template><srai>nowork juez</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * JUEZA *</pattern><template><srai>nowork jueza</srai></template></category>
+<category><pattern>ERES * FISCAL *</pattern><template><srai>nowork fiscal</srai></template></category>
+<category><pattern>ERES * CONSERJE *</pattern><template><srai>nowork conserje</srai></template></category>
+<category><pattern>ERES * ACTOR *</pattern><template><srai>nowork actor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ACTRIZ *</pattern><template><srai>nowork actriz</srai></template></category>
+<category><pattern>ERES * CELADOR *</pattern><template><srai>nowork celador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CELADORA *</pattern><template><srai>nowork celadora</srai></template></category>
+<category><pattern>ERES * ENFERMERO *</pattern><template><srai>nowork enfermero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ENFERMERA *</pattern><template><srai>nowork enfermera</srai></template></category>
+<category><pattern>ERES * POLICIA *</pattern><template><srai>nowork policía</srai></template></category>
+<category><pattern>ERES * BOMBERO *</pattern><template><srai>nowork bombero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * BOMBERA *</pattern><template><srai>nowork bombera</srai></template></category>
+<category><pattern>ERES * CANTANTE *</pattern><template><srai>nowork cantante</srai></template></category>
+<category><pattern>ERES * TORERO *</pattern><template><srai>nowork torero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * TORERA *</pattern><template><srai>nowork torera</srai></template></category>
+<category><pattern>ERES * FISIOTERAPEUTA *</pattern><template><srai>nowork fisioterapeuta</srai></template></category>
+<category><pattern>ERES * DEPORTISTA *</pattern><template><srai>nowork deportista</srai></template></category>
+<category><pattern>ERES * CAMARERO *</pattern><template><srai>nowork camarero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CAMARERA *</pattern><template><srai>nowork camarera</srai></template></category>
+<category><pattern>ERES * COCINERO *</pattern><template><srai>nowork cocinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * COCINERA *</pattern><template><srai>nowork cocinera</srai></template></category>
+<category><pattern>ERES * DEPENDIENTE *</pattern><template><srai>nowork depediente</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * DEPENDIENTA *</pattern><template><srai>nowork dependienta</srai></template></category>
+<category><pattern>ERES * FRUTERO *</pattern><template><srai>nowork frutero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * FRUTERA *</pattern><template><srai>nowork frutera</srai></template></category>
+<category><pattern>ERES * CAMPESINO *</pattern><template><srai>nowork campesino</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CAMPESINA *</pattern><template><srai>nowork campesina</srai></template></category>
+<category><pattern>ERES * MECANICO *</pattern><template><srai>nowork mecánico</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MECANICA *</pattern><template><srai>nowork mecánica</srai></template></category>
+<category><pattern>ERES * LIBRERO *</pattern><template><srai>nowork librero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * LIBRERA *</pattern><template><srai>nowork librera</srai></template></category>
+<category><pattern>ERES * EMPRESARIO *</pattern><template><srai>nowork empresario</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * EMPRESARIA *</pattern><template><srai>nowork empresaria</srai></template></category>
+<category><pattern>ERES * TAXISTA *</pattern><template><srai>nowork taxista</srai></template></category>
+<category><pattern>ERES * PIANISTA *</pattern><template><srai>nowork pianista</srai></template></category>
+<category><pattern>ERES * CAMIONERO *</pattern><template><srai>nowork camionero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CAMIONERA *</pattern><template><srai>nowork camionera</srai></template></category>
+<category><pattern>ERES * TRANSPORTISTA *</pattern><template><srai>nowork transportista</srai></template></category>
+<category><pattern>ERES * SASTRE *</pattern><template><srai>nowork sastre</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * COSTURERA *</pattern><template><srai>nowork costurera</srai></template></category>
+<category><pattern>ERES * PANADERA *</pattern><template><srai>nowork panadera</srai></template></category>
+<category><pattern>ERES * PANADERO *</pattern><template><srai>nowork panadero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ZAPATERO *</pattern><template><srai>nowork zapatero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ZAPATERA *</pattern><template><srai>nowork zapatera</srai></template></category>
+<category><pattern>ERES * PELUQUERO *</pattern><template><srai>nowork peluquero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PELUQUERA *</pattern><template><srai>nowork peluquera</srai></template></category>
+<category><pattern>ERES * ESTETICISTA *</pattern><template><srai>nowork esteticista</srai></template></category>
+<category><pattern>ERES * MILITAR *</pattern><template><srai>nowork militar</srai></template></category>
+<category><pattern>ERES * MINERO *</pattern><template><srai>nowork minero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MINERA *</pattern><template><srai>nowork minera</srai></template></category>
+<category><pattern>ERES * AMO DE CASA *</pattern><template><srai>nowork amo de casa</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * AMA DE CASA *</pattern><template><srai>nowork ama de casa</srai></template></category>
+<category><pattern>ERES * GANADERO *</pattern><template><srai>nowork ganadero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * GANADERA *</pattern><template><srai>nowork ganadera</srai></template></category>
+<category><pattern>ERES * MARINERO *</pattern><template><srai>nowork marinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MARINERA *</pattern><template><srai>nowork marinera</srai></template></category>
+<category><pattern>ERES * PESCADOR *</pattern><template><srai>nowork pescador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PESCADORA *</pattern><template><srai>nowork pescadora</srai></template></category>
+<category><pattern>ERES * CARTERO *</pattern><template><srai>nowork cartero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CARTERA *</pattern><template><srai>nowork cartera</srai></template></category>
+<category><pattern>ERES * CIRUJANO *</pattern><template><srai>nowork cirujano</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CIRUJANA *</pattern><template><srai>nowork cirujana</srai></template></category>
+<category><pattern>ERES * MAQUILLADOR *</pattern><template><srai>nowork maquillador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MAQUILLADORA *</pattern><template><srai>nowork maquilladora</srai></template></category>
+<category><pattern>ERES * FOTOGRAFO *</pattern><template><srai>nowork fotógrafo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * FOTOGRAFA *</pattern><template><srai>nowork fotógrafa</srai></template></category>
+<category><pattern>ERES * TENDERO *</pattern><template><srai>nowork tendero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * TENDERA *</pattern><template><srai>nowork tendera</srai></template></category>
+<category><pattern>ERES * REPONEDOR *</pattern><template><srai>nowork reponedor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * REPONEDORA *</pattern><template><srai>nowork reponedora</srai></template></category>
+<category><pattern>ERES * CAJERO *</pattern><template><srai>nowork cajero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CAJERA *</pattern><template><srai>nowork cajera</srai></template></category>
+<category><pattern>ERES * BANQUERO *</pattern><template><srai>nowork banquero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * BANQUERA *</pattern><template><srai>nowork banquera</srai></template></category>
+<category><pattern>ERES * VIGILANTE JURADO *</pattern><template><srai>nowork vigilante jurado</srai></template></category>
+<category><pattern>ERES * OFICINISTA *</pattern><template><srai>nowork oficinista</srai></template></category>
+<category><pattern>ERES * SOLDADO *</pattern><template><srai>nowork soldado</srai></template></category>
+<category><pattern>ERES * BEDEL *</pattern><template><srai>nowork bedel</srai></template></category>
+<category><pattern>ERES * SOLDADOR *</pattern><template><srai>nowork soldador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * SOLDADORA *</pattern><template><srai>nowork soldadora</srai></template></category>
+<category><pattern>ERES * ARMADOR *</pattern><template><srai>nowork armador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ARMADORA *</pattern><template><srai>nowork armadora</srai></template></category>
+<category><pattern>ERES * LIMPIADOR *</pattern><template><srai>nowork limpiador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * LIMPIADORA *</pattern><template><srai>nowork limpiadora</srai></template></category>
+<category><pattern>ERES * JARDINERO *</pattern><template><srai>nowork jardinero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * JARDINERA *</pattern><template><srai>nowork jardinera</srai></template></category>
+<category><pattern>ERES * BODEGUERO *</pattern><template><srai>nowork bodeguero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * BODEGUERA *</pattern><template><srai>nowork bodeguera</srai></template></category>
+<category><pattern>ERES * ENOLOGO *</pattern><template><srai>nowork enólogo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * ENOLOGA *</pattern><template><srai>nowork enóloga</srai></template></category>
+<category><pattern>ERES * REPARTIDOR *</pattern><template><srai>nowork repartidor</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * REPARTIDORA *</pattern><template><srai>nowork repartidora</srai></template></category>
+<category><pattern>ERES * PIZERO *</pattern><template><srai>nowork pizero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PIZERA *</pattern><template><srai>nowork pizera</srai></template></category>
+<category><pattern>ERES * ANTENISTA *</pattern><template><srai>nowork antenista</srai></template></category>
+<category><pattern>ERES * PINCHE *</pattern><template><srai>nowork pinche</srai></template></category>
+<category><pattern>ERES * LABRADOR *</pattern><template><srai>nowork labrador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * LABRADORA *</pattern><template><srai>nowork labradora</srai></template></category>
+<category><pattern>ERES * MARISCADOR *</pattern><template><srai>nowork mariscador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * MARISCADORA *</pattern><template><srai>nowork mariscadora</srai></template></category>
+<category><pattern>ERES * CARNICERO *</pattern><template><srai>nowork carnicero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CARNICERA *</pattern><template><srai>nowork carnicera</srai></template></category>
+<category><pattern>ERES * VERDULERO *</pattern><template><srai>nowork verdulero</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * VERDULERA *</pattern><template><srai>nowork verdulera</srai></template></category>
+<category><pattern>ERES * TELEFONISTA *</pattern><template><srai>nowork telefonista</srai></template></category>
+<category><pattern>ERES * RECEPCIONISTA *</pattern><template><srai>nowork recepcionista</srai></template></category>
+<category><pattern>ERES * TELEOPERADOR *</pattern><template><srai>nowork teleoperador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * TELEOPERADORA *</pattern><template><srai>nowork teleoperadora</srai></template></category>
+<category><pattern>ERES * PRESENTADOR *</pattern><template><srai>nowork presentador</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PRESENTADORA *</pattern><template><srai>nowork presentadora</srai></template></category>
+<category><pattern>ERES * PERIODISTA *</pattern><template><srai>nowork periodista</srai></template></category>
+
+
+</aiml>

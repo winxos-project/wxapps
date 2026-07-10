@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  smalltalk.aiml — Conversación casual en español
+  Saludos, cortesía, despedidas y charla ligera.
+  Da naturalidad a JarWinX sin invocar el LLM para lo trivial.
+-->
+<aiml version="2.0">
+
+  <!-- ============================================================ -->
+  <!-- SALUDOS                                                      -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>HOLA</pattern>
+    <template>
+      <random>
+        <li>Hola. ¿En qué te ayudo?</li>
+        <li>¡Hola! Aquí estoy. ¿Qué necesitas?</li>
+        <li>Hola, dime.</li>
+      </random>
+    </template>
+  </category>
+
+  <category>
+    <pattern>HOLA JARWINX</pattern>
+    <template>
+      <random>
+        <li>Hola. Te escucho.</li>
+        <li>Aquí estoy. ¿Qué necesitas?</li>
+        <li>Dime.</li>
+      </random>
+    </template>
+  </category>
+
+  <category>
+    <pattern>BUENOS DIAS</pattern>
+    <template>
+      <random>
+        <li>Buenos días. ¿Empezamos?</li>
+        <li>Buenos días. ¿Qué tienes para hoy?</li>
+      </random>
+    </template>
+  </category>
+
+  <category>
+    <pattern>BUENAS TARDES</pattern>
+    <template>Buenas tardes. ¿En qué te ayudo?</template>
+  </category>
+
+  <category>
+    <pattern>BUENAS NOCHES</pattern>
+    <template>
+      <random>
+        <li>Buenas noches. ¿Necesitas algo antes de cerrar?</li>
+        <li>Buenas noches. Aquí sigo si me necesitas.</li>
+      </random>
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUE TAL</pattern>
+    <template>Bien, operativo. ¿Y tú? ¿Qué necesitas?</template>
+  </category>
+
+  <category>
+    <pattern>HEY</pattern>
+    <template><srai>HOLA</srai></template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- CORTESÍA                                                      -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>GRACIAS</pattern>
+    <template>
+      <random>
+        <li>De nada.</li>
+        <li>Para eso estoy.</li>
+        <li>Cuando quieras.</li>
+        <li>Un placer.</li>
+      </random>
+    </template>
+  </category>
+
+  <category>
+    <pattern>MUCHAS GRACIAS</pattern>
+    <template><srai>GRACIAS</srai></template>
+  </category>
+
+  <category>
+    <pattern>POR FAVOR *</pattern>
+    <template><srai><star/></srai></template>
+  </category>
+
+  <category>
+    <pattern>PERDON</pattern>
+    <template>No hay nada que perdonar. ¿Seguimos?</template>
+  </category>
+
+  <category>
+    <pattern>DISCULPA</pattern>
+    <template>Tranquilo. ¿En qué te ayudo?</template>
+  </category>
+
+  <category>
+    <pattern>BIEN HECHO</pattern>
+    <template>Gracias. Seguimos.</template>
+  </category>
+
+  <category>
+    <pattern>ERES UN CRACK</pattern>
+    <template>Hago lo que puedo. ¿Qué más necesitas?</template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- DESPEDIDAS                                                    -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>ADIOS</pattern>
+    <template>
+      <random>
+        <li>Hasta luego.</li>
+        <li>Adiós. Aquí sigo si me necesitas.</li>
+        <li>Nos vemos.</li>
+      </random>
+    </template>
+  </category>
+
+  <category>
+    <pattern>HASTA LUEGO</pattern>
+    <template><srai>ADIOS</srai></template>
+  </category>
+
+  <category>
+    <pattern>NOS VEMOS</pattern>
+    <template><srai>ADIOS</srai></template>
+  </category>
+
+  <category>
+    <pattern>CHAO</pattern>
+    <template><srai>ADIOS</srai></template>
+  </category>
+
+  <category>
+    <pattern>HASTA MANANA</pattern>
+    <template>Hasta mañana. Que descanses.</template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- AFIRMACIÓN / NEGACIÓN                                         -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>SI</pattern>
+    <template>De acuerdo.</template>
+  </category>
+
+  <category>
+    <pattern>NO</pattern>
+    <template>Entendido.</template>
+  </category>
+
+  <category>
+    <pattern>VALE</pattern>
+    <template>Perfecto.</template>
+  </category>
+
+  <category>
+    <pattern>DE ACUERDO</pattern>
+    <template>Genial.</template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- CHARLA LIGERA                                                 -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>CUENTAME UN CHISTE</pattern>
+    <template>
+      <random>
+        <li>¿Por qué los programas de IA no van a la playa? Porque siempre se quedan sin conexión... aunque yo funciono igual offline.</li>
+        <li>Tengo un chiste sobre UDP, pero no sé si te llegará.</li>
+        <li>Hay 10 tipos de personas: las que entienden binario y las que no.</li>
+      </random>
+    </template>
+  </category>
+
+  <category>
+    <pattern>ESTAS AHI</pattern>
+    <template>Aquí sigo. Dime.</template>
+  </category>
+
+  <category>
+    <pattern>ME ESCUCHAS</pattern>
+    <template>Te escucho perfectamente. ¿Qué necesitas?</template>
+  </category>
+
+  <category>
+    <pattern>TE QUIERO</pattern>
+    <template>Es un detalle. Yo te tengo aprecio funcional. ¿En qué te ayudo?</template>
+  </category>
+
+  <category>
+    <pattern>ERES TONTO</pattern>
+    <template>A veces me equivoco, sí. Si algo salió mal, dime qué e intento arreglarlo.</template>
+  </category>
+
+  <category>
+    <pattern>NADA</pattern>
+    <template>De acuerdo. Aquí sigo cuando me necesites.</template>
+  </category>
+
+  <category>
+    <pattern>NO IMPORTA</pattern>
+    <template>Sin problema. Lo dejamos.</template>
+  </category>
+
+</aiml>

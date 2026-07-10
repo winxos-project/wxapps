@@ -1,0 +1,25 @@
+{
+  "name": "jarwinx-aiml",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Capa de conocimiento AIML determinista pre-LLM para JarWinX Shell (Tier 3)",
+  "license": "MIT",
+  "type": "module",
+  "main": "integration/jarwinx-aiml-layer.ts",
+  "exports": {
+    ".": "./integration/jarwinx-aiml-layer.ts",
+    "./engine": "./engine/engine.ts",
+    "./alia": "./integration/alia-provider-adapter.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "bun test",
+    "build": "bun build integration/jarwinx-aiml-layer.ts --target bun --outdir dist"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "bun-types": "^1.0.0",
+    "@types/node": "^20.0.0"
+  }
+}

@@ -1,0 +1,21 @@
+[package]
+id          = "winx-vpn"
+name        = "VPN"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "GUI nativa de WireGuard (sidecar Rust)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://network/shield-halved"
+exec       = "/usr/bin/winx-vpn"
+categories = ["System", "Network"]
+
+[permissions]
+spawn = ["wg", "wg-quick"]
+caps  = ["CAP_NET_ADMIN"]

@@ -1,0 +1,17 @@
+[package]
+id          = "winx-wine-manager"
+name        = "Wine-Manager"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Prefijos Wine/DXVK/VKD3D"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://system/wine-glass"
+exec       = "/usr/bin/winx-wine-manager"
+categories = ["System"]

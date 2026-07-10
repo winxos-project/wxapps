@@ -1,0 +1,8 @@
+{
+  "name": "@winx/biome-config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Configuración compartida de Biome para apps y SDK WinX OS JR.",
+  "main": "./biome.json",
+  "files": ["biome.json"]
+}

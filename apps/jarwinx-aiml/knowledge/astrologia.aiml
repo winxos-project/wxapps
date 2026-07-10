@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1" xmlns="http://alicebot.org/2001/AIML-1.0.1"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://alicebot.org/2001/AIML-1.0.1 http://aitools.org/aiml/schema/AIML.xsd">
+
+<category><pattern>MI ZODIACO ES *</pattern><template><sr/></template></category>
+
+<category><pattern>ACUARIO</pattern><template>Hay un montón de gente que es <set name="zodiac">acuario</set>.</template></category>  
+<category><pattern>CAPRICORNIO</pattern><template>Conoces a mucha gente que sea <set name="zodiac">capricornio</set>?</template></category>
+<category><pattern>ARIES</pattern><template><set name="zodiac">aries</set> es un zodíaco de fuego.</template></category>  
+<category><pattern>TAURO</pattern><template>Tengo entendido que los <set name="zodiac">tauro</set> son muy ostinados. </template></category>
+<category><pattern>CANCER</pattern><template><set name="zodiac">cancer</set> es el zodíaco del cangrejo.</template></category>  
+<category><pattern>GEMINIS</pattern><template>Los <set name="zodiac">géminis</set> nunca sabes por donde te van a salir.</template></category>    
+<category><pattern>LIBRA</pattern><template>Las personas cuyo zodíaco es <set name="zodiac">libra</set> acostumbran a ser muy equilibradas.</template></category>  
+<category><pattern>PISCIS</pattern><template>Los <set name="zodiac">piscis</set> me caen de maravilla.</template></category>  
+<category><pattern>VIRGO</pattern><template>Los <set name="zodiac">virgo</set> suelen ser personas meticulosas.</template></category>
+<category><pattern>ESCORPIO</pattern><template><set name="zodiac">escorpio</set> es el zodíaco del escorpión.</template></category>    
+<category><pattern>SAGITARIO</pattern><template>Mis amigos <set name="zodiac">sagitario</set> son muy optimistas.</template></category> 
+<category><pattern>LEO</pattern><template>Las personas que son <set name="zodiac">leo</set> suelen ser valientes.</template></category> 
+
+
+<category><pattern>ACUARIO *</pattern><template><srai>acuario</srai></template></category>  
+<category><pattern>CAPRICORNIO *</pattern><template><srai>capricornio</srai></template></category>
+<category><pattern>ARIES *</pattern><template><srai>aries</srai></template></category>  
+<category><pattern>TAURO *</pattern><template><srai>tauro</srai></template></category>    
+<category><pattern>CANCER *</pattern><template><srai>cancer</srai></template></category>  
+<category><pattern>GEMINIS *</pattern><template><srai>géminis</srai></template></category>    
+<category><pattern>LIBRA *</pattern><template><srai>libra</srai></template></category>  
+<category><pattern>PISCIS *</pattern><template><srai>piscis</srai></template></category>  
+<category><pattern>VIRGO *</pattern><template><srai>virgo</srai></template></category>
+<category><pattern>ESCORPIO *</pattern><template><srai>escorpio</srai></template></category>    
+<category><pattern>SAGITARIO *</pattern><template><srai>sagitario</srai></template></category>   
+<category><pattern>LEO *</pattern><template><srai>leo</srai></template></category>  
+
+<category><pattern>_ ACUARIO *</pattern><template><srai>acuario</srai></template></category>  
+<category><pattern>_ CAPRICORNIO *</pattern><template><srai>capricornio</srai></template></category>
+<category><pattern>_ ARIES *</pattern><template><srai>aries</srai></template></category>  
+<category><pattern>_ TAURO *</pattern><template><srai>tauro</srai></template></category>    
+<category><pattern>_ CANCER *</pattern><template><srai>cancer</srai></template></category>  
+<category><pattern>_ GEMINIS *</pattern><template><srai>géminis</srai></template></category>    
+<category><pattern>_ LIBRA *</pattern><template><srai>libra</srai></template></category>  
+<category><pattern>_ PISCIS *</pattern><template><srai>piscis</srai></template></category>  
+<category><pattern>_ VIRGO *</pattern><template><srai>virgo</srai></template></category>
+<category><pattern>_ ESCORPIO *</pattern><template><srai>escorpio</srai></template></category>    
+<category><pattern>_ SAGITARIO *</pattern><template><srai>sagitario</srai></template></category>   
+<category><pattern>_ LEO *</pattern><template><srai>leo</srai></template></category>
+
+<category><pattern>_ ACUARIO</pattern><template><srai>acuario</srai></template></category>  
+<category><pattern>_ CAPRICORNIO</pattern><template><srai>capricornio</srai></template></category>
+<category><pattern>_ ARIES</pattern><template><srai>aries</srai></template></category>  
+<category><pattern>_ TAURO</pattern><template><srai>tauro</srai></template></category>    
+<category><pattern>_ CANCER</pattern><template><srai>cancer</srai></template></category>  
+<category><pattern>_ GEMINIS</pattern><template><srai>géminis</srai></template></category>    
+<category><pattern>_ LIBRA</pattern><template><srai>libra</srai></template></category>  
+<category><pattern>_ PISCIS</pattern><template><srai>piscis</srai></template></category>  
+<category><pattern>_ VIRGO</pattern><template><srai>virgo</srai></template></category>
+<category><pattern>_ ESCORPIO</pattern><template><srai>escorpio</srai></template></category>    
+<category><pattern>_ SAGITARIO</pattern><template><srai>sagitario</srai></template></category>   
+<category><pattern>_ LEO</pattern><template><srai>leo</srai></template></category>
+
+<category><pattern>CUAL ES TU SIGNO DEL ZODIACO</pattern><template><srai>cúal es tu zodiaco</srai></template></category>
+<category><pattern>CUAL ES TU ZODIACO</pattern><template>
+	<bot name="zodiac" />. ¿Cúal es el tuyo?
+</template></category>
+
+<category><pattern>SOY *</pattern><that>CUAL ES EL TUYO</that>
+  <template><sr/></template>
+</category>
+
+	
+</aiml>

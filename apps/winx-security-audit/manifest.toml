@@ -1,0 +1,17 @@
+[package]
+id          = "winx-security-audit"
+name        = "Security-Audit"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Auditoría local (permisos/servicios/firewall/AKI)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://security/shield-check"
+exec       = "/usr/bin/winx-security-audit"
+categories = ["Security", "System"]

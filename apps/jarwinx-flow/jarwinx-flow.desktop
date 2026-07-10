@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=JarWinX Flow
+Name[es]=JarWinX Flow
+GenericName=Automation Editor
+GenericName[es]=Editor de automatización
+Comment=Create and run no-code automation recipes (ADR-0027)
+Comment[es]=Crea y ejecuta recetas de automatización no-code
+Exec=jarwinx-flow
+Icon=jarwinx-flow
+Terminal=false
+Type=Application
+Categories=System;Utility;Automation;
+Keywords=automation;flow;recipe;nocode;ai;aki;
+StartupNotify=true

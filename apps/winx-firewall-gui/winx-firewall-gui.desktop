@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=WinX Firewall
+GenericName=Firewall Manager
+Comment=Manage nftables output rules (WinX privacy policy)
+Exec=winx-firewall-gui
+Icon=winx-firewall-gui
+Terminal=false
+Type=Application
+Categories=System;Security;Settings;
+Keywords=firewall;nftables;network;security;
+StartupNotify=true

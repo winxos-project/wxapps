@@ -1,0 +1,17 @@
+[package]
+id          = "winx-recall"
+name        = "Recall"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Memoria de pantalla (screenpipe, con consentimiento)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://ai/timeline"
+exec       = "/usr/bin/winx-recall"
+categories = ["AI", "Utility"]

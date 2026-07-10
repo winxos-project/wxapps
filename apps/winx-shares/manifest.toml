@@ -1,0 +1,20 @@
+[package]
+id          = "winx-shares"
+name        = "Shares"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Recursos compartidos Samba"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://network/folder-tree"
+exec       = "/usr/bin/winx-shares"
+categories = ["Network", "System"]
+
+[permissions]
+spawn = ["net"]

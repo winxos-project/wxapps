@@ -1,0 +1,9 @@
+{
+  "name": "@winxos/speech",
+  "version": "0.1.0-stub",
+  "description": "STT/TTS wrapper over speech.* MCP tools (tier 3)",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}

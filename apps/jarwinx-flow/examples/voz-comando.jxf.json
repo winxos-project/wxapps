@@ -1,0 +1,41 @@
+{
+  "id": "voz-comando-jarwinx",
+  "name": "Comando de voz → JarWinX",
+  "description": "Cuando el Voice Bridge (ESP32-S3) publica una locución con confianza ≥ 0.5, la envía a jarwinx.chat y notifica la respuesta en el escritorio (ADR-0036 §6.6 + ADR-0034).",
+  "version": 1,
+  "enabled": true,
+  "trigger": {
+    "type": "event",
+    "event": "speech.utterance",
+    "filter": { "source": "esp32" }
+  },
+  "tags": ["voz", "jarwinx", "esp32"],
+  "steps": [
+    {
+      "id": "s1",
+      "name": "Preguntar a JarWinX",
+      "action": {
+        "type": "aki-tool",
+        "tool": "ipc.connect",
+        "args": {
+          "socket": "jarwinx",
+          "method": "jarwinx.chat",
+          "params": { "text": "{{vars.event.text}}" }
+        }
+      },
+      "onError": "stop"
+    },
+    {
+      "id": "s2",
+      "name": "Notificar respuesta",
+      "action": {
+        "type": "notify",
+        "title": "JarWinX",
+        "body": "{{lastResult.reply}}"
+      },
+      "onError": "continue"
+    }
+  ],
+  "createdAt": "2026-06-12T00:00:00Z",
+  "updatedAt": "2026-06-12T00:00:00Z"
+}

@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+
+[package]
+name        = "jarwinx-mesh"
+version     = "0.1.0"
+edition     = "2021"
+description = "JarWinX Mesh — mDNS-based WinX node discovery and AKI tool federation"
+license     = "MIT"
+
+[[bin]]
+name = "jarwinx-mesh"
+path = "src/main.rs"
+
+[[bin]]
+name = "jarwinx-mesh-cli"
+path = "src/cli.rs"
+
+[dependencies]
+# mDNS / DNS-SD — pure-Rust implementation
+mdns-sd      = "0.11"
+# Async runtime
+tokio        = { version = "1", features = ["full"] }
+# Serialisation
+serde        = { version = "1", features = ["derive"] }
+serde_json   = "1"
+# Unix socket IPC
+tokio-util   = { version = "0.7", features = ["codec"] }
+# Logging
+tracing      = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# Network helpers
+local-ip-address = "0.6"
+gethostname  = "0.4"
+# Error handling
+anyhow       = "1"
+
+# ---- §6.4 PQC ML-KEM-768 + Noise XX hybrid handshake ------------------- #
+# ML-KEM-768 vía el tipo ml_kem::MlKem768. Se fija 0.2.x: el código usa la API
+# con `generate(&mut OsRng)` (rand_core 0.6 / rand 0.8); ml-kem 0.3 migró a
+# rand_core 0.10 y rompería esa firma. El crate no expone feature "mlkem768"
+# (los parameter sets 512/768/1024 están siempre disponibles).
+ml-kem        = { version = "0.2" }
+x25519-dalek  = { version = "2", features = ["static_secrets"] }
+snow          = { version = "0.9", features = ["default-resolver"] }
+hkdf          = "0.12"
+sha2          = "0.10"
+rand          = "0.8"
+hex           = "0.4"
+bytes         = "1"
+
+[profile.release]
+opt-level = 2
+strip     = true

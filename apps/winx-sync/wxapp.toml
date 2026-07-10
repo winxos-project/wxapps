@@ -1,0 +1,52 @@
+[app]
+id              = "org.winxos.sync"
+display_name    = "WinX Sync"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "network"
+summary         = "UI nativa de Syncthing sobre su REST API (conserva el core)"
+description     = """
+Frontend Glass nativo para Syncthing: carpetas, dispositivos, estado, conflictos y
+versiones. Consume la REST API local del daemon (127.0.0.1:8384); no reescribe el
+motor de sincronización. Anuncios globales/relays desactivados por defecto (solo LAN).
+"""
+source_url      = "https://github.com/winxos-os/winx-sync"
+
+[app.permissions]
+filesystem    = ["read:home"]
+network       = ["127.0.0.1:8384"]
+aki           = ["fs.read_file"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "sync.status"
+level   = "L1"
+summary = "Estado de carpetas y dispositivos Syncthing"
+params  = []
+
+[[app.tools]]
+id      = "sync.pause"
+level   = "L2"
+summary = "Pausa una carpeta de sincronización"
+params  = ["folder"]
+
+[[app.tools]]
+id      = "sync.resume"
+level   = "L2"
+summary = "Reanuda una carpeta de sincronización"
+params  = ["folder"]
+
+[app.web]
+jarwinx_server_eligible = true
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 880
+min_height              = 600

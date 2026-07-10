@@ -1,0 +1,49 @@
+# Dependencias
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+out/
+build/
+*.wxapp
+*.wxpkg
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+bun-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Cobertura y test
+coverage/
+.nyc_output/
+
+# Variables locales
+.env
+.env.local
+.env.*.local
+
+# Cache
+.cache/
+.bun/
+
+# stray temp tsconfig (mount no permite borrar; eliminar manualmente)
+tsconfig.check.tmp.json
+
+# Compiled JS shadowing .ts sources (keep .test.js)
+apps/wxapps/intelligence/src/**/*.js
+!apps/wxapps/intelligence/src/**/*.test.js
+!apps/wxapps/intelligence/src/**/helpers/*.js
+# Same shadows under the workspace SDK packages (CommonJS build cruft)
+sdk/packages/**/src/**/*.js
+!sdk/packages/**/src/**/*.test.js

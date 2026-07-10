@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: WinX OS Project Contributors <dev@winx>
+Date: Thu, 01 Jan 2026 00:00:02 +0000
+Subject: [PATCH 0003] winx: link JavaScriptCore dynamically (LGPL compliance)
+
+Bun bundles JavaScriptCore (JSC) statically by default.  WinX requires
+dynamic linking to comply with LGPL 2.1 (users must be able to replace
+the library).  See .github/PROJECT-GUIDELINES.md §6.4.
+
+Changes:
+- CMakeLists.txt: set JSC_LINK_DYNAMIC=ON for winx targets
+- Packaging: JSC shipped as separate libJavaScriptCore.so .wxpkg
+
+TODO(@winx-jr): test dynamic JSC build; ensure ABI stability.
+
+Signed-off-by: WinX OS Project Contributors <dev@winx>
+---
+ CMakeLists.txt  |  6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 0000001..0000002 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,6 +1,12 @@
++# WinX: force dynamic JSC on winx targets (LGPL 2.1 compliance)
++if(BUN_TARGET MATCHES "winx")
++  set(JSC_LINK_DYNAMIC ON CACHE BOOL "Link JSC dynamically" FORCE)
++  message(STATUS "WinX: JSC dynamic linking enabled (LGPL compliance)")
++endif()

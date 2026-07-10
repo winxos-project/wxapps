@@ -1,0 +1,52 @@
+[app]
+id              = "org.winxos.backup"
+display_name    = "WinX Backup"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "system"
+summary         = "Backup incremental local con snapshots Btrfs (sustituto de Timeshift)"
+description     = """
+Backup incremental local de WinX OS basado en snapshots Btrfs, integrado con el esquema
+A/B del rootfs (ADR-0014). Programación, retención y restauración. Sidecar Rust + UI
+React + MUI.
+"""
+source_url      = "https://github.com/winxos-os/winx-backup"
+
+[app.permissions]
+filesystem    = ["read:home"]
+network       = []
+aki           = ["fs.read_file"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "backup.list"
+level   = "L1"
+summary = "Lista los snapshots existentes"
+params  = []
+
+[[app.tools]]
+id      = "backup.create"
+level   = "L2"
+summary = "Crea un snapshot"
+params  = ["label"]
+
+[[app.tools]]
+id      = "backup.restore"
+level   = "L3"
+summary = "Restaura un snapshot (irreversible)"
+params  = ["id"]
+
+[app.web]
+jarwinx_server_eligible = false
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 880
+min_height              = 580

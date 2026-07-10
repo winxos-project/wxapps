@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  comandos.aiml — Comandos del sistema WinXOS
+  Base de conocimiento determinista para JarWinX Shell.
+  Cada categoría que requiere acción del sistema emite un marcador
+  de intención <oob> (out-of-band) que el motor traduce a una tool AKI.
+
+  Formato de intención:
+    <oob><tool name="NOMBRE_TOOL">{ "arg": "valor" }</tool></oob>
+
+  El motor JarWinX-AIML extrae el bloque <oob>, llama a la tool MCP
+  correspondiente vía AKI, y reemplaza el marcador por el resultado.
+-->
+<aiml version="2.0">
+
+  <!-- ============================================================ -->
+  <!-- GESTIÓN DE APLICACIONES                                       -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>ABRE *</pattern>
+    <template>
+      Abriendo <star/>.
+      <oob><tool name="apps.launch">{ "app": "<star/>" }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>ABRIR *</pattern>
+    <template><srai>ABRE <star/></srai></template>
+  </category>
+
+  <category>
+    <pattern>LANZA *</pattern>
+    <template><srai>ABRE <star/></srai></template>
+  </category>
+
+  <category>
+    <pattern>INICIA *</pattern>
+    <template><srai>ABRE <star/></srai></template>
+  </category>
+
+  <category>
+    <pattern>CIERRA *</pattern>
+    <template>
+      Cerrando <star/>.
+      <oob><tool name="apps.close">{ "app": "<star/>" }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>CERRAR *</pattern>
+    <template><srai>CIERRA <star/></srai></template>
+  </category>
+
+  <category>
+    <pattern>QUE APLICACIONES TENGO ABIERTAS</pattern>
+    <template>
+      Voy a revisar las aplicaciones abiertas.
+      <oob><tool name="apps.list_running">{}</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUE PROGRAMAS ESTAN ABIERTOS</pattern>
+    <template><srai>QUE APLICACIONES TENGO ABIERTAS</srai></template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- ESTADO DEL SISTEMA                                            -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>ESTADO DEL SISTEMA</pattern>
+    <template>
+      Consultando el estado del sistema.
+      <oob><tool name="system.status">{}</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>COMO ESTA EL SISTEMA</pattern>
+    <template><srai>ESTADO DEL SISTEMA</srai></template>
+  </category>
+
+  <category>
+    <pattern>CUANTA MEMORIA QUEDA</pattern>
+    <template>
+      Comprobando la memoria disponible.
+      <oob><tool name="system.memory">{}</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>CUANTA RAM HAY LIBRE</pattern>
+    <template><srai>CUANTA MEMORIA QUEDA</srai></template>
+  </category>
+
+  <category>
+    <pattern>USO DE CPU</pattern>
+    <template>
+      Midiendo el uso de CPU.
+      <oob><tool name="system.cpu">{}</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>CUANTO ESPACIO QUEDA EN DISCO</pattern>
+    <template>
+      Comprobando el espacio en disco.
+      <oob><tool name="system.disk">{}</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>ESPACIO EN DISCO</pattern>
+    <template><srai>CUANTO ESPACIO QUEDA EN DISCO</srai></template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- ENERGÍA Y SESIÓN                                              -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>APAGA EL EQUIPO</pattern>
+    <template>
+      Voy a apagar el equipo. Confirma diciendo "sí, apaga".
+      <oob><tool name="system.confirm_shutdown">{ "action": "poweroff" }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>APAGA EL ORDENADOR</pattern>
+    <template><srai>APAGA EL EQUIPO</srai></template>
+  </category>
+
+  <category>
+    <pattern>REINICIA EL EQUIPO</pattern>
+    <template>
+      Voy a reiniciar el equipo. Confirma diciendo "sí, reinicia".
+      <oob><tool name="system.confirm_shutdown">{ "action": "reboot" }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SUSPENDE EL EQUIPO</pattern>
+    <template>
+      Suspendiendo el sistema.
+      <oob><tool name="system.suspend">{}</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>CIERRA LA SESION</pattern>
+    <template>
+      Cerrando la sesión.
+      <oob><tool name="session.logout">{}</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>BLOQUEA LA PANTALLA</pattern>
+    <template>
+      Bloqueando la pantalla.
+      <oob><tool name="session.lock">{}</tool></oob>
+    </template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- NOTIFICACIONES Y RECORDATORIOS                                -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>RECUERDAME *</pattern>
+    <template>
+      De acuerdo, te recordaré: <star/>.
+      <oob><tool name="notifications.show">{ "text": "<star/>" }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>PON UN RECORDATORIO *</pattern>
+    <template><srai>RECUERDAME <star/></srai></template>
+  </category>
+
+  <category>
+    <pattern>LIMPIA LAS NOTIFICACIONES</pattern>
+    <template>
+      Limpiando las notificaciones.
+      <oob><tool name="notifications.clear">{}</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUE NOTIFICACIONES TENGO</pattern>
+    <template>
+      Revisando tus notificaciones.
+      <oob><tool name="notifications.list">{}</tool></oob>
+    </template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- VOLUMEN Y AUDIO                                               -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>SUBE EL VOLUMEN</pattern>
+    <template>
+      Subiendo el volumen.
+      <oob><tool name="audio.volume_up">{ "step": 10 }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>BAJA EL VOLUMEN</pattern>
+    <template>
+      Bajando el volumen.
+      <oob><tool name="audio.volume_down">{ "step": 10 }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>SILENCIA EL AUDIO</pattern>
+    <template>
+      Silenciando el audio.
+      <oob><tool name="audio.mute">{}</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUITA EL SILENCIO</pattern>
+    <template>
+      Activando el audio.
+      <oob><tool name="audio.unmute">{}</tool></oob>
+    </template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- BRILLO Y PANTALLA                                            -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>SUBE EL BRILLO</pattern>
+    <template>
+      Subiendo el brillo.
+      <oob><tool name="display.brightness_up">{ "step": 10 }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>BAJA EL BRILLO</pattern>
+    <template>
+      Bajando el brillo.
+      <oob><tool name="display.brightness_down">{ "step": 10 }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>ACTIVA EL MODO OSCURO</pattern>
+    <template>
+      Activando el modo oscuro.
+      <oob><tool name="display.set_theme">{ "theme": "dark" }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>ACTIVA EL MODO CLARO</pattern>
+    <template>
+      Activando el modo claro.
+      <oob><tool name="display.set_theme">{ "theme": "light" }</tool></oob>
+    </template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- CAPTURA Y ARCHIVOS                                            -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>HAZ UNA CAPTURA DE PANTALLA</pattern>
+    <template>
+      Capturando la pantalla.
+      <oob><tool name="screenshot.capture">{ "mode": "full" }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>CAPTURA LA PANTALLA</pattern>
+    <template><srai>HAZ UNA CAPTURA DE PANTALLA</srai></template>
+  </category>
+
+  <category>
+    <pattern>ABRE LA CARPETA *</pattern>
+    <template>
+      Abriendo la carpeta <star/>.
+      <oob><tool name="files.open_folder">{ "path": "<star/>" }</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>BUSCA EL ARCHIVO *</pattern>
+    <template>
+      Buscando archivos que coincidan con <star/>.
+      <oob><tool name="files.search">{ "query": "<star/>" }</tool></oob>
+    </template>
+  </category>
+
+  <!-- ============================================================ -->
+  <!-- HORA Y FECHA                                                  -->
+  <!-- ============================================================ -->
+
+  <category>
+    <pattern>QUE HORA ES</pattern>
+    <template>
+      <oob><tool name="system.time">{}</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>QUE DIA ES HOY</pattern>
+    <template>
+      <oob><tool name="system.date">{}</tool></oob>
+    </template>
+  </category>
+
+  <category>
+    <pattern>EN QUE FECHA ESTAMOS</pattern>
+    <template><srai>QUE DIA ES HOY</srai></template>
+  </category>
+
+</aiml>

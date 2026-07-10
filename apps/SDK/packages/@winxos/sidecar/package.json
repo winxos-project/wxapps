@@ -1,0 +1,13 @@
+{
+  "name": "@winxos/sidecar",
+  "version": "0.1.0",
+  "description": "Cliente tipado GUI<->sidecar sobre el bridge AKI (patron P1 nativizacion)",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  }
+}

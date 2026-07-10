@@ -1,0 +1,51 @@
+[app]
+id              = "org.winxos.shares"
+display_name    = "WinX Shares"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "network"
+summary         = "GUI de carpetas compartidas SMB (configura Samba; conserva smbd)"
+description     = """
+Gestión nativa de carpetas compartidas SMB: edita smb.conf y controla el servicio smbd.
+No reimplementa el servidor Samba. Sidecar Rust + UI React + MUI.
+"""
+source_url      = "https://github.com/winxos-os/winx-shares"
+
+[app.permissions]
+filesystem    = ["read:home", "write:home"]
+network       = []
+aki           = ["svc.start", "svc.stop"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "shares.list"
+level   = "L1"
+summary = "Lista los recursos compartidos"
+params  = []
+
+[[app.tools]]
+id      = "shares.add"
+level   = "L2"
+summary = "Crea un recurso compartido"
+params  = ["name", "path"]
+
+[[app.tools]]
+id      = "shares.remove"
+level   = "L3"
+summary = "Elimina un recurso compartido"
+params  = ["name"]
+
+[app.web]
+jarwinx_server_eligible = false
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 840
+min_height              = 560

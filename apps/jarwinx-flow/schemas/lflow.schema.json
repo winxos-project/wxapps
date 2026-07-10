@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://winxos.eu/schemas/lflow.schema.json",
+  "title": "JarWinX Flow (.lflow)",
+  "description": "Formato de flujo No-Code de JarWinX Flow. JSON portable, reproducible y firmable con minisign. Ver ADR-0027.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "nodes"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "description": "Versión del esquema .lflow.",
+      "type": "string",
+      "const": "0"
+    },
+    "id": {
+      "description": "Identificador estable del flujo (UUID v4 recomendado).",
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "description": "Nombre legible del flujo.",
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "description": "Versión semántica del flujo definida por el autor.",
+      "type": "string",
+      "default": "0.1.0"
+    },
+    "description": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/edge" },
+      "default": []
+    },
+    "triggers": {
+      "description": "IDs de nodos de tipo trigger que inician la ejecución.",
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    }
+  },
+  "definitions": {
+    "node": {
+      "type": "object",
+      "required": ["id", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "description": "Tipo de nodo. Conjunto mínimo v1.0.",
+          "type": "string",
+          "enum": [
+            "Manual",
+            "Schedule",
+            "SpeechInput",
+            "JarWinXAI",
+            "MCPTool",
+            "FileSystem",
+            "HTTPRequest",
+            "If",
+            "Switch",
+            "CodeJS",
+            "Notification"
+          ]
+        },
+        "label": { "type": "string" },
+        "params": {
+          "description": "Parámetros específicos del tipo de nodo.",
+          "type": "object",
+          "default": {}
+        },
+        "position": {
+          "type": "object",
+          "required": ["x", "y"],
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" }
+          }
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "description": "Puerto de salida origen, formato nodeId:port (port por defecto 'out').",
+          "type": "string",
+          "pattern": "^[^:]+(:[A-Za-z0-9_-]+)?$"
+        },
+        "to": {
+          "description": "Puerto de entrada destino, formato nodeId:port (port por defecto 'in').",
+          "type": "string",
+          "pattern": "^[^:]+(:[A-Za-z0-9_-]+)?$"
+        }
+      }
+    }
+  }
+}

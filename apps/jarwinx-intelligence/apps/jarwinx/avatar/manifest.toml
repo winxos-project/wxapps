@@ -1,0 +1,21 @@
+name         = "jarwinx-avatar"
+version      = "0.1.0"
+revision     = 1
+architecture = "x86_64"
+type         = "app"
+license      = "MIT"
+summary      = "Avatar flotante de sistema JarWinX"
+description  = "Avatar flotante siempre visible que refleja el estado operativo del agente Intelligence mediante una nube de partículas animadas."
+maintainer   = "WinX Project Contributors <dev@winx-os.org>"
+
+[depends]
+"winx-jr" = ">=1.0.0"
+
+[build]
+source_date_epoch = 1748390400
+toolchain         = "winx-devkit-apps-0.1.0"
+target            = "x86_64-winx-linux-gnu"
+
+[winx]
+tier   = 4
+origin = "community"

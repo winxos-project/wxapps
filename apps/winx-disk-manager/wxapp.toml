@@ -1,0 +1,46 @@
+[app]
+id              = "org.winxos.disk-manager"
+display_name    = "WinX Disk Manager"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "system"
+summary         = "GUI de discos y particiones (libparted) con BTRFS A/B"
+description     = """
+Gestión nativa de discos y particiones sobre libparted, con soporte de subvolúmenes
+BTRFS A/B (updates atómicos + rollback, ADR-0014). No reimplementa el particionado.
+Sidecar Rust privilegiado + UI React + MUI. Sustituye a GParted.
+"""
+source_url      = "https://github.com/winxos-os/winx-disk-manager"
+
+[app.permissions]
+filesystem    = ["read:home"]
+network       = []
+aki           = []
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "disk.list"
+level   = "L1"
+summary = "Lista discos y particiones"
+params  = []
+
+[[app.tools]]
+id      = "disk.usage"
+level   = "L1"
+summary = "Uso de los sistemas de ficheros montados"
+params  = []
+
+[app.web]
+jarwinx_server_eligible = false
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 900
+min_height              = 600

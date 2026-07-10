@@ -1,0 +1,9 @@
+{
+  "name": "@winxos/applet-kit",
+  "version": "0.1.0",
+  "description": "Componentes de alto nivel para apps .wxapp de lista/acción (nativización)",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.tsx",
+  "types": "src/index.tsx"
+}

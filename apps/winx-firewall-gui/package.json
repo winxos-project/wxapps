@@ -1,0 +1,35 @@
+{
+  "name": "winx-firewall-gui",
+  "version": "0.1.0-dev",
+  "description": "WinX Firewall — nftables OUTPUT rule manager (React + MUI rewrite)",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "bun test tests/",
+    "lint": "biome check src/ tests/",
+    "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mui/material": "^6.0.0",
+    "@mui/icons-material": "^6.0.0",
+    "@emotion/react": "^11.13.0",
+    "@emotion/styled": "^11.13.0",
+    "@winxos/desktop": "*",
+    "@winxos/shell": "*",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "@winxos/ui": "*"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.8.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.5.0",
+    "@vitejs/plugin-react": "^4.3.3",
+    "vite": "^5.4.10"
+  }
+}

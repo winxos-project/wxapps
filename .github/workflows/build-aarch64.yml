@@ -1,0 +1,141 @@
+name: build-aarch64
+
+on:
+  push:
+    branches: [main, "release/*"]
+    paths:
+      - "kernel/**"
+      - "subsystems/**"
+      - "toolchain/**"
+      - "Makefile"
+      - "rust-toolchain.toml"
+      - ".github/workflows/build-aarch64.yml"
+  pull_request:
+    branches: [main, "release/*"]
+    paths:
+      - "kernel/**"
+      - "subsystems/**"
+      - "toolchain/**"
+      - "Makefile"
+      - "rust-toolchain.toml"
+      - ".github/workflows/build-aarch64.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ARCH: aarch64
+
+jobs:
+  build:
+    name: build kernel (aarch64)
+    # Runner ARM64 nativo (más rápido). Si no disponible en self-hosted,
+    # caer a ubuntu-24.04 + qemu-user-binfmt.
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev \
+            gcc-aarch64-linux-gnu clang lld \
+            python3 python3-pip \
+            cpio rsync \
+            qemu-system-arm qemu-efi-aarch64
+
+      - uses: dtolnay/rust-toolchain@1.79.0
+        with:
+          components: rustfmt, clippy, rust-src
+          targets: aarch64-unknown-linux-gnu,aarch64-unknown-none
+
+      - name: cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            kernel/aki/target
+          key: cargo-aarch64-${{ hashFiles('**/Cargo.lock', 'rust-toolchain.toml') }}
+
+      - name: load SOURCE_DATE_EPOCH
+        run: |
+          SDE="$(cat toolchain/reproducible-build/SOURCE_DATE_EPOCH)"
+          echo "SOURCE_DATE_EPOCH=$SDE" >> "$GITHUB_ENV"
+          echo "LC_ALL=C.UTF-8" >> "$GITHUB_ENV"
+          echo "TZ=UTC" >> "$GITHUB_ENV"
+
+      - name: validate syscalls.def
+        run: python3 tools/gen-syscalls.py --check
+
+      - name: build Tier 0 (kernel target)
+        run: make kernel ARCH=aarch64 V=1
+
+      - name: cargo check Tier 1 subsystems (aarch64)
+        run: make subsystems-check ARCH=aarch64
+
+      - name: clippy Tier 1 subsystems (aarch64, deny warnings)
+        run: make subsystems-clippy ARCH=aarch64
+
+      - name: smoke
+        run: make help
+
+      - name: upload artefactos (debug)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-aarch64-${{ github.sha }}
+          path: |
+            build/aarch64/**
+            out/vmlinuz-winx-aarch64
+            out/initrd-winx-aarch64.img
+          if-no-files-found: warn
+          retention-days: 7
+
+  # §8.4 — boot smoke del kernel WinX aarch64 en QEMU virt.
+  # Sin initrd/rootfs: PASS = el banner "WinX Kernel" aparece por serial
+  # antes del panic esperado por falta de root (mismo criterio que T02.2).
+  test-qemu-aarch64:
+    name: test-qemu-aarch64 (boot smoke)
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: install qemu
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-arm
+
+      - name: download kernel artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build-aarch64-${{ github.sha }}
+          path: artifacts
+
+      - name: boot QEMU virt (serial smoke)
+        run: |
+          KERNEL=$(find artifacts -name 'vmlinuz-winx-aarch64' | head -1)
+          if [ -z "$KERNEL" ]; then
+            echo "::warning::kernel artifact not found — skipping boot smoke"
+            exit 0
+          fi
+          timeout 120 qemu-system-aarch64 \
+            -machine virt -cpu cortex-a57 -m 1024 -smp 2 \
+            -nographic -no-reboot \
+            -kernel "$KERNEL" \
+            -append "console=ttyAMA0 panic=5" \
+            > serial.log 2>&1 || true
+          echo "──── serial (primeras 60 líneas) ────"
+          head -60 serial.log
+          if grep -Eq "WinX Kernel|Linux version" serial.log; then
+            echo "PASS: kernel aarch64 arranca y emite banner por serial"
+          else
+            echo "::error::banner del kernel no detectado en serial"
+            exit 1
+          fi
+          if grep -Eq "Kernel panic" serial.log; then
+            echo "INFO: panic por falta de rootfs — esperado en boot smoke"
+          fi

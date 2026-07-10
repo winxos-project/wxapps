@@ -1,0 +1,27 @@
+[package]
+name = "tts-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Binario `tts`: sintesis de voz por linea de comandos"
+
+[[bin]]
+name = "tts"
+path = "src/main.rs"
+
+[dependencies]
+tts-core = { workspace = true }
+tts-text = { workspace = true }
+tts-models = { workspace = true }
+serde_json = { workspace = true }
+candle-core = { workspace = true }
+candle-nn = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[features]
+default = []
+cuda = ["tts-models/cuda"]
+metal = ["tts-models/metal"]

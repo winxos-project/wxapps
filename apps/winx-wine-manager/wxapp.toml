@@ -1,0 +1,46 @@
+[app]
+id              = "org.winxos.wine-manager"
+display_name    = "WinX Wine Manager"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "system"
+summary         = "GUI de prefijos Wine/DXVK/VKD3D (Wine 11 + ARM64EC + Hangover)"
+description     = """
+Gestión de prefijos Wine/DXVK/VKD3D: instalar apps Windows, configurar DLLs y consultar
+compatibilidad. Aprovecha Wine 11 + ARM64EC + Hangover (ADR-0022) y NTSync (ADR-0013).
+Sidecar Rust + UI React + MUI.
+"""
+source_url      = "https://github.com/winxos-os/winx-wine-manager"
+
+[app.permissions]
+filesystem    = ["read:home", "write:home"]
+network       = []
+aki           = ["process.spawn", "fs.read_file", "fs.write_file"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "wine.prefixes"
+level   = "L1"
+summary = "Lista los prefijos Wine"
+params  = []
+
+[[app.tools]]
+id      = "wine.run"
+level   = "L2"
+summary = "Ejecuta un .exe en un prefijo"
+params  = ["prefix", "exe"]
+
+[app.web]
+jarwinx_server_eligible = false
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 900
+min_height              = 600

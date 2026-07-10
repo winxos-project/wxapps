@@ -1,0 +1,186 @@
+name: build-x86_64
+
+on:
+  push:
+    branches: [main, "release/*"]
+    paths:
+      - "kernel/**"
+      - "subsystems/**"
+      - "toolchain/**"
+      - "Makefile"
+      - "rust-toolchain.toml"
+      - ".github/workflows/build-x86_64.yml"
+  pull_request:
+    branches: [main, "release/*"]
+    paths:
+      - "kernel/**"
+      - "subsystems/**"
+      - "toolchain/**"
+      - "Makefile"
+      - "rust-toolchain.toml"
+      - ".github/workflows/build-x86_64.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ARCH: x86_64
+
+jobs:
+  build:
+    name: build kernel (x86_64)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev \
+            gcc-x86-64-linux-gnu clang lld \
+            python3 python3-pip \
+            cpio rsync \
+            qemu-system-x86 ovmf
+
+      - uses: dtolnay/rust-toolchain@1.79.0
+        with:
+          components: rustfmt, clippy, rust-src
+          targets: x86_64-unknown-linux-gnu,x86_64-unknown-none
+
+      - name: cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            kernel/aki/target
+          key: cargo-x86_64-${{ hashFiles('**/Cargo.lock', 'rust-toolchain.toml') }}
+
+      - name: load SOURCE_DATE_EPOCH
+        run: |
+          SDE="$(cat toolchain/reproducible-build/SOURCE_DATE_EPOCH)"
+          echo "SOURCE_DATE_EPOCH=$SDE" >> "$GITHUB_ENV"
+          echo "LC_ALL=C.UTF-8" >> "$GITHUB_ENV"
+          echo "TZ=UTC" >> "$GITHUB_ENV"
+
+      - name: validate syscalls.def
+        run: python3 tools/gen-syscalls.py --check
+
+      - name: build Tier 0 (kernel target)
+        run: make kernel ARCH=x86_64 V=1
+
+      # WinX-NT executive C tests: unit + M1 pe-exec. pe-exec PRUEBA que un PE
+      # Win32 real (mingw, binarios committeados en m1exe/) se ejecuta E2E sobre el
+      # ejecutivo — cargador PE -> IAT -> ntdll -> NtOpenFile/NtWriteFile/NtReadFile.
+      # Corre con `cc` de host (no llvm-mingw, no QEMU): gatea el diferenciador
+      # Win32 (GA blocker B-E) que antes se ejecutaba sin verificación en CI.
+      - name: test Tier 0 (winx-nt unit + M1 PE execution)
+        run: make test-c
+
+      - name: cargo check Tier 1 subsystems (x86_64)
+        run: make subsystems-check ARCH=x86_64
+
+      - name: clippy Tier 1 subsystems (x86_64, deny warnings)
+        run: make subsystems-clippy ARCH=x86_64
+
+      - name: smoke — Makefile help y bootstrap dry
+        run: |
+          make help
+          bash toolchain/scripts/bootstrap.sh || true   # WARN aceptable en CI runner
+
+      - name: upload artefactos (debug)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-x86_64-${{ github.sha }}
+          path: |
+            build/x86_64/**
+          if-no-files-found: warn
+          retention-days: 7
+
+  build-pe:
+    name: build PE toolchain + cmd.exe (x86_64)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: install llvm-mingw dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang-18 lld-18 llvm-18 llvm-18-tools \
+            mingw-w64 mingw-w64-tools \
+            cmake ninja-build
+
+      - name: create x86_64-w64-mingw32-clang wrapper
+        run: |
+          sudo tee /usr/local/bin/x86_64-w64-mingw32-clang > /dev/null <<'EOF'
+          #!/bin/bash
+          exec clang-18 -target x86_64-w64-mingw32 "$@"
+          EOF
+          sudo tee /usr/local/bin/x86_64-w64-mingw32-clang++ > /dev/null <<'EOF'
+          #!/bin/bash
+          exec clang++-18 -target x86_64-w64-mingw32 "$@"
+          EOF
+          sudo chmod +x \
+            /usr/local/bin/x86_64-w64-mingw32-clang \
+            /usr/local/bin/x86_64-w64-mingw32-clang++
+          # llvm-rc-18 → llvm-rc symlink for cmake toolchain
+          if [ ! -f /usr/bin/llvm-rc-18 ]; then
+            sudo ln -sf "$(command -v llvm-rc-18 2>/dev/null || echo llvm-rc)" \
+              /usr/local/bin/llvm-rc-18 || true
+          fi
+          # llvm-windres wrapper (used by cmd CMakeLists)
+          if ! command -v llvm-windres &>/dev/null; then
+            sudo tee /usr/local/bin/llvm-windres > /dev/null <<'WEOF'
+          #!/bin/bash
+          exec llvm-rc-18 "$@"
+          WEOF
+            sudo chmod +x /usr/local/bin/llvm-windres
+          fi
+          x86_64-w64-mingw32-clang --version
+
+      - name: verify toolchain triple
+        run: |
+          x86_64-w64-mingw32-clang \
+            -target x86_64-w64-mingw32 \
+            -o /tmp/hello_pe.exe \
+            -x c - <<'EOF'
+          int main(void) { return 0; }
+          EOF
+          file /tmp/hello_pe.exe | grep -i "PE32+"
+
+      - name: cmake configure cmd.exe
+        run: |
+          cmake \
+            -DCMAKE_TOOLCHAIN_FILE="${GITHUB_WORKSPACE}/toolchain/cmake/llvm-mingw-x86_64.cmake" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -G Ninja \
+            -S subsystems/winx-cmd/src \
+            -B build/winx-cmd
+
+      - name: cmake build cmd.exe
+        run: cmake --build build/winx-cmd --verbose
+
+      - name: verify PE output
+        run: |
+          PE="build/winx-cmd/cmd.exe"
+          test -f "$PE"
+          file "$PE" | grep -iE "PE32\+.*executable.*Windows"
+          ls -lh "$PE"
+          echo "PE build: OK"
+
+      - name: upload PE artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pe-x86_64-${{ github.sha }}
+          path: |
+            build/winx-cmd/cmd.exe
+          if-no-files-found: error
+          retention-days: 14

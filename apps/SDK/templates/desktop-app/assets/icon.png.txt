@@ -1,0 +1,11 @@
+PLACEHOLDER — Replace this file with assets/icon.png (PNG 512×512, RGBA).
+
+The WinX Store requires:
+- Format: PNG (RGBA)
+- Min size: 256×256
+- Recommended: 512×512
+- No transparency at edges (use full-bleed background)
+- Square only
+
+You can generate a starting icon with any tool (e.g., Figma, Inkscape) using
+Font Awesome 7 as the base glyph and your brand color as background.

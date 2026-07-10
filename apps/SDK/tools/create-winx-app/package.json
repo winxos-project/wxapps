@@ -1,0 +1,15 @@
+{
+  "name": "create-winx-app",
+  "version": "0.1.0",
+  "description": "Scaffolder for new WinX .wxapp projects",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-winx-app": "src/index.ts"
+  },
+  "scripts": {
+    "start": "bun src/index.ts",
+    "test": "bun test"
+  },
+  "engines": { "bun": ">=1.1.0" }
+}

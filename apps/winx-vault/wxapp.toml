@@ -1,0 +1,64 @@
+[app]
+id              = "org.winxos.vault"
+display_name    = "WinX Vault"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "security"
+summary         = "Gestor de contraseñas local (KDBX) — reemplazo nativo de KeePassXC"
+description     = """
+Gestor de contraseñas nativo de WinX OS: bases KDBX 4 interoperables con KeePassXC,
+generador, TOTP y autollenado vía portapapeles con borrado temporizado. 100 % local,
+sin red salvo import/export explícito. Núcleo Rust (RustCrypto) + UI React + MUI.
+"""
+source_url      = "https://github.com/winxos-os/winx-vault"
+
+[app.permissions]
+filesystem    = ["read:home", "write:home"]
+network       = []
+aki           = ["clipboard.write", "fs.read_file", "fs.write_file"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "vault.list"
+level   = "L1"
+summary = "Lista entradas de la bóveda (sin secretos)"
+params  = []
+
+[[app.tools]]
+id      = "vault.get"
+level   = "L2"
+summary = "Obtiene una entrada con su secreto"
+params  = ["id"]
+
+[[app.tools]]
+id      = "vault.put"
+level   = "L2"
+summary = "Crea o actualiza una entrada"
+params  = ["entry"]
+
+[[app.tools]]
+id      = "vault.unlock"
+level   = "L2"
+summary = "Desbloquea la bóveda"
+params  = ["passphrase"]
+
+[[app.tools]]
+id      = "vault.lock"
+level   = "L1"
+summary = "Bloquea la bóveda"
+params  = []
+
+[app.web]
+jarwinx_server_eligible = false
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 820
+min_height              = 560

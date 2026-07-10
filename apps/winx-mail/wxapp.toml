@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+# winx-mail — cliente de correo (ADR-0068 §EXP-9.1). Addon Tier 4, fuera de la ISO base.
+[app]
+id = "winx-mail"
+name = "Correo"
+version = "1.0.0"
+tier = 4
+exec = "/usr/local/bin/winx-jr /usr/share/winx/apps/winx-mail/dist/main.js"
+icon = "mail"
+singleton = true
+
+[capabilities]
+# Red OPT-IN por cuenta (deny-all por defecto, ADR-0003). Sin precarga de remotos.
+network = "opt-in"
+aki = ["fs.read", "fs.write", "clipboard.writeText"]
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "mail.list"
+level   = "L1"
+summary = "Lista mensajes de una carpeta"
+params  = ["folder"]
+
+[[app.tools]]
+id      = "mail.read"
+level   = "L1"
+summary = "Lee un mensaje"
+params  = ["id"]
+
+[[app.tools]]
+id      = "mail.send"
+level   = "L2"
+summary = "Envía un borrador"
+params  = ["draft"]

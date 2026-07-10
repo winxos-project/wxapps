@@ -1,0 +1,2 @@
+{ "$schema": "https://biomejs.dev/schemas/1.9.0/schema.json",
+  "files": { "ignore": ["dist", "out"] }, "linter": { "enabled": true, "rules": { "recommended": true } } }

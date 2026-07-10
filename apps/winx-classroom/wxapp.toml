@@ -1,0 +1,46 @@
+[app]
+id              = "org.winxos.classroom"
+display_name    = "WinX Classroom"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "education"
+summary         = "Modo educativo que explica el SO con JarWinX Shell"
+description     = """
+Modo educativo de WinX OS: lecciones interactivas sobre tiers, kernel/NT, AKI y
+servicios, con explicaciones de procesos en vivo vía JarWinX Shell. Solo lectura.
+Contenido localizable. UI React + MUI.
+"""
+source_url      = "https://github.com/winxos-os/winx-classroom"
+
+[app.permissions]
+filesystem    = ["read:home"]
+network       = []
+aki           = ["process.list"]
+notifications = false
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "classroom.lessons"
+level   = "L1"
+summary = "Lista las lecciones disponibles"
+params  = []
+
+[[app.tools]]
+id      = "classroom.start"
+level   = "L2"
+summary = "Inicia una lección"
+params  = ["id"]
+
+[app.web]
+jarwinx_server_eligible = true
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 900
+min_height              = 600

@@ -1,0 +1,51 @@
+[app]
+id              = "org.winxos.containers"
+display_name    = "WinX Containers"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "developer"
+summary         = "GUI de contenedores sobre podman (reemplazo de Podman Desktop)"
+description     = """
+Gestión nativa de contenedores e imágenes sobre la API/CLI de podman (sin daemon root,
+sin Electron). Sidecar Rust + UI React + MUI. No reimplementa el runtime de contenedores.
+"""
+source_url      = "https://github.com/winxos-os/winx-containers"
+
+[app.permissions]
+filesystem    = ["read:home"]
+network       = []
+aki           = ["process.spawn", "net.connections"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "container.list"
+level   = "L1"
+summary = "Lista los contenedores"
+params  = []
+
+[[app.tools]]
+id      = "container.start"
+level   = "L2"
+summary = "Arranca un contenedor"
+params  = ["id"]
+
+[[app.tools]]
+id      = "container.stop"
+level   = "L2"
+summary = "Detiene un contenedor"
+params  = ["id"]
+
+[app.web]
+jarwinx_server_eligible = true
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 960
+min_height              = 620

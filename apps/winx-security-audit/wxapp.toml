@@ -1,0 +1,46 @@
+[app]
+id              = "org.winxos.security-audit"
+display_name    = "WinX Security Audit"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "security"
+summary         = "Auditorías de seguridad locales (permisos, servicios, firewall, log AKI)"
+description     = """
+Auditorías de seguridad locales de WinX OS: permisos de archivos, servicios activos,
+reglas nftables y verificación del log encadenado del AKI (ADR-0016). Informe con
+severidad y recomendaciones; sin acciones destructivas. UI React + MUI.
+"""
+source_url      = "https://github.com/winxos-os/winx-security-audit"
+
+[app.permissions]
+filesystem    = ["read:home"]
+network       = []
+aki           = ["fs.read_file", "svc.list", "net.firewall.list"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "audit.run"
+level   = "L2"
+summary = "Ejecuta una auditoría de seguridad"
+params  = []
+
+[[app.tools]]
+id      = "audit.findings"
+level   = "L1"
+summary = "Hallazgos de la última auditoría"
+params  = []
+
+[app.web]
+jarwinx_server_eligible = true
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 900
+min_height              = 600

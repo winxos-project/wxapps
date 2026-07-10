@@ -1,0 +1,17 @@
+[package]
+id          = "winx-syncd"
+name        = "WinX Sync"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Sincronización del perfil de experiencia entre dispositivos (ADR-0070)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/main.js"
+
+[ui]
+icon       = "winx-icon://system/sync"
+exec       = "/usr/bin/winx-syncd"
+categories = ["System", "Network"]

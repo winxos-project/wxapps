@@ -1,0 +1,100 @@
+[app]
+# Manifest auditado contra `winx/AGENTS.md §4` (catalogo AKI v1.0, ROADMAP M0.7).
+# Si el catálogo final renombra `fs.list` → `fs.list_dir`, basta cambiar
+# esta entrada y el wrapper M1.12 en `src/agent/tools/`.
+id           = "org.winx.jarwinx.intelligence"
+display_name = "Intelligence"
+icon         = "icons/256.png"
+runtime      = "winx-jr"
+runtime_version = ">=1.0.0"
+version      = "0.1.0"
+category     = "developer"
+summary      = "Agente IA autónomo con auto-extensión vía MCP"
+description  = """
+Agente de inteligencia artificial capaz de responder a clientes de forma
+autónoma y crear dinámicamente nuevos servidores MCP para ampliar sus propias
+capacidades. Integra un LLM local y opera sin telemetría ni acceso a servicios
+externos no declarados.
+"""
+source_url   = "https://github.com/winx-os/jarwinx-intelligence"
+
+[app.permissions]
+filesystem   = ["read:home", "write:home/Documents/intelligence"]
+network      = []
+# Catálogo AKI declarado por NIVEL DE CONTROL (ver ROADMAP-INTELLIGENCE §0.4).
+# El manifiesto concede acceso; la política C0–C3 del agente regula la fricción
+# (C0/C1 sin diálogo; C2 = "first_time"; C3 = "always"). El LiveCore autónomo
+# está limitado a C0–C1 salvo elevación temporal aprobada por el usuario.
+aki          = [
+  # --- C0 · Observación (solo lectura, nunca pregunta) ---
+  "fs.read",
+  "fs.list",
+  "process.list",
+  "svc.status",
+  "net.status",
+  "power.status",
+  # --- C1 · Asistencia (cambios reversibles de bajo impacto) ---
+  "fs.write",
+  # notifications.send / clipboard.* NO existen en el catálogo AKI v1.2
+  # (validate-aki-manifest.ts 2026-06-12): declararlas daría method_not_found.
+  # Re-activar cuando un nuevo ADR amplíe el catálogo (misma familia que los
+  # intents notifications.* del router AIML, ROADMAP §6.4b).
+  # "notifications.send",
+  # "clipboard.read",
+  # "clipboard.write",
+  # ipc.connect (catálogo v1.2, ADR-0057): canal JSON-RPC al backend
+  # jarwinx-shell (/run/winx/jarwinx.sock). L1/C1: solo sockets allowlisted
+  # por el AKI; nunca abre paths arbitrarios.
+  "ipc.connect",
+  # jarwinx.aiml_match (C0): consulta AIML determinista antes del LLM (M1/AIML).
+  # Registrada por jarwinx-shell al arrancar; devuelve matched+score+intents.
+  "jarwinx.aiml_match",
+  # --- C2 · Operación (cambios de estado reversibles, requieren first_time) ---
+  "process.spawn",
+  "svc.start",
+  "svc.stop",
+  "pkg.install",
+  "pkg.list",
+  # --- C3 · Administración (irreversibles/críticas, requieren always) ---
+  "process.kill",
+  "pkg.remove"
+]
+notifications = true
+microphone   = false
+camera       = false
+# El coordinador necesita el bus inter-app para orquestar otras apps WinX OS.
+interwinx    = true
+
+# Servicio en background — proceso vivo siempre activo (ROADMAP-INTELLIGENCE §0.5).
+# Schema `[app.service]` oficializado en `AGENTS.md §4` (gap-A, tarea M0.9).
+# Mientras el runtime no lo soporte de forma nativa, el LiveCore se simula como
+# ventana oculta en desarrollo (WINX_DEV_MOCK=1).
+[app.service]
+background     = true
+autostart      = "on_login"
+service_entry  = "src/service.ts"
+# Subconjunto C0–C1 que el servicio puede usar de forma autónoma sin diálogo.
+autonomous_aki = [
+  "fs.read",
+  "fs.list",
+  "process.list",
+  "svc.status",
+  "net.status",
+  "power.status"
+  # "notifications.send"  # fuera del catálogo v1.2 — ver nota en aki=[...]
+]
+# Control máximo autónomo sin elevación aprobada por el humano (C0–C3).
+max_autonomous_control = "C1"
+# Canal de presencia que consume el avatar (PRESENCE_CHANNEL de @winx/web-bridge).
+presence_channel = "org.winx.intelligence:state.changed"
+# El servicio formula preguntas por voz; la E/S de voz la materializa el avatar
+# (org.winx.jarwinx.avatar declara microphone=true). Por eso aquí microphone
+# permanece en false (mínimo privilegio).
+voice_interaction = true
+
+[app.web]
+jarwinx_server_eligible = true
+web_entry    = "index.html"
+kiosk_mode   = false
+min_width    = 900
+min_height   = 600

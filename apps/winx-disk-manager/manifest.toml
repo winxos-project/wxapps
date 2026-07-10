@@ -1,0 +1,20 @@
+[package]
+id          = "winx-disk-manager"
+name        = "Disk-Manager"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Gestor de discos (sustituye GParted)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://system/hard-drive"
+exec       = "/usr/bin/winx-disk-manager"
+categories = ["System"]
+
+[permissions]
+spawn = ["lsblk"]

@@ -1,0 +1,52 @@
+[app]
+id              = "org.winxos.cloud-sync"
+display_name    = "WinX Cloud Sync"
+icon            = "icons/256.png"
+runtime         = "WinX OS JR"
+runtime_version = ">=1.0.0"
+version         = "0.1.0"
+category        = "network"
+summary         = "GUI sobre rclone para sync/backup a cloud (Drive, S3…)"
+description     = """
+Interfaz gráfica sobre rclone para sincronización y backup a servicios cloud (Google
+Drive, S3 y compatibles). No reimplementa rclone; lo orquesta vía sidecar. Distinto de
+winx-cloud (cliente WebDAV de Nextcloud). UI React + MUI.
+"""
+source_url      = "https://github.com/winxos-os/winx-cloud-sync"
+
+[app.permissions]
+filesystem    = ["read:home", "write:home"]
+network       = []
+aki           = ["process.spawn"]
+notifications = true
+microphone    = false
+camera        = false
+interwinxos   = true
+
+
+# ── P4 (MCP-first): tools AKI que esta app PUBLICA ──
+
+[[app.tools]]
+id      = "rclone.remotes"
+level   = "L1"
+summary = "Lista los remotos configurados"
+params  = []
+
+[[app.tools]]
+id      = "rclone.status"
+level   = "L1"
+summary = "Estado de la última sincronización"
+params  = []
+
+[[app.tools]]
+id      = "rclone.sync"
+level   = "L2"
+summary = "Sincroniza un remoto con una ruta"
+params  = ["remote", "path"]
+
+[app.web]
+jarwinx_server_eligible = false
+web_entry               = "index.html"
+kiosk_mode              = false
+min_width               = 880
+min_height              = 580

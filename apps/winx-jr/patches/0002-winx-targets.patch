@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: WinX OS Project Contributors <dev@winx>
+Date: Thu, 01 Jan 2026 00:00:01 +0000
+Subject: [PATCH 0002] winx: add winx-x86_64 and winx-aarch64 build targets
+
+Registers two new Bun build targets that produce binaries for WinX OS:
+  - winx-x86_64   (x86_64-winx-pe / x86_64-winx-linux-gnu)
+  - winx-aarch64  (aarch64-winx-pe / aarch64-winx-linux-gnu)
+
+These targets wire into the Zig cross-compilation infrastructure.
+
+TODO(@winx-jr): update Zig build.zig with cross-target definitions.
+
+Signed-off-by: WinX OS Project Contributors <dev@winx>
+---
+ build.zig  |  16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/build.zig b/build.zig
+index 0000000..0000001 100644
+--- a/build.zig
++++ b/build.zig
+@@ -0,0 +1,16 @@
++// WinX cross-targets — appended to existing target resolution
++// TODO(@winx-jr): integrate into existing build.zig target map
++// const winx_x86_64 = CrossTarget{
++//     .cpu_arch = .x86_64,
++//     .os_tag   = .winx,   // requires Zig OS tag registration
++//     .abi      = .gnu,
++// };
++// const winx_aarch64 = CrossTarget{
++//     .cpu_arch = .aarch64,
++//     .os_tag   = .winx,
++//     .abi      = .gnu,
++// };

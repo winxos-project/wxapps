@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node", "vite/client"],
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "paths": {
+      "@winx/aki": ["../../../sdk/packages/@winx/aki/src/index.ts"],
+      "@winx/desktop": ["../../../sdk/packages/@winx/desktop/src/index.ts"],
+      "@winx/web-bridge": ["../../../sdk/packages/@winx/web-bridge/src/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"],
+  "exclude": [
+    "src/types/vendor.d.ts",
+    "src/__tests__",
+    "dist",
+    "out",
+    "node_modules"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@winxos/theme",
+  "version": "0.1.0-dev",
+  "description": "WinX shared MUI theme + design tokens (ADR-0024 motion + ADR-0032 toolkit)",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens": "./src/tokens.ts"
+  },
+  "peerDependencies": {
+    "@mui/material": "^6.0.0"
+  },
+  "devDependencies": {
+    "@mui/material": "^6.0.0",
+    "typescript": "^5.5.0"
+  }
+}

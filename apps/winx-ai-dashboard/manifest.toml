@@ -1,0 +1,17 @@
+[package]
+id          = "winx-ai-dashboard"
+name        = "Ai-Dashboard"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Modelos Ollama y hardware NPU/GPU/VRAM"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://ai/microchip"
+exec       = "/usr/bin/winx-ai-dashboard"
+categories = ["AI", "System"]

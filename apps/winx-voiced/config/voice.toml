@@ -1,0 +1,22 @@
+# winx-voiced — audio routing policy (ADR-0085 §3)
+# Copy to ~/.config/winx/voice.toml or /etc/winx/voice.toml
+
+[audio]
+# single   — play only on the nearest / originating device (default)
+# broadcast — play on every speaker-capable satellite
+# follow   — nearest by recency (future: live hand-off)
+routing = "single"
+
+# Also announce on the PC speakers (winx-speech). Typically paired with
+# broadcast. Default false keeps single playback truly single.
+include_pc = false
+
+[tts]
+# Motor de síntesis (winx-tts). El `speak` de winx-voiced sintetiza la respuesta
+# a bytes WAV con este binario (ROADMAP winx-tts W1). 100% local (ADR-0003).
+bin = "tts"
+# Directorio del modelo de voz (config.json + model.safetensors [+ vocab.json]).
+model_dir = "/usr/share/winx/voices/es_ES"
+# Rate de salida en Hz para el I2S del satélite ESP32-S3 (el firmware salta la
+# cabecera WAV y reproduce a rate fijo). 0 = usar el rate del modelo.
+sample_rate = 22050

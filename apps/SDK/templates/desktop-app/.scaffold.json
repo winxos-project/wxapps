@@ -1,0 +1,12 @@
+{
+  "$schema": "../../tools/create-winx-app/scaffold.schema.json",
+  "description": "Canonical desktop .wxapp template — React 18 + MUI v6 + winx-jr.",
+  "replace": {
+    "@winxapps/desktop-app-template": "@winxapps/{{appSlug}}",
+    "com.tuempresa.desktop-app-template": "{{appId}}",
+    "desktop-app-template": "{{appSlug}}",
+    "Desktop App Template": "{{appName}}",
+    "Plantilla canónica .wxapp — React 18 + MUI v6 + winx-jr": "{{description}}",
+    "WinX OS Project Contributors <dev@winxos.eu>": "{{author}}"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@winxos/desktop",
+  "version": "0.1.0-dev",
+  "description": "WinX Desktop SDK — bridge from Tier 2 React/MUI apps to compositor, NT subsystem and Tier 1 services",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./window": "./src/window.ts",
+    "./layer-shell": "./src/layer-shell.ts",
+    "./tray": "./src/tray.ts",
+    "./clipboard": "./src/clipboard.ts",
+    "./notifications": "./src/notifications.ts",
+    "./shortcuts": "./src/shortcuts.ts",
+    "./fs": "./src/fs.ts",
+    "./pkg": "./src/pkg.ts",
+    "./aki": "./src/aki.ts",
+    "./ntreg": "./src/ntreg.ts",
+    "./spawn": "./src/spawn.ts",
+    "./foreign-toplevel": "./src/foreign-toplevel.ts",
+    "./workspaces": "./src/workspaces.ts",
+    "./proc": "./src/proc.ts",
+    "./perf": "./src/perf.ts",
+    "./audio": "./src/audio.ts",
+    "./net": "./src/net.ts",
+    "./firewall": "./src/firewall.ts",
+    "./services": "./src/services.ts",
+    "./sessions": "./src/sessions.ts",
+    "./autostart": "./src/autostart.ts",
+    "./bluetooth": "./src/bluetooth.ts",
+    "./display": "./src/display.ts",
+    "./input": "./src/input.ts",
+    "./badge": "./src/badge.ts",
+    "./idle": "./src/idle.ts",
+    "./shell": "./src/shell.ts",
+    "./file-associations": "./src/file-associations.ts"
+  },
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target browser",
+    "test": "bun test tests/",
+    "lint": "biome check src/ tests/",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.8.0",
+    "typescript": "^5.5.0",
+    "bun-types": "latest"
+  }
+}

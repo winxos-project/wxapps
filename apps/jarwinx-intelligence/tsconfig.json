@@ -1,0 +1,38 @@
+{
+  // Type-check de TODO el monorepo sin emitir (lo usa `npm run type-check`).
+  // NOTA: no es un proyecto `composite`/solution (eso entra en conflicto con
+  // `noEmit` y producía TS6305/TS6310). Cada paquete conserva su propio tsconfig
+  // para `tsc -b` / build; aquí se verifican todos en un único programa no-emit.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "paths": {
+      "@winx/aki": ["./sdk/packages/@winx/aki/src/index.ts"],
+      "@winx/desktop": ["./sdk/packages/@winx/desktop/src/index.ts"],
+      "@winx/web-bridge": ["./sdk/packages/@winx/web-bridge/src/index.ts"]
+    }
+  },
+  "include": [
+    "sdk/packages/@winx/aki/src",
+    "sdk/packages/@winx/desktop/src",
+    "sdk/packages/@winx/web-bridge/src",
+    "apps/wxapps/intelligence/src"
+  ],
+  "exclude": [
+    "**/__tests__/**",
+    "**/*.d.ts",
+    "**/dist/**",
+    "**/out/**",
+    "**/node_modules/**"
+  ]
+}

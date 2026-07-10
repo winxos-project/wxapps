@@ -1,0 +1,41 @@
+# manifest.winx.toml — declaración canónica de la .wxapp
+# Documentación: ../../docs/05-manifest.md
+
+[app]
+id            = "com.tuempresa.desktop-app-template"
+name          = "Desktop App Template"
+version       = "0.1.0"
+description   = "Plantilla canónica .wxapp — React 18 + MUI v6 + winx-jr"
+icon          = "assets/icon.png"
+author        = "WinX OS Project Contributors <dev@winxos.eu>"
+license       = "MIT"
+tier_required = 2                                       # 2 = Desktop GUI
+
+[build]
+entrypoint = "src/main.tsx"
+targets    = ["winx-x86_64", "winx-aarch64"]            # ambos OBLIGATORIOS
+
+[entitlements]
+# Declara aquí SOLO las tools MCP que tu código realmente invoca.
+# Cada llamada aki.call("X.Y", ...) requiere "X.Y" en esta lista.
+mcp_tools = [
+  "fs.read_file",
+  "fs.write_file",
+  "notifications.send",
+]
+
+[entitlements.fs]
+read_paths  = ["~/Documents"]
+write_paths = ["~/Documents", "~/.config/desktop-app-template"]
+
+# [entitlements.net]
+# egress_urls = ["https://api.tu-servicio.com/*"]   # descomenta si necesitas internet
+
+# [provides.mcp_tools]
+# "mi-app.get_status" = { description = "Estado actual de la app" }
+
+[store]
+category    = "productivity"
+screenshots = []                                        # añade rutas relativas a screenshots
+homepage    = "https://github.com/winx-project/winx"
+keywords    = ["template", "react", "mui", "winx"]

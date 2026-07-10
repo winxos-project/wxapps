@@ -1,0 +1,21 @@
+{
+  "name": "intelligence-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "sdk/packages/@winx/*",
+    "apps/wxapps/*"
+  ],
+  "scripts": {
+    "build:all": "bun run --filter '*' build",
+    "test": "bun test --recursive",
+    "lint": "biome check .",
+    "lint:fix": "biome check --apply .",
+    "type-check": "tsc --noEmit --project tsconfig.json"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.8.0",
+    "@winx/biome-config": "*",
+    "typescript": "^5.5.0"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@winxos/shell",
+  "version": "0.1.0-dev",
+  "description": "WinX Tier 2 shared app shell: window chrome, i18n (es_ES/en_US), command palette, mode provider, a11y defaults (ADR-0032)",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.tsx",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "peerDependencies": {
+    "@mui/material": "^6.0.0",
+    "@mui/icons-material": "^6.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "dependencies": {
+    "@winxos/theme": "*"
+  },
+  "devDependencies": {
+    "@mui/material": "^6.0.0",
+    "@mui/icons-material": "^6.0.0",
+    "@types/react": "^18.3.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "typescript": "^5.5.0"
+  }
+}

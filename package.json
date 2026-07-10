@@ -1,0 +1,24 @@
+{
+  "name": "winxos",
+  "version": "0.0.1",
+  "private": true,
+  "workspaces": [
+    "apps/winx-crea",
+    "apps/winx-mcp",
+    "apps/winx-ui-gallery",
+    "apps/winx-calc",
+    "apps/SDK/packages/@winxos/*"
+  ],
+  "scripts": {
+    "icons:app": "node ./icons/app-icons/gen.mjs",
+    "icons:fs": "node ./icons/fs-icons/gen.mjs",
+    "icons:index": "node ./icons/lib/build-index.mjs",
+    "icons:fa:sync": "pwsh ./icons/sync.ps1",
+    "icons:sys:fetch": "pwsh ./icons/system-theme/fetch.ps1",
+    "icons:sys:gen": "node ./icons/system-theme/gen-app-icons.mjs"
+  },
+
+  "dependencies": {
+    "sharp": "^0.35.2"
+  }
+}

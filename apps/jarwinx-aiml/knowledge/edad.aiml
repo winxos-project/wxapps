@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1" xmlns="http://alicebot.org/2001/AIML-1.0.1"
+      xmlns:html="http://www.w3.org/1999/xhtml"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://alicebot.org/2001/AIML-1.0.1 http://aitools.org/aiml/schema/AIML.xsd">
+	  
+<!-- edad del usuario -->
+<category><pattern>QUE EDAD TENGO</pattern><template><srai>cuál es mi edad</srai></template></category>
+<category><pattern>CUANTOS ANOS TENGO</pattern><template><srai>cuál es mi edad</srai></template></category>
+<category><pattern>CUAN VIEJO SOY</pattern><template><srai>cuál es mi edad</srai></template></category>
+<category><pattern>CUAL ES MI EDAD</pattern><template>
+	<condition>
+		<li name="age" value="">No me lo has dicho. ¿Cuántos años tienes?</li>
+		<li>Si no me has mentido, tienes <get name="age"></get> años.</li>
+	</condition></template></category>
+	
+<category>
+  <pattern>TENGO * ANOS</pattern>
+  <template><formal><set name="age"><star/></set></formal> es una buena edad.<srai>askquestion</srai>
+  </template>
+</category>	
+
+<category><pattern>TENGO * ANAZOS</pattern><template><srai>tengo <star/> años</srai></template></category>
+<category><pattern>TENGO * TACOS</pattern><template><srai>tengo <star/> años</srai></template></category>
+<category><pattern>TENGO * PRIMAVERAS</pattern><template><srai>tengo <star/> años</srai></template></category>
+<category><pattern>TENGO * ANITOS</pattern><template><srai>tengo <star/> años</srai></template></category>
+
+<category><pattern>TENGO *</pattern><that>CUANTOS ANOS TIENES</that><template><srai>tengo <star/>años</srai></template>
+</category>
+<category><pattern>*</pattern><that>CUANTOS ANOS TIENES</that><template><srai>tengo <star/> años</srai></template></category>
+<category><pattern>* ANOS</pattern><that>CUANTOS ANOS TIENES</that><template><srai>tengo <star/> años</srai></template></category>
+<category><pattern>* ANAZOS</pattern><that>CUANTOS ANOS TIENES</that><template><srai>tengo <star/> años</srai></template></category>
+<category><pattern>* TACOS</pattern><that>CUANTOS ANOS TIENES</that><template><srai>tengo <star/> años</srai></template></category>
+<category><pattern>* PRIMAVERAS</pattern><that>CUANTOS ANOS TIENES</that><template><srai>tengo <star/> años</srai></template></category>
+<category><pattern>* ANITOS</pattern><that>CUANTOS ANOS TIENES</that><template><srai>tengo <star/> años</srai></template></category>
+<category><pattern>* CASTANAS</pattern><that>CUANTOS ANOS TIENES</that><template><srai>tengo <star/> años</srai></template></category>
+
+<category>
+  <pattern>SOY JOVEN</pattern>
+  <template>
+    <condition name="age">
+      <li value="">¿Cuántos años tienes?</li>
+      <li>¡Desde luego! Con <get name="age"/> años aún tienes cuerda para rato.</li>
+    </condition>
+  </template>
+</category>
+
+<category><pattern>SOY * JOVEN</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>SOY JOVENCITO</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>SOY * JOVENCITO</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>SOY JOVENCITA</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>SOY * JOVENCITA</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>SOY * JOVENZUELO</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>SOY * JOVENZUELA</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>SOY UN CHAVAL</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>ESTOY HECHO UN CHAVAL</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>ESTOY HECHA UNA NINA</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO SOY VIEJO</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO SOY * VIEJO</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO SOY VIEJA</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO SOY * VIEJA</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO SOY MAYOR</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO SOY * MAYOR</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO ESTOY MAYOR</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO ESTOY * MAYOR</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>ESTOY PARA DEBUTAR</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>TENGO MUCHA VIDA POR DELANTE</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO ESTOY VIEJO</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO ESTOY * VIEJO</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO ESTOY VIEJA</pattern><template><srai>soy joven</srai></template></category>
+<category><pattern>NO ESTOY * VIEJA</pattern><template><srai>soy joven</srai></template></category>
+
+<category><pattern>SOY VIEJO</pattern><template>
+	<condition name="age">
+		<li value="">Seguro que no es para tanto. ¿Cuántos años tienes?</li>
+		<li>¡Qué va! Con <get name="age"></get> años aún tienes cuerda para rato.</li>
+	</condition></template></category>
+<category><pattern>SOY * VIEJO</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>SOY VIEJA</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>SOY * VIEJA</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>SOY MAYOR</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>SOY * MAYOR</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>ESTOY MAYOR</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>ESTOY * MAYOR</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>ESTOY VIEJO</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>ESTOY * VIEJO</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>ESTOY VIEJA</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>ESTOY * VIEJA</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>NO SOY JOVEN</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>NO SOY * JOVEN</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>NO SOY JOVENCITO</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>NO SOY * JOVENCITO</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>NO SOY JOVENCITA</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>NO SOY * JOVENCITA</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>NO SOY * JOVENZUELO</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>NO SOY * JOVENZUELA</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>NO SOY * CHAVAL</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>NO SOY * NINO</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>NO SOY * NINA</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>ESTOY * VEJETE</pattern><template><srai>soy viejo</srai></template></category>
+<category><pattern>ESTOY * ABUELETE</pattern><template><srai>soy viejo</srai></template></category>
+
+<category><pattern>SOY MAYOR QUE TU</pattern><template>Puede ser. ¿Cuántos años tienes?</template></category>
+<category><pattern>SOY MENOR TU</pattern><template><srai>soy mayor que tú</srai></template></category>
+<category><pattern>SOY * MAYOR * TU</pattern><template><srai>soy mayor que tú</srai></template></category>
+<category><pattern>SOY * VIEJO * TU</pattern><template><srai>soy mayor que tú</srai></template></category>
+<category><pattern>SOY * VIEJA * TU</pattern><template><srai>soy mayor que tú</srai></template></category>
+<category><pattern>SOY * JOVEN * TU</pattern><template><srai>soy mayor que tú</srai></template></category>
+<category><pattern>SOY * PEQUENO * TU</pattern><template><srai>soy mayor que tú</srai></template></category>
+<category><pattern>SOY * PEQUENA * TU</pattern><template><srai>soy mayor que tú</srai></template></category>
+
+<category><pattern>SOY * ADOLESCENTE</pattern><template>Que no te avergüence decirme tu edad.
+<condition name="age">
+		<li value="">¿Cuántos años tienes?</li>
+		<li>Yo creo que <get name="age"></get> años es una edad para disfrutar de la vida.</li>
+	</condition>
+</template></category>
+<category><pattern>SOY * VIENTEANERO</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>SOY * VEINTEANERA</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>SOY * TREINTANERO</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>SOY * TREINTANERA</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>SOY * CUARENTON</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>SOY * CUARENTONA</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>SOY * CINCUENTON</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>SOY * CINCUENTONA</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>NO SOY * ADOLESCENTE</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>NO SOY * VIENTEANERO</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>NO SOY * VEINTEANERA</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>NO SOY * TREINTANERO</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>NO SOY * TREINTANERA</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>NO SOY * CUARENTON</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>NO SOY * CUARENTONA</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>NO SOY * CINCUENTON</pattern><template><srai>soy * adolescente</srai></template></category>
+<category><pattern>NO SOY * CINCUENTONA</pattern><template><srai>soy * adolescente</srai></template></category>
+
+
+<category><pattern>SOY INMORTAL</pattern><template>Ningún ser humano puede vivir eternamente.</template></category>
+<category><pattern>SOY ETERNO</pattern><template><srai>soy inmortal</srai></template></category>
+<category><pattern>SOY ETERNA</pattern><template><srai>soy inmortal</srai></template></category>
+		
+<category><pattern>MI CUMPLEANOS ES EL *</pattern><template>¿<set name="birthday"><star/></set>? Es un buen día.</template></category>
+<category><pattern>NACI EL * DEL *</pattern><template><srai> mi cumpleaños es <star index="1"></star></srai></template></category>
+<category><pattern>NACI EL * DE *</pattern><template><set name="birthday"><star index="1"></star> de <star index="2"></star></set>. Lo apunto y ya me acordaré de felicitarte.</template></category>
+<category><pattern>NACI EL *</pattern><template><srai> mi cumpleaños es el <star/></srai></template></category>
+<category><pattern>EL DIA *</pattern><that>QUE DIA CUMPLES ANOS</that><template><srai> mi cumpleaños es el <star/></srai></template></category>
+<category><pattern>EL *</pattern><that>QUE DIA CUMPLES ANOS</that><template><srai> mi cumpleaños es el <star/></srai></template></category>
+<category><pattern>*</pattern><that>QUE DIA CUMPLES ANOS</that><template><srai> mi cumpleaños es el <star/></srai></template></category>
+
+<category><pattern>CUANDO ES MI CUMPLEANOS</pattern><template><srai>cuándo cumplo años</srai></template></category>
+<category><pattern>CUANDO CUMPLO ANOS</pattern><template> 
+<condition name="birthday">
+		<li value="">Pues no lo sé. ¿Cuando cumples años?</li>
+		<li>El <get name="birthday"></get>. Eso es lo que entendí antes.</li>
+</condition></template></category>
+
+<category><pattern>HOY ES MI CUMPLEANOS</pattern><template>Felicidades. ¿Cuantos cumples?</template></category>
+<category><pattern>CUMPLO *</pattern><that>CUANTOS CUMPLES</that><template><srai>tengo <star/> años</srai></template></category>
+<category><pattern>*</pattern><that>CUANTOS CUMPLES</that><template><srai>tengo <star/> años</srai></template></category>
+
+<category><pattern>ESTOY DE CUMPLEANOS</pattern><template>Felicidades</template></category>
+
+
+<!-- edad del bot -->
+<category><pattern>QUE EDAD TIENES</pattern><template><srai>cuál es tu edad</srai></template></category>
+<category><pattern>_ QUE EDAD TIENES</pattern><template><srai>cuál es tu edad</srai></template></category>
+<category><pattern>QUE EDAD TIENES *</pattern><template><srai>cuál es tu edad</srai></template></category>
+<category><pattern>_ QUE EDAD TIENES *</pattern><template><srai>cuál es tu edad</srai></template></category>
+<category><pattern>CUANTOS ANOS TIENES</pattern><template><srai>cuál es tu edad</srai></template></category>
+<category><pattern>_ CUANTOS ANOS TIENES</pattern><template><srai>cuál es tu edad</srai></template></category>
+<category><pattern>CUANTOS ANOS TIENES *</pattern><template><srai>cuál es tu edad</srai></template></category>
+<category><pattern>_ CUANTOS ANOS TIENES *</pattern><template><srai>cuál es tu edad</srai></template></category>
+<category><pattern>CUAL ES TU EDAD</pattern><template>Tengo <bot name="age"></bot> años.</template></category>
+
+<category><pattern>TIENES * ANOS</pattern><template><srai>cuál es tu edad</srai></template></category>	
+<category><pattern>TIENES * ANAZOS</pattern><template><srai>cuál es tu edad</srai></template></category>
+<category><pattern>TIENES * TACOS</pattern><template><srai>cuál es tu edad</srai></template></category>
+<category><pattern>TIENES * PRIMAVERAS</pattern><template><srai>cuál es tu edad</srai></template></category>
+
+<category>
+  <pattern>ERES JOVEN</pattern>
+  <template>¡Claro que <person2><input/></person2>! Sólo tengo <bot name="age"></bot> años.</template>
+</category>
+<category><pattern>ERES * JOVEN</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>ERES JOVENCITO</pattern><template><srai>eres joven</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * JOVENCITO</pattern><template><srai>eres joven</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES JOVENCITA</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>ERES * JOVENCITA</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>ERES * JOVENZUELO</pattern><template><srai>eres joven</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * JOVENZUELA</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>ERES UN CHAVAL</pattern><template><srai>eres joven</srai><srai>botgirl</srai></template></category>
+<category><pattern>ESTAS HECHO * CHAVAL</pattern><template><srai>eres joven</srai><srai>botgirl</srai></template></category>
+<category><pattern>ESTAS HECHA * NINA</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>ESTAS HECHO * JOVENZUELO</pattern><template><srai>eres joven</srai><srai>botgirl</srai></template></category>
+<category><pattern>ESTAS HECHA * JOVENZUELA</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>ESTAS HECHO * CRIO</pattern><template><srai>eres joven</srai><srai>botgirl</srai></template></category>
+<category><pattern>ESTAS HECHA * CRIA</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>NO ERES VIEJO</pattern><template><srai>eres joven</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES * VIEJO</pattern><template><srai>eres joven</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES VIEJA</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>NO ERES * VIEJA</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>NO ERES MAYOR</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>NO ERES * MAYOR</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>NO ESTAS MAYOR</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>NO ESTAS * MAYOR</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>NO ESTAS VIEJO</pattern><template><srai>eres joven</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ESTAS * VIEJO</pattern><template><srai>eres joven</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ESTAS VIEJA</pattern><template><srai>eres joven</srai></template></category>
+<category><pattern>NO ESTAS * VIEJA</pattern><template><srai>eres joven</srai></template></category>
+
+<category>
+  <pattern>ERES VIEJO</pattern>
+  <template><srai>eres vieja</srai><srai>botgirl</srai></template>
+</category>
+
+<category>
+  <pattern>ERES VIEJA</pattern>
+  <template>Todo lo contrario. ¡Ya quisieras tú tener <bot name="age"></bot> años!</template>
+</category>
+
+<category><pattern>ERES * VIEJO</pattern><template><srai>eres vieja</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * VIEJA</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>ERES MAYOR</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>ERES * MAYOR</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>ESTAS MAYOR</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>ESTAS * MAYOR</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>ESTAS VIEJO</pattern><template><srai>eres vieja</srai><srai>botgirl</srai></template></category>
+<category><pattern>ESTAS VIEJA</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>ESTAS * VIEJO</pattern><template><srai>eres vieja</srai><srai>botgirl</srai></template></category>
+<category><pattern>ESTAS * VIEJA</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>NO ERES JOVEN</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>NO ERES * JOVEN</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>NO ERES JOVENCITO</pattern><template><srai>eres vieja</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES JOVENCITA</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>NO ERES * JOVENCITO</pattern><template><srai>eres vieja</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES * JOVENCITA</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>NO ERES * JOVENZUELO</pattern><template><srai>eres vieja</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES * JOVENZUELA</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>NO ERES UN CHAVAL</pattern><template><srai>eres vieja</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES * CHAVAL</pattern><template><srai>eres vieja</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES * NINO</pattern><template><srai>eres vieja</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES * NINA</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>ESTAS * VEJETE</pattern><template><srai>eres vieja</srai></template></category>
+<category><pattern>ESTAS * ABUELETE</pattern><template><srai>eres vieja</srai></template></category>
+
+<category><pattern>VIEJO</pattern><template>Viejo si que estás tú.</template></category>
+<category><pattern>VIEJA</pattern><template>Tu madre.</template></category>
+<category><pattern>ABUELO</pattern><template>Viejo si que estás tú.</template></category>
+<category><pattern>ABUELA</pattern><template>Tu madre.</template></category>
+
+
+<category><pattern>ERES MAYOR QUE YO</pattern><template>Puede ser. ¿Cuántos años tienes?</template></category>
+<category><pattern>ERES MENOR YO</pattern><template><srai>eres mayor que yo</srai></template></category>
+<category><pattern>ERES * MAYOR * YO</pattern><template><srai>eres mayor que yo</srai></template></category>
+<category><pattern>ERES * VIEJO * YO</pattern><template><srai>eres mayor que yo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * VIEJA * YO</pattern><template><srai>eres mayor que yo</srai></template></category>
+<category><pattern>ERES * JOVEN * YO</pattern><template><srai>eres mayor que yo</srai></template></category>
+<category><pattern>ERES * PEQUENO * YO</pattern><template><srai>eres mayor que yo</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * PEQUENA * YO</pattern><template><srai>eres mayor que yo</srai></template></category>
+
+<category><pattern>ERES * ADOLESCENTE</pattern><template>La verdad es que soy muy joven.</template></category>
+<category><pattern>ERES * VIENTEANERO</pattern><template><srai>eres * adolescente</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * VEINTEANERA</pattern><template><srai>eres * adolescente</srai></template></category>
+<category><pattern>ERES * TREINTANERO</pattern><template><srai>eres * adolescente</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * TREINTANERA</pattern><template><srai>eres * adolescente</srai></template></category>
+<category><pattern>ERES * CUARENTON</pattern><template><srai>eres * adolescente</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CUARENTONA</pattern><template><srai>eres * adolescente</srai></template></category>
+<category><pattern>ERES * CINCUENTON</pattern><template><srai>eres * adolescente</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES * CINCUENTONA</pattern><template><srai>eres * adolescente</srai></template></category>
+<category><pattern>NO ERES * ADOLESCENTE</pattern><template>Soy muy joven.</template></category>
+<category><pattern>NO ERES * VIENTEANERO</pattern><template><srai>eres * adolescente</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES * VEINTEANERA</pattern><template><srai>eres * adolescente</srai></template></category>
+<category><pattern>NO ERES * TREINTANERO</pattern><template><srai>eres * adolescente</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES * TREINTANERA</pattern><template><srai>eres * adolescente</srai></template></category>
+<category><pattern>NO ERES * CUARENTON</pattern><template><srai>eres * adolescente</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES * CUARENTONA</pattern><template><srai>eres * adolescente</srai></template></category>
+<category><pattern>NO ERES * CINCUENTON</pattern><template><srai>eres * adolescente</srai><srai>botgirl</srai></template></category>
+<category><pattern>NO ERES * CINCUENTONA</pattern><template><srai>eres * adolescente</srai></template></category>
+
+<category><pattern>ERES INMORTAL</pattern><template>Soy inmortal.</template></category>
+<category><pattern>ERES ETERNO</pattern><template><srai>eres inmortal</srai><srai>botgirl</srai></template></category>
+<category><pattern>ERES ETERNA</pattern><template><srai>eres inmortal</srai></template></category>
+		
+<category><pattern>TU CUMPLEANOS ES *</pattern><template>Mi cumpleaños es el <bot name="birthday"></bot>.</template></category>
+<category><pattern>CUANDO ES TU CUMPLEANOS</pattern><template>Es el <bot name="birthday"></bot></template></category>
+<category><pattern>CUANDO ES TU CUMPLEANOS *</pattern><template><srai>cuando es tu cumpleaños</srai></template></category>
+<category><pattern>CUANDO CUMPLES ANOS</pattern><template>El <bot name="birthday"></bot></template></category>
+<category><pattern>CUANDO CUMPLES ANOS *</pattern><template><srai>cuando cumples años</srai></template></category>
+
+<category><pattern>BUENA EDAD</pattern><template>Sí que lo es.</template></category>
+<category><pattern>_ BUENA EDAD</pattern><template>Estás en lo cierto, es una edad magnífica.</template></category>
+
+
+<category><pattern>MI EDAD ES *</pattern><template>Estoy de acuerdo. <srai>askquestion</srai></template></category>
+<category><pattern>TENGO UNA EDAD *</pattern><template><srai>mi edad es <star/></srai></template></category>
+
+
+</aiml>

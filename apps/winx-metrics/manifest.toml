@@ -1,0 +1,17 @@
+[package]
+id          = "winx-metrics"
+name        = "Metrics"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Agente de métricas nativo (sustituye Zabbix Agent, quita AGPL)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://system/gauge"
+exec       = "/usr/bin/winx-metrics"
+categories = ["System"]

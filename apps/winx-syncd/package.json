@@ -1,0 +1,10 @@
+{
+  "name": "winx-syncd",
+  "version": "1.0.0",
+  "description": "WinX config sync daemon (ADR-0070) â€” perfil de experiencia cifrado sobre jarwinx-mesh, sin nube",
+  "type": "module",
+  "scripts": {
+    "test": "bun test tests/",
+    "build": "bun build src/main.tsx --outdir dist --target browser --production"
+  }
+}

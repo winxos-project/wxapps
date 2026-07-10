@@ -1,0 +1,59 @@
+# WinX .gitattributes — enforce LF for all scripts and text files
+# Prevents CRLF corruption on Windows dev hosts
+
+# Default: normalize to LF on checkout
+* text=auto eol=lf
+
+# Shell scripts: always LF
+*.sh        text eol=lf
+*.bash      text eol=lf
+
+# Files without extension in toolchain/scripts/ (e.g. winx-install, winx-pkg)
+toolchain/scripts/*  text eol=lf
+
+# Python
+*.py        text eol=lf
+
+# Rust / TOML / YAML / JSON
+*.rs        text eol=lf
+*.toml      text eol=lf
+*.yaml      text eol=lf
+*.yml       text eol=lf
+*.json      text eol=lf
+
+# C / C++
+*.c         text eol=lf
+*.h         text eol=lf
+*.cpp       text eol=lf
+*.cc        text eol=lf
+
+# Markdown / docs
+*.md        text eol=lf
+
+# Makefile (tabs required — just ensure LF)
+Makefile    text eol=lf
+GNUmakefile text eol=lf
+
+# Windows-only scripts: CRLF is fine
+*.ps1       text eol=crlf
+*.psm1      text eol=crlf
+*.psd1      text eol=crlf
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# Binaries: no line ending conversion
+*.iso       binary
+*.squashfs  binary
+*.gguf      binary
+*.img       binary
+*.bin       binary
+*.so        binary
+*.a         binary
+*.o         binary
+*.gz        binary
+*.zst       binary
+*.xz        binary
+*.zip       binary
+*.tar       binary
+*.deb       binary
+*.wxpkg     binary

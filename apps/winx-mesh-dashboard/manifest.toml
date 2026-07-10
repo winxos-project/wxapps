@@ -1,0 +1,17 @@
+[package]
+id          = "winx-mesh-dashboard"
+name        = "Mesh-Dashboard"
+version     = "0.1.0"
+tier        = 3
+license     = "MIT"
+description = "Red P2P JarWinX Mesh (peers, PQC)"
+
+[runtime]
+host    = "winx-jr"
+webview = "wpe-webkit"
+entry   = "dist/index.html"
+
+[ui]
+icon       = "winx-icon://network/diagram-project"
+exec       = "/usr/bin/winx-mesh-dashboard"
+categories = ["Network"]
