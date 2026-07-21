@@ -3,7 +3,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Box, ButtonBase, Tooltip, Typography, Stack } from "@mui/material";
-import { glass } from "@winx/theme";
+import { glass } from "@winxos/theme";
 import { useI18n } from "./i18n.tsx";
 
 // ── Traffic-light window controls ─────────────────────────────────────────

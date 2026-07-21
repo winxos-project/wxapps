@@ -138,12 +138,12 @@ Todas las URLs `jarwinx.com` son **solo marketing/producto IA + catálogo de mod
 ### Acciones derivadas
 
 - [x] Renombrar archivos ADR `ADR-0034..0012` y `ADR-0038..0028` (cambiar slug `lumex-` → `jarwinx-`).
-- [x] Bulk replace texto en `docs/`, `README.md`, `kernel/README.md`, `openapi/*.yaml`, `themes/`, `SDK/`, `icons/`, `assets/*.md`, `.github/PROJECT-GUIDELINES.md`.
+- [x] Bulk replace texto en `docs/`, `README.md`, `kernel/README.md`, `openapi/*.yaml`, `themes/`, `SDK/`, `icons/`, `assets/*.md`, `.github/copilot-instructions.md`.
 - [x] Renombrar directorios `themes/addons/lumex-matrix/` → `themes/addons/jarwinx-matrix/`, `themes/addons/lumex-neon/` → `themes/addons/jarwinx-neon/`.
 - [x] Actualizar `docs/10_Catalogo_Servicios.md` (catálogo canónico) con los nuevos nombres.
 - [x] Actualizar `docs/HOSTS.md` con la nueva tabla de URLs.
 - [x] Actualizar `openapi/store.v1.yaml` y `openapi/update.v1.yaml`: `servers.url` apuntando a `*.winxos.eu`.
-- [x] Actualizar `.github/PROJECT-GUIDELINES.md` §3.5 (convención de nombres) y §1 (referencias docs/07-08-09).
+- [x] Actualizar `.github/copilot-instructions.md` §3.5 (convención de nombres) y §1 (referencias docs/07-08-09).
 - [ ] Registrar trademark "WinX OS" y "JarWinX" en EUIPO (acción legal, fuera de scope técnico).
 - [ ] Adquirir certificados TLS Let's Encrypt para `*.winxos.eu` y `jarwinx.com` (infra ops).
 - [ ] DNS: configurar zone files para `winxos.eu` y `jarwinx.com` con los subdominios listados arriba.
@@ -200,7 +200,7 @@ Estas reglas provienen de los ADR previos de naming (0011) e identidad IA (0012)
 
 - **JarWinX es el nombre propio y único de la IA local del sistema** (no es SaaS, no tiene cuenta cloud; toda inferencia ocurre en el host). Capitalización exacta `JarWinX`; identificador en minúsculas `jarwinx` (un token).
 - **Wake word oficial**: `es_ES` → **«Hola JarWinX»**, `en_US` → **«Hey JarWinX»**. Única wake word soportada por `winx-speech`; **desactivada por defecto** (opt-in en `WinX Settings → IA / MCP → Voz`); detección 100% local (whisper.cpp `tiny.en` + clasificador propio), sin envío de audio fuera del host. Prohibido shippear con frases que evoquen asistentes de terceros.
-- **Regla del prefijo `jarwinx-`** — un componente lo lleva **si y solo si** cumple las tres condiciones: (1) es Tier 3 o superior; (2) depende funcionalmente de IA local (LLM/STT/TTS/embeddings/ASR) para su valor principal; (3) se presenta al usuario con identidad propia (icono/menú/app/servicio visible). Excepciones requieren PR review (§8.3 PROJECT-GUIDELINES). NO llevan prefijo IA: `winx-speech` (infra de voz reutilizable), `winx-jr` (runtime JS agnóstico), el AKI/MCP Broker Tier 0 (la IA se construye **sobre** AKI, no es AKI).
+- **Regla del prefijo `jarwinx-`** — un componente lo lleva **si y solo si** cumple las tres condiciones: (1) es Tier 3 o superior; (2) depende funcionalmente de IA local (LLM/STT/TTS/embeddings/ASR) para su valor principal; (3) se presenta al usuario con identidad propia (icono/menú/app/servicio visible). Excepciones requieren PR review (§8.3 copilot-instructions). NO llevan prefijo IA: `winx-speech` (infra de voz reutilizable), `winx-jr` (runtime JS agnóstico), el AKI/MCP Broker Tier 0 (la IA se construye **sobre** AKI, no es AKI).
 - **Recursos canónicos del subsistema JarWinX**:
 
   | Recurso | Ruta / nombre | Propietario / permisos |
@@ -226,6 +226,6 @@ Estas reglas provienen de los ADR previos de naming (0011) e identidad IA (0012)
 
 ## Referencias
 
-- Documentos actualizados: [README](../../README.md), [01_Arquitectura_Kernel.md](../01_Arquitectura_Kernel.md), [02_Sistema_Base.md](../02_Sistema_Base.md), [03_Desktop_y_Servicios.md](../03_Desktop_y_Servicios.md), [05_ISO_v1_MVP.md](../05_ISO_v1_MVP.md), [07_WinXOS_StoreAndUpdate.md](../07_WinX_StoreAndUpdate.md), [09_JarWinX_Server.md](../09_JarWinX_Server.md) (renombrado desde `09_LumeX_Server.md`), [10_Catalogo_Servicios.md](../10_Catalogo_Servicios.md), [HOSTS.md](../HOSTS.md), [.github/PROJECT-GUIDELINES.md](../../.github/PROJECT-GUIDELINES.md).
+- Documentos actualizados: [README](../../README.md), [01_Arquitectura_Kernel.md](../01_Arquitectura_Kernel.md), [02_Sistema_Base.md](../02_Sistema_Base.md), [03_Desktop_y_Servicios.md](../03_Desktop_y_Servicios.md), [05_ISO_v1_MVP.md](../05_ISO_v1_MVP.md), [07_WinXOS_StoreAndUpdate.md](../07_WinX_StoreAndUpdate.md), [09_JarWinX_Server.md](../09_JarWinX_Server.md) (renombrado desde `09_LumeX_Server.md`), [10_Catalogo_Servicios.md](../10_Catalogo_Servicios.md), [HOSTS.md](../HOSTS.md), [.github/copilot-instructions.md](../../.github/copilot-instructions.md).
 - ADRs relacionados: los ADR previos de naming (0011) e identidad IA (0012) quedan consolidados aquí; [ADR-0034](ADR-0034-jarwinx-meet.md), [ADR-0038](ADR-0038-jarwinx-mesh-p2p-mdns.md), [ADR-0036](ADR-0036-jarwinx-flow-nocode-engine.md), [ADR-0037](ADR-0037-jarwinx-server-remote-browser-access.md) (renombrados de fichero `lumex-` → `jarwinx-`).
 - Política de marcas: pendiente registrar en EUIPO/USPTO.

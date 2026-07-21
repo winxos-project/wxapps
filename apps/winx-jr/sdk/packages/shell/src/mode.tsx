@@ -10,7 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { WinxMode } from "@winx/theme";
+import type { WinxMode } from "@winxos/theme";
 
 interface ModeContextValue {
   mode: WinxMode;

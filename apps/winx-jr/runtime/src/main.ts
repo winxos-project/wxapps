@@ -107,14 +107,6 @@ const server = Bun.serve({
       } catch {
         return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
       }
-      // Sonda de diagnóstico de la página (inject.ts): aterriza en
-      // /var/log/winx/wjr-trace.log — única forma de ver qué eventos DOM
-      // recibe WPE sin DevTools (p.ej. qué botón de ratón llega al DOM).
-      if (body.method === "debug.log") {
-        _trace(`page: ${JSON.stringify(body.params ?? {})}`);
-        return Response.json({ jsonrpc: "2.0", id: body.id ?? null, result: {} },
-          { headers: { "Access-Control-Allow-Origin": "*" } });
-      }
       try {
         const result = await handleRPC(body.method, body.params ?? {});
         return Response.json({ jsonrpc: "2.0", id: body.id ?? null, result },

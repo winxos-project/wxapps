@@ -4,7 +4,7 @@
 import type { ReactNode } from "react";
 import { Box, IconButton, Stack, Typography, Tooltip } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { glass } from "@winx/theme";
+import { glass } from "@winxos/theme";
 import { useI18n } from "./i18n.tsx";
 
 export interface AppletShellProps {

@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+#
+# winx-models — gestor de modelos LLM locales de WinX OS.
+#
+#   winx-models list                 lista el catálogo + estado en disco
+#   winx-models pull <id>            descarga un modelo (verifica sha256)
+#   winx-models path [<id>]          ruta en disco del modelo (default si falta id)
+#   winx-models default              id del modelo por defecto presente en disco
+#
+# Lee el catálogo curado (/usr/share/winx/models/catalog.json) y descarga al dir
+# canónico (/var/lib/winx/models) con verificación de integridad fail-closed.
+# El egress a HuggingFace requiere una excepción del firewall deny-all (ADR-0003):
+# `winx-models pull` la documenta pero NO la abre por sí solo.
+import hashlib
+import json
+import os
+import sys
+import urllib.request
+
+CATALOG = os.environ.get("WINX_MODELS_CATALOG", "/usr/share/winx/models/catalog.json")
+
+
+def load_catalog():
+    # Busca el catálogo instalado; en dev cae al del repo junto a este script.
+    for p in (CATALOG, os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog.json")):
+        try:
+            with open(p, encoding="utf-8") as f:
+                return json.load(f)
+        except FileNotFoundError:
+            continue
+    sys.exit(f"winx-models: catálogo no encontrado ({CATALOG})")
+
+
+def model_dir(cat):
+    return os.environ.get("WINX_MODELS_DIR", cat.get("model_dir", "/var/lib/winx/models"))
+
+
+def find(cat, mid):
+    for m in cat["models"]:
+        if m["id"] == mid:
+            return m
+    return None
+
+
+def on_disk(cat, m):
+    return os.path.isfile(os.path.join(model_dir(cat), m["file"]))
+
+
+def cmd_list(cat):
+    md = model_dir(cat)
+    print(f"Catalogo WinX ({len(cat['models'])} modelos) - dir: {md}")
+    for m in cat["models"]:
+        disk = "[on-disk]   " if on_disk(cat, m) else "[downloadable]"
+        flags = []
+        if m.get("default"):
+            flags.append("default")
+        if m.get("baked"):
+            flags.append("baked")
+        tag = f" [{', '.join(flags)}]" if flags else ""
+        print(f"  {m['id']:<16} {m['size_mb']:>5} MB  {m['license']:<12} {disk}{tag}")
+        print(f"      {m['name']} - {', '.join(m['langs'])} - RAM>={m['min_ram_gb']}GB - {m['description']}")
+
+
+def cmd_pull(cat, mid):
+    m = find(cat, mid)
+    if not m:
+        sys.exit(f"winx-models: modelo desconocido '{mid}' (ver `winx-models list`)")
+    md = model_dir(cat)
+    os.makedirs(md, exist_ok=True)
+    dest = os.path.join(md, m["file"])
+    if on_disk(cat, m):
+        print(f"[skip] {m['id']} ya está en disco: {dest}")
+        return 0
+    print(f"[get]  {m['id']} ({m['size_mb']} MB) <- {m['url']}")
+    print("       Nota: requiere egress a huggingface.co (excepción del firewall deny-all).")
+    tmp = dest + ".part"
+    try:
+        with urllib.request.urlopen(m["url"], timeout=60) as r, open(tmp, "wb") as out:
+            h = hashlib.sha256()
+            while True:
+                chunk = r.read(1 << 20)
+                if not chunk:
+                    break
+                out.write(chunk)
+                h.update(chunk)
+        got = h.hexdigest()
+    except Exception as e:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        sys.exit(f"winx-models: descarga fallida: {e}")
+    want = m.get("sha256", "")
+    if want:
+        if got != want:
+            os.remove(tmp)
+            sys.exit(f"winx-models: sha256 NO coincide (esperado {want}, obtenido {got}) — descarga descartada")
+        print("[ok]   sha256 verificado")
+    else:
+        print(f"[warn] sin sha256 pineado en el catálogo — descargado sin verificar (sha256={got})")
+    os.replace(tmp, dest)
+    print(f"[done] {dest}")
+    return 0
+
+
+def cmd_path(cat, mid):
+    if not mid:
+        return cmd_default(cat)
+    m = find(cat, mid)
+    if not m:
+        sys.exit(f"winx-models: modelo desconocido '{mid}'")
+    print(os.path.join(model_dir(cat), m["file"]))
+    return 0
+
+
+def _ram_gb():
+    """RAM total en GB (para elegir modelo RAM-consciente)."""
+    try:
+        with open("/proc/meminfo") as f:
+            for line in f:
+                if line.startswith("MemTotal:"):
+                    return int(line.split()[1]) / (1024 * 1024)
+    except Exception:
+        pass
+    return 4.0  # asunción segura si no se puede leer
+
+
+def cmd_default(cat):
+    # RAM-consciente: de los modelos EN DISCO, elige el MAYOR (más params) cuyo
+    # min_ram_gb quepa en la RAM del equipo. Así 4GB+ usa el 1.5B (mejor chat y
+    # drafting) y 2GB cae al 0.5B. Override con WINX_MODEL_PATH.
+    ram = _ram_gb()
+    on = [m for m in cat["models"] if on_disk(cat, m)]
+    if not on:
+        sys.exit("winx-models: no hay ningún modelo en disco (usa `winx-models pull <id>`)")
+    fits = [m for m in on if (m.get("min_ram_gb", 2)) <= ram + 0.2] or on
+    # Mayor primero: por size_mb (proxy de capacidad).
+    best = max(fits, key=lambda m: m.get("size_mb", 0))
+    print(os.path.join(model_dir(cat), best["file"]))
+    return 0
+
+
+def cmd_list_json(cat):
+    """Catálogo + estado en disco como JSON (lo consume el IA dashboard)."""
+    out = {"endpoint": cat.get("endpoint"), "model_dir": model_dir(cat), "models": []}
+    for m in cat["models"]:
+        e = dict(m)
+        e.pop("url", None)  # no exponer URLs de descarga al front
+        e["onDisk"] = on_disk(cat, m)
+        out["models"].append(e)
+    print(json.dumps(out, ensure_ascii=False))
+
+
+def main(argv):
+    cat = load_catalog()
+    cmd = argv[1] if len(argv) > 1 else "list"
+    if cmd == "list":
+        if "--json" in argv[2:]:
+            cmd_list_json(cat)
+        else:
+            cmd_list(cat)
+    elif cmd == "pull":
+        if len(argv) < 3:
+            sys.exit("uso: winx-models pull <id>")
+        return cmd_pull(cat, argv[2])
+    elif cmd == "path":
+        return cmd_path(cat, argv[2] if len(argv) > 2 else None)
+    elif cmd == "default":
+        return cmd_default(cat)
+    else:
+        sys.exit(f"winx-models: comando desconocido '{cmd}' (list|pull|path|default)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

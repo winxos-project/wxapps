@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+# jarwinx-mesh — federación LAN de nodos WinX + satélites (ADR-0038/0041/0085)
+[Unit]
+Description=JarWinX Mesh — WinX node discovery daemon
+Documentation=https://winxos.eu/docs/jarwinx-mesh
+After=network-online.target
+Wants=network-online.target
+# Optional: not required for boot
+DefaultDependencies=no
+ConditionPathExists=/usr/bin/jarwinx-mesh
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/jarwinx-mesh
+Restart=on-failure
+RestartSec=5s
+RuntimeDirectory=winx
+# /run/winx es COMPARTIDO (session-user, sockets de otros daemons, boot-stage):
+# nunca borrarlo al parar/reiniciar este servicio.
+RuntimeDirectoryPreserve=yes
+RuntimeDirectoryMode=0755
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/run/winx
+AmbientCapabilities=
+CapabilityBoundingSet=
+
+Environment=RUST_LOG=info
+
+[Install]
+WantedBy=multi-user.target

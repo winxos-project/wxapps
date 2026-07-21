@@ -4,7 +4,7 @@ Este directorio es el **eje rector y la fuente de verdad** del proyecto WinX OS.
 
 Los ADR se complementan con los documentos técnicos `docs/*.md` y la guía operativa [`.github/PROJECT-GUIDELINES.md`](../../.github/PROJECT-GUIDELINES.md). En caso de conflicto entre un documento técnico y un ADR aceptado, **prevalece el ADR**.
 
-La numeración está **agrupada por Tier / aplicación** (ver secciones) y es correlativa de `0001` a `0089`, sin huecos ni números repetidos. Dentro de cada grupo el orden es cronológico. Los ADR `0056`–`0058` se añadieron tras la reorganización de junio 2026 y se anexan al final del grupo de Tier correspondiente; [`0071`](ADR-0071-aki-kernel-vs-userspace-reevaluation.md) (2026-06-17) cierra el grupo Tier 0 reevaluando el *placement* del broker AKI. Los ADR `0072`–`0084` (2026-06-18) son los anexos de coherencia y la **nativización del catálogo** (paraguas [`0078`](ADR-0078-catalog-nativization-strategy.md) + apps `0079`–`0084`), renumerados desde una colisión provisional 0057–0066. [`0085`](ADR-0085-jarwinx-mesh-satellite-audio-routing.md) (2026-06-19) extiende el JarWinX Mesh con satélites de voz (ESP32-S3-JarWinX): enrutado por cercanía y política de audio.
+La numeración está **agrupada por Tier / aplicación** (ver secciones) y es correlativa de `0001` a `0102`, sin huecos ni números repetidos. Dentro de cada grupo el orden es cronológico. Los ADR `0056`–`0058` se añadieron tras la reorganización de junio 2026 y se anexan al final del grupo de Tier correspondiente; [`0071`](ADR-0071-aki-kernel-vs-userspace-reevaluation.md) (2026-06-17) cierra el grupo Tier 0 reevaluando el *placement* del broker AKI. Los ADR `0072`–`0084` (2026-06-18) son los anexos de coherencia y la **nativización del catálogo** (paraguas [`0078`](ADR-0078-catalog-nativization-strategy.md) + apps `0079`–`0084`), renumerados desde una colisión provisional 0057–0066. [`0085`](ADR-0085-jarwinx-mesh-satellite-audio-routing.md) (2026-06-19) extiende el JarWinX Mesh con satélites de voz (ESP32-S3-JarWinX): enrutado por cercanía y política de audio.
 
 ---
 
@@ -52,6 +52,7 @@ La numeración está **agrupada por Tier / aplicación** (ver secciones) y es co
 | [0099](ADR-0099-winx-speech-daemon.md)                  | aceptado  | 2026-06-27 | WinX Speech daemon — STT/TTS local (whisper.cpp+Piper, IPC jarwinx-shell, SAPI compat) |
 | [0100](ADR-0100-edge-companion-device-protocol.md)      | aceptado  | 2026-06-29 | Protocolo `wxsat/1` de dispositivos companion de borde (satélites JarWinX ESP32-S3): identidad Ed25519, emparejamiento OOB, handshake PQC del mesh, capacidades AKI `sat.<id>.*`, OTA firmado A/B; §8.3 |
 | [0101](ADR-0101-win32-compat-differentiation-layer.md) | aceptado (§8.3) | 2026-06-30 | Win32-Compat — capa de diferenciación (D1 Glass · D2 puente IA UIA/MSAA `uia.*`/`app.control.*` · D3 cripto-FS · D4 sandbox K0/K1/K2); substrato Wine 11 importado; +9 componentes +8 tools AKI v1.5. Análisis en `../Win32-Compat/` |
+| [0102](ADR-0102-web-browser-engine.md)                 | aceptado  | 2026-07-10 | WinX-Browser — motor Chromium/CEF compartido (`winxos-web-engine` Tier 1 evergreen) + shell Glass Tier 2 + puente IA D2 `browser.*` vía AKI (Tier 3); storage LEP/ZPM, TLS PQC X25519MLKEM768 |
 
 ### Anexos de coherencia (aceptados, 2026-06-18)
 

@@ -37,7 +37,7 @@ Adicionalmente, la regla [ADR-0003](ADR-0003-privacy-by-design.md) prohíbe abri
 - AKI expone un **broker MCP** al userspace. Semántica: tools, prompts, resources (Anthropic MCP).
 - Catálogo v1.0: **40 tools obligatorias** (ver [01_Arquitectura_Kernel.md §4.1](../01_Arquitectura_Kernel.md)) en categorías: Process, Filesystem, Registry, Network, Services, Packages, Display, Audio, Power, Speech, Shell.
 
-> **Catalogo AKI (nota 2026-06-18):** el catalogo VIGENTE es **v1.2 = 43 tools** (40 v1.0 RF3 + `clipboard.*` ADR-0017 + `process.write/resize` ADR-0060 + `jarwinx.aiml_match` ADR-0057). Estado de implementacion: **12 tools reales boot-verificadas / 31 ENOSYS** (NOTAS-INGENIERIA.md §9.25-9.26). Fuente canonica del catalogo: `kernel/aki/src/tools/` + `dispatch.rs`. El broker se reubica a daemon userspace `winx-akid` por [ADR-0071](ADR-0071-aki-kernel-vs-userspace-reevaluation.md).
+> **Catalogo AKI (nota 2026-06-18):** el catalogo VIGENTE es **v1.2 = 43 tools** (40 v1.0 RF3 + `clipboard.*` ADR-0017 + `process.write/resize` ADR-0060 + `jarwinx.aiml_match` ADR-0057). Estado de implementacion: **12 tools reales boot-verificadas / 31 ENOSYS** (CLAUDE.md §9.25-9.26). Fuente canonica del catalogo: `kernel/aki/src/tools/` + `dispatch.rs`. El broker se reubica a daemon userspace `winx-akid` por [ADR-0071](ADR-0071-aki-kernel-vs-userspace-reevaluation.md).
 - Tools >40 (más de 50 previstas) llegan en v1.x según roadmap.
 - El broker es **dispatch**, no implementación: cada tool delega en (a) syscall NT, (b) syscall Linux, o (c) servicio Tier 1+ vía IPC.
 
@@ -99,7 +99,7 @@ El cliente userspace canónico es **JarWinX Shell** (Tier 3, ver [ADR-0007](ADR-
 ### Negativas / riesgos
 
 - Algunas integraciones esperarían REST/gRPC. Mitigación: shim trivial en Tier 3.
-- El catálogo de 40 tools es la **ABI funcional** del broker; cambios incompatibles requieren bump de versión MCP (semver) y aprobación humana ([.github/PROJECT-GUIDELINES.md §8.3](../../.github/PROJECT-GUIDELINES.md)).
+- El catálogo de 40 tools es la **ABI funcional** del broker; cambios incompatibles requieren bump de versión MCP (semver) y aprobación humana ([.github/copilot-instructions.md §8.3](../../.github/copilot-instructions.md)).
 - Carga inicial del módulo añade ~50 ms al boot cuando se usa; aceptable.
 
 ### Acciones derivadas

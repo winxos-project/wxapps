@@ -142,7 +142,7 @@ Cualquier alta o cambio de categoría requiere PR review explícito (ver `.githu
 
 | Proyecto      | URL                                               | Licencia | Uso                                                                                                                                                                                                                         |
 | ------------- | ------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| project-raven | https://github.com/Laxcorp-Research/project-raven | MIT      | Referencia arquitectonica de asistente de reuniones (Electron). WinX reimplementa el patron sin Deepgram/Anthropic/OpenAI y sobre `winx-jr` + `winx-speech` + `jarwinx-shell`. Ver [ADR-0034](decisions/ADR-0034-jarwinx-meet.md). |
+| project-raven | https://github.com/Laxcorp-Research/project-raven | MIT      | Referencia arquitectonica de meeting copilot (Electron). WinX reimplementa el patron sin Deepgram/Anthropic/OpenAI y sobre `winx-jr` + `winx-speech` + `jarwinx-shell`. Ver [ADR-0034](decisions/ADR-0034-jarwinx-meet.md). |
 
 ---
 

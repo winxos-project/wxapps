@@ -3,7 +3,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { Box } from "@mui/material";
-import { glass } from "@winx/theme";
+import { glass } from "@winxos/theme";
 import type { TitleBarProps } from "./TitleBar.tsx";
 
 export interface AppShellProps {

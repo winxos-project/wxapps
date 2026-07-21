@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+#
+# winx-models — runtime LLM local (llama.cpp + shim Ollama-API en :11434).
+# OPT-IN: no bloquea el arranque (ADR-0001). Los clientes (jarwinx-shell/
+# intelligence) degradan a AIML si no está. Sin modelo en disco, arranca igual y
+# responde 503 hasta que `winx-models pull <id>` traiga uno.
+[Unit]
+Description=WinX Models — LLM local (llama.cpp + Ollama-compat, Tier 3)
+Documentation=file:///usr/share/doc/winx-models/README.md
+After=local-fs.target
+
+[Service]
+Type=simple
+Environment=WINX_MODELS_PORT=11434
+Environment=WINX_LLAMA_PORT=11435
+Environment=WINX_LLAMA_BIN=/usr/bin/winx-llama-server
+Environment=WINX_MODELS_BIN=/usr/local/bin/winx-models
+Environment=WINX_TELEMETRY=OFF
+ExecStart=/usr/local/bin/winx-models-serve
+Restart=on-failure
+RestartSec=3
+# Hardening (privacidad/seguridad, ADR-0003/0025): SOLO loopback, sin egress.
+IPAddressAllow=localhost
+IPAddressDeny=any
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/winx/models
+# El modelo puede ser grande: no matar por OOM antes que al resto.
+OOMScoreAdjust=200
+
+[Install]
+WantedBy=default.target

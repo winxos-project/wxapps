@@ -119,3 +119,94 @@ normativas:
 - Documentos: [01_Arquitectura_Kernel.md](../01_Arquitectura_Kernel.md)
 - ADRs relacionados: [ADR-0086](ADR-0086-winx-nt-executive-architecture.md), [ADR-0019](ADR-0019-ntdll-fork-strategy.md), [ADR-0008](ADR-0008-abi-freeze-v1-rf3.md), [ADR-0002](ADR-0002-multi-architecture.md)
 - Código: `subsystems/csrss/` (`src/`, `include/csrss/`, `tests/`)
+
+---
+
+## Addendum 2026-07-18 — dónde vive de verdad la tabla de ventanas
+
+**Estado del ADR: sigue *aceptado*.** §2 (propiedad server-side) se cumple; §3 (el
+transporte binario propio sobre `/run/winx/csrss.sock`) queda **superado**. Decisión
+del owner tras medir el árbol.
+
+### Lo que se encontró
+
+El ADR no estaba "violado por una alternativa que funcionaba": **no estaba
+implementado, y su competidor tampoco**. Los tres ítems abiertos de este documento
+seguían sin marcar, y al medir:
+
+| | Path A — csrss/LPC (lo que manda §4) | Path B — compositor/JSON-RPC (lo que hace el código) |
+|---|---|---|
+| Cliente en `ntdll` | **0 LOC** — no existe cliente LPC | ~610 LOC reales y cableados |
+| Opcodes de ventana en el protocolo | **0** (`lpc.hpp` tiene 6, todos de consola) | 5 métodos JSON-RPC |
+| Modelo de ventana en servidor | ~60 LOC **correctos** en `winsrv.cpp` | ~15 de 62 reales |
+| ¿Cableado de punta a punta? | **No** — `WindowServer` no se construye en ningún binario | Sí, pero contra manejadores huecos |
+
+`csrss/src/main.cpp` solo instancia `ConsoleManager`; `WindowServer` únicamente lo
+referencia su propio test. Era una biblioteca *test-only*.
+
+Y los manejadores del compositor estaban vacíos de una forma que importa:
+
+* **`wm.send`** era un `TODO` que registraba y devolvía 0 → **toda llamada a
+  `SendMessage` del sistema devolvía 0 en silencio**;
+* **`wm.post`** encolaba en el buffer del **emisor** ignorando el `hwnd` → postear a
+  la ventana de otro proceso te lo entregaba a ti mismo;
+* **`window.create`** era `g_hwnd++` sin guardar objeto alguno → el servidor no
+  conocía ninguna ventana;
+* `struct ipc_client` no tenía campo de propiedad de HWND: la entrega entre procesos
+  no estaba "sin implementar", era **inexpresable** sin cambiar el esquema.
+
+### Decisión
+
+Portar el modelo de `winsrv.cpp` (75 LOC, ya correcto) al lado del compositor, donde
+el transporte ya estaba cableado, en vez de escribir desde cero un cliente LPC en
+`ntdll` y 6 opcodes nuevos.
+
+* **Se conserva §2**: existe un árbitro con **propiedad server-side** de los objetos
+  ventana y de sus colas; los clientes solo manejan HWNDs opacos. Está en
+  `apps/winxos-compositor/src/ipc/winx_window_server.{c,h}`.
+* **Se supera §3**: el transporte es JSON-RPC sobre `/run/winx/compositor.sock`, no
+  un protocolo binario propio sobre `/run/winx/csrss.sock`. Es la única cláusula que
+  el código ya había invalidado de hecho, y rehacerla costaba ~800 LOC sin ganancia
+  funcional.
+* **csrss conserva la consola.** Su servicio systemd, su transporte LPC y sus
+  opcodes de consola siguen igual. Lo que se retira es la *expectativa* de que
+  además arbitre ventanas.
+
+### Coste aceptado explícitamente
+
+La frontera de confianza se estrecha: el arbitraje Win32 pasa a vivir **dentro del
+compositor**, que ya sostiene todas las superficies Wayland, los dispositivos de
+entrada y el bloqueo de sesión. Esto contradice la nota de §Positivas *"frontera
+nítida: kernel ⟂ Win32 (csrss) ⟂ portales"*. Se asume a sabiendas: el compositor ya
+era el único proceso con estado de ventana real, y mantener dos árbitros habría
+significado dos fuentes de verdad para el foco y el Z-order.
+
+### Verificación
+
+* `make window-server-test` — **31 comprobaciones**, validadas por mutación. La que
+  más importa es la de regresión del fallo original: al reintroducir el `wm.post`
+  que ignora el `hwnd`, la suite falla con *"el mensaje llegó al EMISOR"*.
+* `make compositor-ipc-check` — **compila de verdad** `compositor_ipc.c` y
+  `winx_window_server.c` contra wlroots **0.20.1** con `-Wall -Wextra`, y hace un
+  enlace parcial que comprueba que no queda ningún `winx_wnd_*` sin resolver.
+
+  Hizo falta un script aparte porque el `CMakeLists` del compositor exige
+  `wlroots-0.20` instalado y Ubuntu 24.04 trae 0.17.1: el `pkg_check_modules` fallaba
+  antes de compilar una línea. Se compila contra el wlroots **vendorizado** en
+  `repos/wlroots` (0.20.1, la versión exacta). Su enlace completo falla en el paso de
+  validación de shaders GLES2 —herramienta del renderer, ajena a este cambio— pero
+  las cabeceras de protocolo sí se generan, que es lo único que bloqueaba la
+  compilación.
+
+### Lo que sigue abierto
+
+* **`SendMessage` sigue siendo asíncrono.** Ahora el mensaje **se entrega** (antes
+  no), pero Win32 exige que devuelva lo que retorne el `WndProc`. Eso necesita un id
+  de correlación en el protocolo para que el cliente conteste.
+* **`wm.recv` ignora `timeout_ms`.** Bloquear congelaría el bucle de eventos del
+  compositor, que es de un solo hilo. Hace falta un timer de `wl_event_loop`.
+* **Ítem abierto 3 (window station, foco, Z-order) sigue sin empezar.**
+* `subsystems/winxos-compositor/` está **deprecado** (su propio `DEPRECATED.md` pide
+  `git rm`); el compositor vivo es `apps/winxos-compositor/`. No confundirlos al
+  buscar estos manejadores.
+

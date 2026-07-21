@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: MIT
+# jarwinx-meet — señalización de salas P2P (ADR-0034)
+#
+# Daemon de registro de salas + tokens HMAC en /run/winx/meet.sock, compilado
+# a ELF nativo (bun --compile, sin runtime externo). El SFU de media (LiveKit)
+# es una dependencia PENDIENTE — sin él, Meet reparte salas/tokens pero no
+# transporta video (ver ROADMAP ADR-0034).
+[Unit]
+Description=JarWinX Meet — P2P room signaling daemon
+After=network-online.target
+Wants=network-online.target
+DefaultDependencies=no
+ConditionPathExists=/usr/bin/jarwinx-meetd
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/jarwinx-meetd
+Restart=on-failure
+RestartSec=5s
+RuntimeDirectory=winx
+# /run/winx es COMPARTIDO (session-user, sockets de otros daemons, boot-stage):
+# nunca borrarlo al parar/reiniciar este servicio.
+RuntimeDirectoryPreserve=yes
+RuntimeDirectoryMode=0755
+
+# Hardening: solo necesita /run/winx + red local para anunciar la URL ws.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/run/winx
+
+[Install]
+WantedBy=multi-user.target

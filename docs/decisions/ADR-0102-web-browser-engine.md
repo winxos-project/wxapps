@@ -72,9 +72,17 @@ Restricciones:
 - [x] M1 — bring-up del motor: lógica completa sobre `RenderBackend` + **bring-up real vía DevTools**
   (`devtools-backend`, 2026-07-10: Blink/V8 real, CDP real, X25519MLKEM768 negociado y verificado).
   Punto de intercepción de storage diseñado e implementado (`EncryptedStore`).
-- [ ] M-CEF — empaquetar el prebuilt CEF (pin `cef-rs` + artefacto firmado) como componente distribuible.
-- [ ] Integrar la extensión del esquema en el validador de manifiestos `.wxapp` cuando exista la infraestructura común.
-- [ ] Alta efectiva de los tools `browser.*` en el catálogo AKI (broker `winxos-akid`) al llegar M4.
+- [x] M-CEF (infra, 2026-07-21) — pin `cef-rs =150.2.0` (CEF/Chromium 150) cableado al feature
+  `cef-backend` + `packaging/cef-pin.toml` + `packaging/package-web-engine.sh` (resolución de
+  índice, verificación sha256 fail-closed, manifest por-fichero y firma minisign, multi-arch
+  linux64+linuxarm64). **Resta (build-gated Linux)**: ejecutar `--record` + empaquetado real y
+  validar sandbox en hardware.
+- [x] Integrar la extensión del esquema en el validador de manifiestos `.wxapp` común
+  (2026-07-21: `tools/lint/validate_wxapp.py` valida `mcp_tools`/`min_window` en TOML y
+  manifiestos JSON `*.wxapp.json`; `winx-browser` entra en el barrido CI: OK).
+- [ ] Alta efectiva de los tools `browser.*` en el catálogo AKI (broker `winxos-akid`):
+  **diff preparado y PENDIENTE de aprobación §8.3** — ver
+  `apps/winx-browser/docs/PROPUESTA-8.3-browser-tools.md`.
 
 ## Verificación
 

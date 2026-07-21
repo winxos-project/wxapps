@@ -1,0 +1,59 @@
+{
+  "$comment": "SPDX-License-Identifier: MIT — Catálogo curado de modelos LLM de WinX OS (fuente de verdad). Lo consumen el IA dashboard (lista + descarga), el runtime winx-models (llama-server en :11434) y el CLI winx-models (descarga verificada sha256). Se instala en /usr/share/winx/models/catalog.json. Solo licencias permisivas (Apache-2.0/MIT), política OSI ADR-0004 (se excluye Llama). Descargas -> /var/lib/winx/models con verificación sha256; el egress a HuggingFace requiere excepción del firewall deny-all (ADR-0003).",
+  "version": "1.0",
+  "model_dir": "/var/lib/winx/models",
+  "endpoint": "http://127.0.0.1:11434",
+  "models": [
+    {
+      "id": "qwen2.5:0.5b",
+      "name": "Qwen2.5 0.5B Instruct",
+      "family": "qwen2.5",
+      "params": "0.5B",
+      "quant": "Q4_K_M",
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "size_mb": 469,
+      "license": "Apache-2.0",
+      "langs": ["es", "en", "multi"],
+      "min_ram_gb": 2,
+      "baked": true,
+      "default": false,
+      "description": "Fallback muy pequeño para 2 GB RAM: multilingüe, licencia limpia. La selección RAM-consciente lo usa cuando no cabe el 1.5B."
+    },
+    {
+      "id": "qwen2.5:1.5b",
+      "name": "Qwen2.5 1.5B Instruct",
+      "family": "qwen2.5",
+      "params": "1.5B",
+      "quant": "Q4_K_M",
+      "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "size_mb": 1066,
+      "license": "Apache-2.0",
+      "langs": ["es", "en", "multi"],
+      "min_ram_gb": 3,
+      "baked": true,
+      "default": true,
+      "description": "Modelo preferente en 4 GB+ (chat y drafting): mejor español/coherencia. La selección es RAM-consciente (en 2 GB cae al 0.5B)."
+    },
+    {
+      "id": "smollm2:360m",
+      "name": "SmolLM2 360M Instruct",
+      "family": "smollm2",
+      "params": "360M",
+      "quant": "Q8_0",
+      "file": "smollm2-360m-instruct-q8_0.gguf",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/resolve/main/smollm2-360m-instruct-q8_0.gguf",
+      "sha256": "",
+      "size_mb": 369,
+      "license": "Apache-2.0",
+      "langs": ["en"],
+      "min_ram_gb": 1,
+      "baked": false,
+      "default": false,
+      "description": "El más diminuto. Inglés-céntrico (español pobre). Para equipos muy limitados."
+    }
+  ]
+}

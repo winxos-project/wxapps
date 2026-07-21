@@ -72,7 +72,7 @@ No tenemos bug bounty monetario. Reconocimiento público + early-access a hardwa
 | `iso.key`     | ISOs oficiales (`.iso.minisig`)        | Offline (HSM/USB cifrado, 2 copias)      |
 | `store.key`   | Paquetes `.wxpkg` del Store            | Offline; firma en host de empaquetado    |
 | `update.key`  | Manifests de update por canal          | Offline; firma previa a publicar         |
-| `release.key` | Bundles inter-tier firmados (ADR-0059) | Offline                                  |
+| `release.key` | Bundles inter-tier firmados (ADR-0045) | Offline                                  |
 
 **Regla**: ninguna clave privada toca el VPS ni el repo. Los servidores solo
 sirven material público (`keys.winxos.eu`, ver `infra/deploy/nginx/`).

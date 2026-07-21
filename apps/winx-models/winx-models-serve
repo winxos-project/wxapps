@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+#
+# winx-models-serve — runtime LLM local de WinX OS (lo arranca winx-models.service).
+#
+# Personalización WinX sobre llama.cpp (opción B, ligera y mantenible): en vez de
+# forkear el server C++ de llama.cpp, ejecutamos el `winx-llama-server` VANILLA en
+# loopback y le ponemos delante un SHIM SUPERSET que habla DOS APIs sobre :11434:
+#   - **API Ollama**: `GET /api/tags|/api/ps|/api/version`, `POST /api/chat` (NDJSON
+#     stream y no-stream) — la usa jarwinx-shell (OllamaClient).
+#   - **API OpenAI**: `GET /v1/models|/health`, `POST /v1/chat/completions` (SSE
+#     passthrough) — la usa intelligence en su ruta directa (JarWinXLlmClient).
+# Así CUALQUIER cliente conecta a :11434 sin importar qué dialecto hable. El shim
+# traduce Ollama<->OpenAI y hace passthrough de /v1 al backend llama-server.
+#
+# Privacidad (ADR-0003): TODO en 127.0.0.1 (nunca 0.0.0.0). Cero egress.
+#
+# Layout:
+#   :11434  (shim, API Ollama)  <-- lo consumen los clientes WinX
+#   :11435  (llama-server, API OpenAI, loopback, hijo de este proceso)
+import json
+import os
+import signal
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+SHIM_HOST = "127.0.0.1"
+SHIM_PORT = int(os.environ.get("WINX_MODELS_PORT", "11434"))
+BACKEND_HOST = "127.0.0.1"
+BACKEND_PORT = int(os.environ.get("WINX_LLAMA_PORT", "11435"))
+BACKEND = f"http://{BACKEND_HOST}:{BACKEND_PORT}"
+LLAMA_BIN = os.environ.get("WINX_LLAMA_BIN", "/usr/bin/winx-llama-server")
+WINX_MODELS = os.environ.get("WINX_MODELS_BIN", "/usr/local/bin/winx-models")
+
+_model_path = None
+_model_id = "winx-local"
+_backend = None  # proceso winx-llama-server (monitor + shutdown)
+
+
+def resolve_model():
+    """Ruta del GGUF por defecto (vía `winx-models default`), y su id lógico."""
+    global _model_path, _model_id
+    override = os.environ.get("WINX_MODEL_PATH")
+    if override and os.path.isfile(override):
+        _model_path = override
+    else:
+        try:
+            out = subprocess.run([WINX_MODELS, "default"], capture_output=True, text=True, timeout=10)
+            p = out.stdout.strip()
+            _model_path = p if p and os.path.isfile(p) else None
+        except Exception:
+            _model_path = None
+    if _model_path:
+        base = os.path.basename(_model_path)
+        # id estilo ollama: "qwen2.5-0.5b-instruct-q4_k_m.gguf" -> "qwen2.5:0.5b" aprox.
+        _model_id = base.replace(".gguf", "")
+    return _model_path
+
+
+def start_backend():
+    """Arranca winx-llama-server (vanilla) en loopback :11435 con el modelo."""
+    if not _model_path:
+        sys.stderr.write("winx-models: sin modelo GGUF en disco — arranca solo el shim "
+                         "(clientes recibiran 'no model'). Usa `winx-models pull <id>`.\n")
+        return None
+    args = [
+        LLAMA_BIN, "-m", _model_path,
+        "--host", BACKEND_HOST, "--port", str(BACKEND_PORT),
+        "-c", os.environ.get("WINX_LLAMA_CTX", "4096"),
+        "-t", os.environ.get("WINX_LLAMA_THREADS", str(os.cpu_count() or 4)),
+        "--no-webui",
+    ]
+    sys.stderr.write(f"winx-models: lanzando {LLAMA_BIN} con {os.path.basename(_model_path)} en :{BACKEND_PORT}\n")
+    return subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+
+
+def backend_ready(timeout=1.0):
+    try:
+        with urllib.request.urlopen(f"{BACKEND}/health", timeout=timeout) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+class OllamaShim(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, *a):  # silencioso
+        pass
+
+    def _cors(self):
+        # El wxapp Intelligence corre en http://127.0.0.1:<winx-jr-port> (webview
+        # cog/WPE) y hace fetch a :11434 → petición CROSS-ORIGIN. Un POST JSON
+        # dispara PREFLIGHT (OPTIONS); sin cabeceras CORS el navegador lo BLOQUEA y
+        # el cliente ve "no se pudo conectar" (aunque el bridge server-side sí llega).
+        # Loopback-only (ADR-0003): abrir CORS aquí no expone nada a la red.
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self._cors()
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def _json(self, code, obj):
+        body = json.dumps(obj).encode("utf-8")
+        self.send_response(code)
+        self._cors()
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _models_list(self):
+        """Lista de modelos en formato Ollama (el que WinX tiene cargado)."""
+        if not _model_path:
+            return []
+        return [{
+            "name": _model_id, "model": _model_id,
+            "size": os.path.getsize(_model_path) if os.path.isfile(_model_path) else 0,
+            "details": {"family": "gguf", "quantization_level": "Q4_K_M"},
+        }]
+
+    def do_GET(self):
+        # El shim es un SUPERSET: habla la API Ollama (/api/*) Y la OpenAI (/v1/*)
+        # que usan los distintos clientes de WinX (jarwinx-shell usa /api/chat;
+        # intelligence, en su ruta directa, usa /v1/chat/completions + /api/version).
+        p = self.path.rstrip("/")
+        if p in ("/api/tags", "/api/ps"):
+            self._json(200, {"models": self._models_list()})
+        elif p == "/v1/models":
+            # Formato OpenAI (clientes que hablen la API OpenAI directamente).
+            data = [{"id": _model_id, "object": "model", "owned_by": "winx-models"}] if _model_path else []
+            self._json(200, {"object": "list", "data": data})
+        elif p == "/api/version":
+            # Compat Ollama: JarWinXLlmClient.healthCheck() lo usa como sonda de
+            # vida. 200 = shim en pie (el modelo puede seguir cargando en :11435).
+            self._json(200, {"version": "winx-models-1.0"})
+        elif p == "/health":
+            ok = bool(_model_path) and backend_ready()
+            self._json(200 if ok else 503, {"status": "ok" if ok else "loading"})
+        elif p == "":  # "/" tras rstrip
+            self._json(200, {"status": "WinX Models (llama.cpp + Ollama-compat shim)",
+                             "model": _model_id if _model_path else None,
+                             "backend_ready": backend_ready()})
+        else:
+            self._json(404, {"error": "not found"})
+
+    def do_POST(self):
+        p = self.path.rstrip("/")
+        if p not in ("/api/chat", "/v1/chat/completions"):
+            self._json(404, {"error": "solo /api/chat (Ollama) y /v1/chat/completions (OpenAI) soportados"})
+            return
+        length = int(self.headers.get("Content-Length", "0"))
+        try:
+            req = json.loads(self.rfile.read(length) or b"{}")
+        except Exception:
+            self._json(400, {"error": "JSON invalido"})
+            return
+        if not _model_path:
+            self._json(503, {"error": "sin modelo LLM en disco. Instala uno con `winx-models pull <id>`."})
+            return
+        if not backend_ready(timeout=2.0):
+            # El puerto :11434 SIEMPRE escucha (bind inmediato); mientras el backend
+            # carga el GGUF devolvemos 503 "cargando" (NO connection-refused), para
+            # que el cliente reintente en vez de fallar con "no se pudo conectar".
+            self._json(503, {"error": "modelo cargando (winx-llama-server aún no responde) — "
+                                      "reintenta en unos segundos.", "status": "loading"})
+            return
+
+        stream = bool(req.get("stream", True))
+        # Ruta OpenAI: passthrough transparente al backend (ya habla /v1/...).
+        if p == "/v1/chat/completions":
+            req["model"] = _model_id  # el backend sirve el modelo cargado, sea cual sea el id pedido
+            self._passthrough_openai(req, stream)
+            return
+        # Ruta Ollama (/api/chat): traducción Ollama <-> OpenAI.
+        oai = json.dumps({
+            "model": _model_id,
+            "messages": req.get("messages", []),
+            "stream": stream,
+            "temperature": req.get("options", {}).get("temperature", 0.3),
+        }).encode("utf-8")
+        breq = urllib.request.Request(f"{BACKEND}/v1/chat/completions", data=oai,
+                                      headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            if stream:
+                self._proxy_stream(breq)
+            else:
+                self._proxy_once(breq)
+        except urllib.error.URLError as e:
+            self._json(502, {"error": f"backend llama-server: {e}"})
+
+    def _passthrough_openai(self, req, stream):
+        """Relé transparente a la API OpenAI del backend (:11435) para clientes /v1."""
+        body = json.dumps(req).encode("utf-8")
+        breq = urllib.request.Request(f"{BACKEND}/v1/chat/completions", data=body,
+                                      headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(breq, timeout=120) as r:
+                if stream:
+                    self.send_response(200)
+                    self._cors()
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.send_header("Transfer-Encoding", "chunked")
+                    self.end_headers()
+                    for raw in r:  # SSE del backend, relé verbatim
+                        self._chunk(raw.decode("utf-8", "replace"))
+                    self._chunk("")
+                else:
+                    data = r.read()
+                    self.send_response(200)
+                    self._cors()
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+        except urllib.error.URLError as e:
+            self._json(502, {"error": f"backend llama-server: {e}"})
+
+    def _proxy_once(self, breq):
+        with urllib.request.urlopen(breq, timeout=120) as r:
+            data = json.loads(r.read())
+        content = (data.get("choices") or [{}])[0].get("message", {}).get("content", "")
+        self._json(200, {"model": _model_id, "created_at": _now(),
+                         "message": {"role": "assistant", "content": content}, "done": True})
+
+    def _proxy_stream(self, breq):
+        # OpenAI SSE (`data: {...}` por linea) -> Ollama NDJSON (un JSON por linea).
+        self.send_response(200)
+        self._cors()
+        self.send_header("Content-Type", "application/x-ndjson")
+        self.send_header("Transfer-Encoding", "chunked")
+        self.end_headers()
+        with urllib.request.urlopen(breq, timeout=120) as r:
+            for raw in r:
+                line = raw.decode("utf-8", "replace").strip()
+                if not line or not line.startswith("data:"):
+                    continue
+                payload = line[5:].strip()
+                if payload == "[DONE]":
+                    break
+                try:
+                    chunk = json.loads(payload)
+                except Exception:
+                    continue
+                delta = (chunk.get("choices") or [{}])[0].get("delta", {}).get("content", "")
+                if delta:
+                    self._chunk(json.dumps({
+                        "model": _model_id, "created_at": _now(),
+                        "message": {"role": "assistant", "content": delta}, "done": False,
+                    }) + "\n")
+        self._chunk(json.dumps({"model": _model_id, "created_at": _now(),
+                                "message": {"role": "assistant", "content": ""}, "done": True}) + "\n")
+        self._chunk("")  # cierre chunked
+
+    def _chunk(self, s):
+        b = s.encode("utf-8")
+        self.wfile.write(f"{len(b):X}\r\n".encode("ascii"))
+        self.wfile.write(b)
+        self.wfile.write(b"\r\n")
+        self.wfile.flush()
+
+
+def _now():
+    # Sin depender de zona; formato ISO-ish suficiente para los clientes.
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def _backend_monitor():
+    """Reinicia winx-llama-server si muere (OOM/crash) — así un backend caído no
+    deja el shim respondiendo 503 para siempre. Tope de reintentos para no entrar
+    en bucle si el modelo no cabe en memoria."""
+    global _backend
+    restarts, MAX = 0, 5
+    while True:
+        time.sleep(5)
+        b = _backend
+        if b is None or b.poll() is None:
+            continue
+        if restarts >= MAX:
+            sys.stderr.write("winx-models: backend caído demasiadas veces; sin más reintentos "
+                             "(¿falta RAM para el modelo?).\n")
+            return
+        restarts += 1
+        sys.stderr.write(f"winx-models: backend winx-llama-server caído (code={b.returncode}); "
+                         f"reinicio {restarts}/{MAX}\n")
+        _backend = start_backend()
+
+
+def main():
+    global _backend
+    resolve_model()
+
+    # BIND-FIRST: escuchar en :11434 de inmediato, ANTES de arrancar/esperar al
+    # backend. Antes esperábamos hasta 15 s a que winx-llama-server cargara el GGUF
+    # y SÓLO ENTONCES bindeábamos → durante ese arranque (más largo aún si el modelo
+    # es grande o la RAM es justa) los clientes recibían connection-refused ("no se
+    # pudo conectar a :11434"). Con bind-first el puerto está vivo en <1 s y responde
+    # 503 "cargando" hasta que el modelo está listo, luego respuestas reales.
+    httpd = ThreadingHTTPServer((SHIM_HOST, SHIM_PORT), OllamaShim)
+    sys.stderr.write(f"winx-models: API Ollama en http://{SHIM_HOST}:{SHIM_PORT} "
+                     f"(backend llama-server :{BACKEND_PORT}) modelo={_model_id} — "
+                     f"escuchando; el backend carga en segundo plano\n")
+
+    _backend = start_backend()
+    threading.Thread(target=_backend_monitor, daemon=True).start()
+
+    def shutdown(*_):
+        if _backend and _backend.poll() is None:
+            _backend.terminate()
+        sys.exit(0)
+    signal.signal(signal.SIGTERM, shutdown)
+    signal.signal(signal.SIGINT, shutdown)
+
+    try:
+        httpd.serve_forever()
+    finally:
+        shutdown()
+
+
+if __name__ == "__main__":
+    main()

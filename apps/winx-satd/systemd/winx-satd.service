@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 WinX OS Project Contributors
+#
+# winx-satd — plano de control de satélites JarWinX (wxsat/1, ADR-0100). Tier 3.
+# Media el acceso de los satélites companion al AKI (nunca red↔AKI directo, ADR-0037).
+#
+# §8.3: ✅ aprobada (2026-07-02) — nueva superficie de red + material criptográfico de
+# dispositivo autorizados (alinea con ADR-0091). El endurecimiento aquí es el mínimo; el
+# perfil seccomp definitivo se fija en la integración (compatibilidad con el handshake PQC
+# del mesh), ya como paso técnico, no de aprobación.
+
+[Unit]
+Description=WinX satellite control plane (wxsat/1, ADR-0100)
+Documentation=https://winxos.eu/docs/decisions/ADR-0100
+After=jarwinx-mesh.service winx-akid.service
+Wants=jarwinx-mesh.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/winx-satd
+Restart=on-failure
+RestartSec=2
+
+# Endurecimiento (ADR-0016). No SystemCallFilter agresivo: el daemon dialoga con el mesh
+# (canal PQC); el perfil seccomp compatible se define en §8.3.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+# Estado (trust store, audit log) bajo /var/lib/winx/satd.
+StateDirectory=winx/satd
+ReadWritePaths=/run/winx
+
+[Install]
+WantedBy=multi-user.target

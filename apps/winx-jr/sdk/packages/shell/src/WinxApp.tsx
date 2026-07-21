@@ -3,7 +3,7 @@
 
 import { useMemo, type ReactNode } from "react";
 import { ThemeProvider, CssBaseline } from "@mui/material";
-import { winxTheme, type WinxMode } from "@winx/theme";
+import { winxTheme, type WinxMode } from "@winxos/theme";
 import { ModeProvider, useMode } from "./mode.tsx";
 import { I18nProvider, useI18n, type Catalog, type Locale } from "./i18n.tsx";
 import { CommandPaletteProvider } from "./command-palette.tsx";

@@ -32,6 +32,7 @@ import { handle as update }   from "./update.ts";
 import { handle as workspaces } from "./workspaces.ts";
 import { handle as ai }        from "./ai.ts";
 import { handle as speech }    from "./speech.ts";
+import { handle as installer } from "./installer.ts";
 
 export async function handleRPC(
   method: string,
@@ -75,6 +76,7 @@ export async function handleRPC(
     case "workspaces":      return workspaces(fn, params); // virtual desktops (compositor rpc.c)
     case "ai":              return ai(fn, params);        // IA dashboard: catálogo/estado de modelos LLM
     case "speech":          return speech(fn, params);    // voz (TTS orbe/Intelligence → winx-speechd)
+    case "installer":       return installer(fn, params); // instalador gráfico → winxos-installerd
     case "mcp":             return mcp(fn, params);     // federación AKI → winx-akid (ADR-0071)
     // Tools del catálogo core que winx-jr NO implementa → broker winx-akid:
     case "sys":             return proxyTool(ns, fn, params);  // sys.info

@@ -13,10 +13,10 @@
 
 ## Contexto
 
-Project-Raven es un asistente de reuniones open-source (MIT) muy útil: captura audio de sistema + micrófono durante una reunión, cancela eco con WebRTC AEC3, transcribe en tiempo real y ofrece asistencia IA con contexto. Sin embargo, en su forma original depende de:
+Project-Raven es un meeting copilot open-source (MIT) muy útil: captura audio de sistema + micrófono durante una reunión, cancela eco con WebRTC AEC3, transcribe en tiempo real y ofrece asistencia IA con contexto. Sin embargo, en su forma original depende de:
 
 - **Deepgram Nova-3** (STT cloud, requiere API key y envío de audio a terceros).
-- **LLMs cloud propietarios de terceros** (LLM cloud, requiere cuenta y envío de prompts).
+- **Anthropic Claude / OpenAI** (LLM cloud, requiere cuenta y envío de prompts).
 - **Electron** (runtime pesado, no alineado con `winx-jr`).
 - **ScreenCaptureKit (macOS) + WASAPI (Windows)** (no aplica a WinX/Linux 6.12).
 
@@ -77,7 +77,7 @@ Componentes del repo `apps/jarwinx-meet/`:
 
 ### Alternativa B — Usar Jitsi Meet (AGPL) como base
 - Pros: muy completo; WebRTC nativo; comunidad grande.
-- Contras: AGPL 3.0 (servidor), solución cliente-servidor; no es un asistente local de reuniones; requiere servidor externo; incompatible con modelo offline.
+- Contras: AGPL 3.0 (servidor), solución cliente-servidor; no es un copilot local de reuniones; requiere servidor externo; incompatible con modelo offline.
 - **Descartada**: no es el mismo tipo de herramienta; el objetivo es un asistente local, no conferencias multi-user.
 
 ### Alternativa C — Plugin JarWinX Shell (no daemon separado)

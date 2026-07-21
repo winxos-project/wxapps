@@ -10,7 +10,7 @@ Este repositorio complementa al **sistema base** (Tiers 0–2: kernel, sistema b
 
 | Tier | Contenido |
 | ---- | --------- |
-| **Tier 3 — Servicios** | Servicios de usuario y de IA/JarWinX: `jarwinx-intelligence`, `jarwinx-shell`, `jarwinx-flow`, `jarwinx-meet`, `jarwinx-mesh`, `jarwinx-server`, `winx-speech`, `winx-tts`, `winx-voiced`, `winx-voice-bridge`, `winx-vpn`, `winx-sync`/`winx-syncd`, `winx-cloud`/`winx-cloud-sync`, `winx-firewall-gui`, `winx-vault`, `winx-crypt`, `winx-backup`, `winx-disk-manager`, `winx-containers`, `winx-recall`, `winx-metrics`, `winx-security-audit`, `winx-shares`, `winx-usb-writer`, `winx-wine-manager`, `winxos-store`, y el runtime de apps `winx-jr`. |
+| **Tier 3 — Servicios** | Servicios de usuario y de IA/JarWinX: `jarwinx-intelligence`, `jarwinx-shell`, `jarwinx-flow`, `jarwinx-meet`, `jarwinx-mesh`, `jarwinx-server`, `winx-speech`, `winx-tts`, `winx-voiced`, `winx-voice-bridge`, `winx-vpn`, `winx-sync`/`winx-syncd`, `winx-cloud`/`winx-cloud-sync`, `winx-firewall-gui`, `winx-vault`, `winx-crypt`, `winx-backup`, `winx-disk-manager`, `winx-containers`, `winx-recall`, `winx-metrics`, `winx-security-audit`, `winx-shares`, `winx-usb-writer`, `winx-wine-manager`, `winxos-store`, `winx-models`, `winx-satd` (satélites JarWinX Orb, protocolo `wxsat/1`), y el runtime de apps `winx-jr`. |
 | **Tier 4 — Addons** | Aplicaciones opcionales del WinX Store (p. ej. `winx-mail`). |
 
 Incluye además el **SDK de apps** (`apps/SDK`, paquetes `@winxos/*`) y las herramientas de build (`apps/tools`) necesarias para compilar las `.wxapp`.

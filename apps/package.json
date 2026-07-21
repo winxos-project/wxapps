@@ -46,6 +46,7 @@
     "winx-font-manager",
     "winx-git",
     "winx-imageviewer",
+    "winx-installer-gui",
     "winx-mail",
     "winx-mesh-dashboard",
     "winx-metrics",

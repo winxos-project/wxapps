@@ -29,6 +29,18 @@ async function* streamGen(method,params){
       if(r&&r.done) return;
       await new Promise(function(res){setTimeout(res,40);});
     }
+  } else if(method==="installer.progress"){
+    /* Progreso del instalador (winxos-installerd) por polling de installer.poll:
+     * reemite cada evento como {type:"progress",event} y termina con
+     * {type:"done",ok,error}. Lo consume winx-installer-gui. */
+    var isid=params&&params.sessionId;
+    while(true){
+      var ir;
+      try{ ir=await rpc("installer.poll",{sessionId:isid}); }catch(_){ return; }
+      if(ir&&ir.events) for(var i=0;i<ir.events.length;i++) yield {type:"progress",event:ir.events[i]};
+      if(ir&&ir.done){ yield {type:"done",ok:ir.ok,error:ir.error}; return; }
+      await new Promise(function(res){setTimeout(res,120);});
+    }
   } else {
     var one=await rpc(method,params); if(one!==undefined&&one!==null) yield one;
   }
